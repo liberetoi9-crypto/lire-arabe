@@ -144,3 +144,9 @@ test('conversation : question (« ? ») + réponse suivante de la même leçon ;
   for (const x of p) { assert.ok(x.question.fr.trim().endsWith('?')); assert.ok(!x.reponse.fr.trim().endsWith('?')); }
   assert.equal(pairesConversation(d, (l) => l !== 1).filter((x) => x.lecon === 2).length, 0, 'leçon cachée = aucune paire');
 });
+
+test('zéro erreur : chaque règle de Mon cours a une source (SOURCES-TAJWID.md)', async () => {
+  const { ORDRE, REGARDER, SOURCES_REGLES } = await import('../../js/programme/cours.js');
+  const sans = ORDRE.filter((id) => id !== REGARDER && !SOURCES_REGLES[id]);
+  assert.deepEqual(sans, []);
+});

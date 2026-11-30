@@ -19,7 +19,7 @@ import { suivreRecitation } from '../lire/api.js';
 import { groupes } from '../lire/logique.js';
 import { pairesConversation } from './conversation.js';
 import { reperer, exemples, rappelsDuJour, RAPPELS, estVendredi } from './logique.js';
-import { REGARDER, leconDuCours, EXPLICATIONS_FACILES, questionsVerifier, reussi, bilanSemaine, ceQueJeSais } from './cours.js';
+import { REGARDER, leconDuCours, EXPLICATIONS_FACILES, SOURCES_REGLES, questionsVerifier, reussi, bilanSemaine, ceQueJeSais } from './cours.js';
 import { getSeance, majSeance, etapesSeance, getEtat, noterVerification, noterRevisionRegle, finirSeanceCours } from './api.js';
 
 const TEXTES = {
@@ -175,7 +175,8 @@ function carteRegle(lecon, { facile = false } = {}) {
     el('h2', { textContent: lecon.titre }),
     el('p', { className: 'prog-son' }, 'Son : ', el('b', { textContent: lecon.son })),
     el('p', { textContent: lecon.explication }),
-    facile ? el('p', { className: 'prog-facile' }, el('b', { textContent: 'Autrement dit : ' }), EXPLICATIONS_FACILES[lecon.id]) : null);
+    facile ? el('p', { className: 'prog-facile' }, el('b', { textContent: 'Autrement dit : ' }), EXPLICATIONS_FACILES[lecon.id]) : null,
+    SOURCES_REGLES[lecon.id] ? el('p', { className: 'credit', textContent: `Source : ${SOURCES_REGLES[lecon.id]}` }) : null);
 }
 // Démonstration audio : le verset de l'exemple, avec le récitateur choisi (vrai son, jamais de voix de synthèse).
 function ecouter(cle) {

@@ -153,3 +153,26 @@ export function ceQueJeSais(etat) {
   const reussies = new Set(etat.reussies ?? []);
   return ORDRE.map((id) => ({ id, titre: leconDuCours(id).titre, su: reussies.has(id), acquise: (etat.revisions ?? {})[id]?.prochaine === null }));
 }
+
+// D'où vient chaque règle (choix B de Zakou, 30/11) : détail et citations dans SOURCES-TAJWID.md.
+const TUHFA = 'Tuhfat al-Atfal (al-Jamzuri)';
+const MUSHAF = 'Signes du mushaf de Médine, expliqués par Musa\'id at-Tayyar (al-Muharrar)';
+const ECOLE = 'Programme officiel saoudien « Lughati », 1re année';
+export const SOURCES_REGLES = {
+  fatha: ECOLE, kasra: ECOLE, damma: ECOLE, sukun: `${ECOLE} ; ${MUSHAF}`,
+  'non-attachees': ECOLE,
+  shadda: `${TUHFA}, expliquée par 'Uthman al-Khamis`,
+  tanwin: MUSHAF,
+  longues: `${TUHFA}, vers 37 à 40, expliquée par 'Uthman al-Khamis (2 temps)`,
+  madd: `${TUHFA}, vers 42 à 47, expliquée par 'Uthman al-Khamis (4 à 6 temps) ; ${MUSHAF}`,
+  'ta-marbuta': 'Alfiyya d\'Ibn Malik (chapitre de l\'arrêt)',
+  'al-lunaire': `${TUHFA}, vers 24 à 28`, 'al-solaire': `${TUHFA}, vers 24 à 28`,
+  wasla: 'Alfiyya d\'Ibn Malik (chapitre de l\'alif de liaison)',
+  hamza: `${TUHFA}, vers 8 (lettres de la gorge)`,
+  'petit-alif': MUSHAF, 'alif-maqsura': MUSHAF,
+  silah: `${MUSHAF} ; à l'arrêt : règle de tous les lecteurs`,
+  qalqala: 'Al-Muqaddima al-Jazariyya (Ibn al-Jazari)',
+  ghunna: `${TUHFA}, vers 17, expliquée par 'Uthman al-Khamis (2 temps)`,
+  muette: MUSHAF,
+  iqlab: `${TUHFA}, vers 13 ; ${MUSHAF}`,
+};
