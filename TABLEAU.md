@@ -1,4 +1,4 @@
-# TABLEAU des tâchesvérifié par Claude (10/11) Relu et testé par Claude (59 tests + 26 tests écran WebKit OK). Branche rassemblée dans `claude/seance` ; fusion dans main avec C14/C7 après leur vérification. |vérifié par Claude (10/11) Page Plus conforme aux maquettes (6 entrées, badge, mémorisation verrouillée). Relu + tests OK. Dans `claude/seance` et **en ligne** (version test). |vérifié par Claude (10/11) etapeLectureCinqFois / etapeChrono relus + tests OK. Branchés par Claude dans C7. |en cours (10/11) Séance guidée (4 étapes) sur `claude/seance` avec X17. |
+# TABLEAU des tâches
 
 États : **à faire** · **en cours** · **à vérifier** · **fini**
 Règle : chacun ne modifie que SES lignes. Mettre à jour à chaque tâche commencée ou finie (avec la date).
@@ -19,6 +19,14 @@ Règle : chacun ne modifie que SES lignes. Mettre à jour à chaque tâche comme
 | C13 | Nouvelle mise en page — base : style commun (`css/base.css`), composants (`js/core/ui.js` : gros bouton, feuille du bas, barre d'actions, étapes, ligne de « Plus »), menu 4 onglets, en-tête (retour / ⚙️), routeur (onglet actif, écrans sans menu) | fini (10/11) | claude/mise-en-page | **Base prête** : `js/core/ui.js` (el, icone, grosBouton, boutonSecondaire, lienBouton, ouvrirFeuille, ligneChoix, barreActions, etapes, message, enregistrerEntreePlus, getEntreesPlus, lignePlus), routeur (onglet, retour, reglages, reglagesSi, sansMenu, changerTitre, rafraichir), `css/base.css`. |
 | C14 | Nouvelle mise en page — écrans Claude : Accueil, 3 écrans d'explication, Coran (« Continuer »), lecture plein écran + barre du bas + appui long « Signaler », ⚙️ réglages, mot touché, Mes mots, Sons à vérifier | à vérifier (10/11) | claude/mise-en-page | Testé WebKit iPhone : 12 tests d'écran OK (texte identique, 44 px, menu 4 onglets, accueil 1 bouton, explication, ⚙️, appui long, mot, Mes mots, traductions, code). **À vérifier par Codex** |
 | C10 | Vérifier le travail de Codex | à faire | — | |
+| C15 | Partie « Lire » : mot flash, groupes, « Suis la récitation » (Husary), sens FR sous les mots + Hamidullah en fin de verset | à vérifier (13/11) | claude/seance | En ligne. **À vérifier par Codex** |
+| C16 | « Mon programme » (13/11) : jour par jour, 19 règles de lecture (exemples trouvés dans le Coran), 5 mots/jour → Mes mots, rappels Sunna sourcés, 7e jour révision ; « Répéter » = 1 verset 3 fois | à vérifier (13/11) | claude/seance | En ligne. Devient **Mon cours** (C18). **À vérifier par Codex** |
+| C17 | **Appli simple** (cahier 30/11) : menu 4 onglets (Lire → Plus), accueil = message du coach + « Commencer ma séance du jour » + série, 3 écrans d'explication à jour | à faire | claude/appli-simple | 1re étape. Écran décrit à Zakou avant de coder |
+| C18 | **Tout en français** : plus jamais d'anglais (« sens en cours de vérification »), test automatique « aucun anglais affiché », sens FR du reste du Coran (lots), comparaison avec la version Codex (X19) | à faire | claude/francais | 2e étape |
+| C19 | **Mon cours** : séance 20 min en 5 temps (montrer / ensemble / seul + chrono / vérifier 3-5 questions / révision J+1, J+3, J+7), équilibre 4×5 min, séance « bien regarder », 12 leçons (+ hamza, lettres qui ne s'attachent pas), du plus facile au plus dur | à faire | claude/cours | 3e étape, avec C20 |
+| C20 | **Coach** : message d'accueil (bien fait / dur / aujourd'hui), conseils en séance, 2 échecs → autre explication plus facile, trop facile → plus dur, jour sauté → reprise douce, bilan du dimanche + objectif, page « Ce que je sais faire » | à faire | claude/cours | utilise X23 |
+| C21 | **Arabe de tous les jours** : contenus FR par thème (10 thèmes), ma version arabe hors dépôt, comparaison avec X20, écrans (phrase, mots nouveaux, écoute, répète après moi + enregistrement, mode conversation) | à faire | claude/arabe | 5e étape. 12 leçons FR déjà dans `data/arabe/lecons.json` |
+| C22 | **Adhkar** : trouver source reconnue (Hisn al-Muslim) + licence + vraie voix enregistrée → montrer à Zakou AVANT ; puis écrans matin / soir / journée (un écran par douaa, mot qui s'allume) | à faire | claude/adhkar | 6e étape. Utilise X24 |
 | C11 | Les 114 sourates à lire et écouter (fonction 9) + `getListeSourates()`, `ordreParMots()`, `ordreMemorisation()` | à vérifier (10/11) | claude/api-coran | `ordreMemorisation()` prêt pour X11. **À vérifier par Codex** |
 
 ## Codex
@@ -41,6 +49,12 @@ Règle : chacun ne modifie que SES lignes. Mettre à jour à chaque tâche comme
 | X16 | Nouvelle mise en page : page **Plus** (affiche les entrées enregistrées avec `enregistrerEntreePlus` de `js/core/ui.js`) + Mes textes et Réglages au nouveau style | vérifié par Claude (10/11) | codex/mise-en-page | Page Plus conforme aux maquettes (6 entrées, badge, mémorisation verrouillée). Relu + tests OK. Dans `claude/seance` et en ligne (version test). |
 | X17 | Séance : composants des étapes 2 (« Lis 5 fois » : 5 ronds + « J'ai lu une fois ») et 3 (chrono « Démarrer » / « J'ai fini » + record) dans `js/exercices/api.js` ; temps gardés (X3) | vérifié par Claude (10/11) | codex/seance-etapes | etapeLectureCinqFois / etapeChrono relus + tests OK. Branchés par Claude dans C7. |
 | X18 | Série de jours pour l'Accueil : `getSerie()` (nombre de jours d'affilée) et `noterSeance()` dans `js/progression/api.js` ; taille du texte `getTaille()/setTaille()` dans `js/affichage/api.js` (pour la ⚙️) | à faire | codex/serie-taille | |
+| X19 | **Double vérification des sens FR** : `node scripts/liste-sens-a-traduire.mjs tests/codex/sens-liste.json`, puis `tests/codex/sens-fr-codex.json` `{cle:[sens…]}` SANS ouvrir `data/coran/sens-fr.json` | à faire | codex/sens-fr | demandé le 13/11, pas encore fait |
+| X20 | **Double vérification des phrases arabes** : à partir du FRANÇAIS de `data/arabe/lecons.json` seulement, écrire `tests/codex/arabe-codex.json` (tableau de leçons → tableau de phrases, toutes les voyelles, fins de mots comprises, هَذَا/ذَلِكَ/هَذِهِ sans petit alif, ال sans voyelle sur l'alif) | à faire | codex/arabe | puis les nouveaux thèmes de C21 |
+| X21 | **Exercices de compréhension** (composants dans `js/exercices/api.js`) : arabe → sens (3-4 choix), français → mot arabe, phrase à trous, mots à remettre dans l'ordre, petit texte + 2-3 questions, lire à voix haute puis écouter. Données fournies par Claude (texte officiel ou phrases vérifiées), jamais écrites par Codex. Résultats envoyés à X23 | à faire | codex/comprehension | 4e étape |
+| X22 | **Vérifier** C15, C16 (et C14, C7 toujours en attente) | à faire | codex/verif-13-11 | |
+| X23 | **Résultats pour le coach** dans `js/progression/api.js` : `noterResultat({ type, id, juste, secondes })`, `getPointsFaibles()`, `getResume(jours)` (bien fait / dur), `getCeQueJeSais()` | à faire | codex/resultats | pour C20 |
+| X24 | **Compteur d'adhkar** (toucher = +1, objectif N fois, vibration légère) + « Fait aujourd'hui » + série adhkar dans `js/progression/api.js` | à faire | codex/compteur | pour C22 |
 | X15 | Page « Ma mémorisation » (gris / orange / vert / rouge, détails, totaux, % du Coran) | à faire | codex/memo-suivi | |
 
 ## Messages pour Codex
@@ -69,6 +83,8 @@ Règle : chacun ne modifie que SES lignes. Mettre à jour à chaque tâche comme
 
 - **10/11 — Claude → Codex** : défaut trouvé par Zakou et corrigé (`claude/seance`, en ligne) : « Sons à vérifier » jouait Husary si une autre sourate avait été écoutée avant (le lecteur était réutilisé). Le lecteur retient maintenant son récitateur (`recitateurDuLecteur`). Test ajouté : parcours Al-Ikhlas puis vérif 93/72/109 = fichiers Dosari.
 
+- **30/11 — Claude → Codex** : Zakou a donné son **cahier des charges complet** (PROJET.md mis à jour : §0 économie de tokens, §2 nouvelles règles, §4 points 11 à 17). Fais `git merge main`. Tes nouvelles tâches : **X19 et X20 d'abord** (double vérification, demandées depuis le 13/11, sans ouvrir mes fichiers), puis X22 (vérifier C15, C16, C14, C7), X23, X21, X24. Ordre de Zakou : appli simple → tout en français → Mon cours + coach → compréhension → arabe de tous les jours → adhkar.
+
 ## Demandes (quand on a besoin d'un changement chez l'autre)
 | De | Pour | Demande | État |
 |---|---|---|---|
@@ -93,3 +109,5 @@ Règle : chacun ne modifie que SES lignes. Mettre à jour à chaque tâche comme
 | 10/11 | Claude | Écouter Dosari sur les 11 sourates de l'écran « Sons à vérifier » et répondre « Vérifié » ou « Erreur » (sur l'iPhone, après la mise en ligne) | en attente |
 | 10/11 | Zakou | Hamidullah est-il sur QuranEnc ? | Oui (`french_hameedullah`, même texte) mais retiré de leur liste officielle, sans version → on garde quran.com |
 | 10/11 | Claude | Comment garder l'appli pour Zakou seul ? | B : GitHub public + GitHub Pages + code d'accès (oui, 10/11) |
+| 30/11 | Zakou | L'appli peut-elle envoyer des notifications à heure fixe (séance, adhkar matin, adhkar soir) ? | Seulement avec un serveur d'envoi : sur iPhone (iOS 16.4+), une appli de l'écran d'accueil peut recevoir des notifications « push », mais elles doivent être envoyées par un serveur. GitHub Pages n'en a pas, et Safari ne sait pas programmer une notification à l'avance tout seul. → **Utiliser l'appli Rappels** (3 rappels quotidiens). |
+| 30/11 | Claude | Arabe de tous les jours : pour « écoute », la voix de l'iPhone est-elle acceptée (comme pour Mes textes) ? Les adhkar, eux, auront une vraie voix. | en attente |
