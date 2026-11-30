@@ -2,11 +2,22 @@
 
 Appli web simple, faite pour **Safari sur iPhone**, pour passer de « lettre par lettre » à « une phrase d'un coup ».
 Ce fichier est la consigne unique pour **Claude Code** et **Codex**. Les deux le suivent à la lettre.
+**Mis à jour le 30/11/2026 avec le cahier des charges complet de Zakou (il remplace tous ses anciens messages).**
+
+## 0. Économie de tokens (Zakou, 30/11)
+- Réponses à Zakou : 10 lignes maximum, pas de répétition, pas de longues explications sauf s'il demande.
+- Relire seulement les fichiers utiles à la tâche en cours.
+- Tests : seulement ceux liés à ce qu'on vient de modifier. **Tous** les tests seulement avant une mise en ligne.
+- **Une tâche à la fois** : une étape, un résumé de 3 lignes à Zakou, puis on attend son « suivant ».
+- Avant de coder une grosse partie : décrire l'écran en quelques lignes à Zakou et attendre son accord.
 
 ## L'élève
 - Parle seulement la darija, pas l'arabe littéraire (fusha) à l'oral.
 - Sait un peu lire et écrire, mais lit lettre par lettre ou mot par mot.
 - Beaucoup de mots du Coran et de la fusha lui sont inconnus.
+- **Objectif** : lire couramment (phrases entières) ET comprendre ce qu'il lit, pour parler la fusha. Le Coran est très important : lire, comprendre, réviser, mémoriser.
+- Il veut **une vraie méthode et un vrai accompagnement** (cours jour par jour + coach), pas juste des exercices.
+- Appli pour lui seul, Safari iPhone (écran d'accueil), GitHub Pages + code d'accès. Tout en français très simple, « comme à 5 ans ».
 
 ## 1. Travail en équipe
 - **Claude Code = chef de projet.** Il fusionne dans `main`.
@@ -18,12 +29,17 @@ Ce fichier est la consigne unique pour **Claude Code** et **Codex**. Les deux le
 - Commits en français, courts. Aucune donnée perso dans le dépôt (il est public).
 
 ## 2. Règle absolue « ZÉRO ERREUR »
-- **Aucune IA n'écrit elle-même du texte arabe avec voyelles.** Jamais. Ni Coran, ni arabe normal. Pas même dans un test ou un exemple : les tests lisent les fichiers sources.
+- **Coran : aucune IA n'écrit de texte du Coran.** Jamais, pas même dans un test : les tests lisent les fichiers sources. Tests : texte identique à la source, bon audio pour le bon verset.
+- **Seule exception à « aucune IA n'écrit d'arabe » : les phrases de tous les jours en fusha (§4 point 14)**, avec DOUBLE VÉRIFICATION : Claude écrit la phrase avec voyelles, Codex la réécrit à partir du français SANS voir la version de Claude. Elle entre seulement si les deux sont identiques lettre par lettre et voyelle par voyelle (`scripts/comparer-arabe.mjs`). Sinon elle est jetée (ou Zakou choisit). Badge « vérifié par 2 IA » + bouton « Signaler ». Jamais mélangées avec le Coran.
+- **Adhkar** : uniquement depuis une source reconnue de Ahl as-Sunna wal-Jama'a (ex. Hisn al-Muslim). Montrer la source ET sa licence à Zakou AVANT. Aucune IA n'écrit ces textes. Les passages du Coran dans les adhkar viennent du texte officiel.
+- **Tout en français** : tous les sens et traductions sont en français, partout. **L'anglais ne s'affiche jamais.** Test automatique : aucun texte anglais affiché.
+  - Sens des mots du Coran : sens anglais de quran.com traduit en français, vérifié avec Hamidullah (mot de Hamidullah en priorité), double vérification avec Codex (chacun sans voir l'autre). Versions différentes → on montre les deux à Zakou, il choisit.
+  - Mot sans sens validé : « sens en cours de vérification », jamais l'anglais.
 - **Coran** : texte uniquement depuis l'API officielle quran.com (`api.quran.com/api/v4`), contrôlé avec Tanzil.net. Écriture uthmani, lecture Hafs, toutes les voyelles.
 - Chaque verset affiché est contrôlé automatiquement : sa clé `sourate:verset` doit être exactement celle demandée, sinon on n'affiche rien et on montre une erreur.
 - **Arabe normal** : rien d'inventé. Section « Mes textes » où l'élève ajoute lui-même des textes vérifiés. L'appli affiche, lit à voix haute, enlève les voyelles progressivement. C'est tout.
 - Tant que « Mes textes » est vide : l'exercice « voyelles progressives » utilise des versets du Coran (source officielle).
-- **Aucune traduction inventée.** Traductions uniquement de sources officielles, avec la source écrite à côté.
+- **Aucune traduction inventée.** Traductions de versets uniquement de sources officielles (Hamidullah via quran.com ou Rachid Maach via QuranEnc, au choix), avec la source écrite à côté.
 - Bouton **« Signaler une erreur »** sur chaque texte et chaque verset → le texte est mis de côté (plus proposé) jusqu'à vérification.
 - **Un doute → on s'arrête et on demande à Zakou.** On ne devine jamais.
 - On ne modifie **jamais** les caractères d'un texte source. Les exercices changent seulement **l'affichage** (copie, couleur, voyelles cachées).
@@ -35,7 +51,9 @@ Ce fichier est la consigne unique pour **Claude Code** et **Codex**. Les deux le
 - **Aucun autre récitateur sans l'accord de Zakou. Pas de Mishary Al-Afasy.**
 - Sons uniquement depuis everyayah.com ou l'API quran.com.
 - Tout en **Hafs**. Jamais un audio Warsh avec un texte Hafs.
-- **Jamais de voix de synthèse pour le Coran.** Les sons « mot par mot » de quran.com ne sont PAS utilisés (autre voix).
+- **Jamais de voix de synthèse pour le Coran ni pour les adhkar** (adhkar : vraie voix enregistrée seulement). Les sons « mot par mot » de quran.com ne sont PAS utilisés (autre voix).
+- Les 11 sourates de Dosari « à vérifier par Zakou » restent avec Husary tant qu'il ne les a pas validées.
+- « Suis la récitation » (mot qui s'allume) : **Husary seulement** — quran.com n'a pas les moments mot par mot de Dosari (vérifié le 13/11).
 - Menu pour choisir le récitateur.
 - Warsh prévu dans le code (champ `riwaya` des récitateurs) mais **éteint**.
 
@@ -58,7 +76,7 @@ Ce fichier est la consigne unique pour **Claude Code** et **Codex**. Les deux le
 6. **Enregistrement** : l'élève s'enregistre et se réécoute à côté de l'audio officiel.
 7. **Progression** : calendrier des jours faits (série de jours d'affilée), graphique des temps de lecture. Tout sur le téléphone, sans compte.
 8. **Comprendre les mots**
-   - Toucher un mot du Coran → sens mot à mot depuis quran.com (**en anglais** : quran.com n'a pas de mot à mot en français, vérifié le 10/11/2026).
+   - Toucher un mot du Coran → son sens **en français** (`data/coran/sens-fr.json` : anglais de quran.com traduit, Hamidullah en priorité, double vérification Codex ; fait pour Fatiha + Juz Amma, reste du Coran à faire). Sinon « sens en cours de vérification ». quran.com n'a pas de mot à mot en français (vérifié le 10/11/2026).
    - Traduction française du verset entier, au choix (menu) :
      - **Hamidullah** : depuis quran.com (traduction n° 31), avec ses notes. Vérifié le 10/11 : QuranEnc a aussi `french_hameedullah` (même texte), mais il est **retiré de sa liste officielle** (pas de numéro de version, plus suivi). On garde donc quran.com, la source suivie.
      - **Rachid Maach** : depuis l'API QuranEnc.com (clé `french_rashid`), prise en direct.
@@ -82,6 +100,33 @@ Ce fichier est la consigne unique pour **Claude Code** et **Codex**. Les deux le
    - **Révision** : chaque jour, révision des sourates validées (les plus anciennes et celles avec des erreurs en premier). Révision ratée = la sourate repasse « à revoir ».
    - **Suivi** : page « Ma mémorisation » : gris = pas commencée, orange = en cours, vert = validée, rouge = à revoir. Pour chaque sourate : versets appris, date de validation, dernière révision. Total : sourates et versets validés, pourcentage du Coran appris (en versets, sur 6 236).
 
+11. **Lire** (fait, 11-13/11) : mot flash, lecture par groupes, « Suis la récitation » (ex-karaoké, Husary, mot qui s'allume). Sens français sous chaque mot, traduction française du verset entier à la fin du verset. Le mot « karaoké » n'apparaît nulle part.
+12. **Mon cours** (NOUVEAU 2 ; remplace « Mon programme » du 13/11, `js/programme/`) — vraie méthode
+   - Parcours jour par jour, chaque jour débloque le suivant. **Séance de 20 min** guidée avec bouton « Suivant ».
+   - Chaque séance : 1 **Je te montre** (explication en 3 phrases + démonstration audio) → 2 **On fait ensemble** (lecture avec le récitateur ou la voix, le mot lu s'allume) → 3 **Tu fais seul** (sans aide, avec chrono) → 4 **On vérifie** (3 à 5 questions ; raté → réexplication et on recommence) → 5 **Révision** (le lendemain, 3 jours après, 1 semaine après).
+   - Équilibre : 5 min révision / 5 min nouvelle règle ou mots / 5 min lecture fluide / 5 min compréhension.
+   - Séance spéciale « bien regarder » : démonstration animée (lettre par lettre = mauvais, mot entier puis groupes = bon) + conseils.
+   - Les 12 leçons de lecture dans le parcours : voyelles, sukun, shadda, tanwin, madd, ta marbuta, al lunaire, al solaire, alif wasla, lettres qui ne s'attachent pas, hamza, petite alif (déjà 19 règles dans `js/programme/logique.js` ; manquent « lettres qui ne s'attachent pas » et « hamza »). Exemples TROUVÉS dans le Coran, jamais écrits.
+   - Commence très facile et monte petit à petit.
+13. **Le coach** (NOUVEAU 5) — automatique, basé sur les résultats (pas d'IA qui parle)
+   - Accueil chaque jour : ce que j'ai bien fait, ce qui était dur, ce qu'on travaille aujourd'hui.
+   - En séance : pourquoi chaque exercice, conseils au bon moment, retour clair. 2 échecs → réexplique autrement avec un exemple plus facile. Trop facile → plus difficile.
+   - Séance du jour = points faibles + révisions + nouvelle leçon. Jour sauté → reprise douce.
+   - Bilan chaque dimanche + objectif de la semaine. Page « Ce que je sais faire » qui grandit. Ton simple, encourageant mais honnête.
+14. **Arabe de tous les jours** (NOUVEAU 3) — fusha, double vérification (§2)
+   - Thèmes : se présenter, famille, maison, travail, nourriture, temps, mosquée, transports, courses, restaurant.
+   - Ordre : mots fréquents → phrases courtes → petits textes → dialogues.
+   - Chaque phrase : arabe avec voyelles, traduction française, explication des mots nouveaux, écoute, « répète après moi » avec enregistrement.
+   - Mode conversation : question en arabe, je choisis la bonne réponse.
+15. **Exercices de compréhension** (NOUVEAU 4)
+   - Lire à voix haute puis écouter la bonne prononciation. Arabe → sens parmi 3-4 choix ; français → mot arabe. Phrase à trous. Mots à remettre dans l'ordre. Petit texte + 2-3 questions.
+   - Mots nouveaux dans « Mes mots » avec révision automatique. Sens français toujours visible après l'exercice.
+16. **Adhkar** (NOUVEAU 6) — source reconnue seulement (§2)
+   - Matin, soir, douaa de la journée (réveil, dormir, sortir, manger…). Pour chaque douaa : arabe avec voyelles, sens français (traduction reconnue), nombre de fois, référence du hadith.
+   - Vraie voix enregistrée, mot lu qui s'allume (pas la voix de l'iPhone). Compteur à toucher. Parcours matin et soir, un écran par douaa. « Fait aujourd'hui » + série de jours.
+   - Passages du Coran : texte officiel + Husary.
+17. **Notifications** (NOUVEAU 7) : réponse donnée à Zakou le 30/11 (voir TABLEAU, Questions).
+
 ## 5. Affichage — FACILE À LIRE (demande de Zakou)
 - Tout doit être facile à lire : gros texte par défaut, bon contraste, de l'espace entre les mots et les lignes, peu de choses par écran, phrases françaises très simples.
 - Arabe de droite à gauche (`dir="rtl"`, `lang="ar"`), grande police lisible, taille réglable.
@@ -91,8 +136,8 @@ Ce fichier est la consigne unique pour **Claude Code** et **Codex**. Les deux le
 
 ## 5 bis. Organisation et mise en page (validée par Zakou le 10/11 — maquettes : Desktop/lire-arabe-maquettes)
 **Règle d'or : quelqu'un qui ouvre l'appli pour la première fois comprend tout de suite quoi faire, sans explication.**
-- **Accueil** : un seul gros bouton au centre « Commencer ma séance du jour ». En dessous, en petit : la série (« 🔥 5 jours d'affilée ») et où on en est (sourate du jour, phase lecture ou mémorisation). Rien d'autre.
-- **Menu du bas** : 4 onglets fixes, icône + mot : Accueil / Coran / Mes mots / Plus. Il ne défile pas. Tout le reste va dans **Plus** (Mes textes, Ma progression, Mémorisation 🔒 tant que pas débloquée, Sons à vérifier, Réglages, Revoir l'explication).
+- **Accueil** (cahier du 30/11) : message du coach + un seul gros bouton « Commencer ma séance du jour » (= Mon cours) + la série de jours. Rien d'autre.
+- **Menu du bas** : **4 onglets maximum**, icône + mot : Accueil / Coran / Mes mots / Plus. Il ne défile pas. Tout le reste va dans **Plus** (Lire, Arabe de tous les jours, Adhkar, Mes textes, Ma progression, Ce que je sais faire, Mémorisation 🔒 tant que pas débloquée, Sons à vérifier, Réglages, Revoir l'explication). ⚠️ L'onglet « Lire » ajouté le 11/11 (5e onglet) passe dans Plus.
 - **Une chose à la fois** : chaque écran a UNE action principale, en gros bouton.
 - **Réglages cachés derrière ⚙️** (feuille qui monte du bas) : récitateur, vitesse, répétitions, pause pour répéter, traduction, petits mots en couleur, taille du texte.
 - **Lecture d'une sourate** : le texte arabe prend presque tout l'écran (pas de cadres ni de boutons entre les versets). Barre du bas : Écouter / Répéter / Traduction. Toucher un verset = le choisir. « Signaler une erreur » = appui long sur le verset (validé par Zakou).
@@ -138,6 +183,7 @@ Le résultat des tests + la liste de ce qui a été vérifié par Claude Code ET
 | `PROJET.md`, `AGENTS.md`, `index.html`, `package.json` | Claude Code |
 | `js/core/` (bus, stockage, routeur, signalement, arabe), `js/main.js`, `css/base.css` | Claude Code |
 | `js/coran/`, `js/mots/`, `js/seance/`, `js/accueil/`, `js/core/ui.js`, `css/coran.css`, `fonts/`, `icones/` | Claude Code |
+| `js/lire/`, `js/programme/` (Mon cours + coach), `js/arabe/` (Arabe de tous les jours), `js/adhkar/`, `css/lire.css`, `css/programme.css`, `data/arabe/`, `data/adhkar/` | Claude Code |
 | `data/`, `scripts/`, `tests/claude/`, `.github/` | Claude Code |
 | `js/textes/`, `js/exercices/`, `js/enregistrement/`, `js/progression/`, `js/affichage/`, `js/memorisation/` | Codex |
 | `css/affichage.css`, `tests/codex/` | Codex |
