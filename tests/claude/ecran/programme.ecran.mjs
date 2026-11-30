@@ -164,11 +164,30 @@ test('Plus : Lire, Arabe de tous les jours (vérifié par 2 IA), Rappels, Ce que
   await page.waitForSelector('.prog-etape');
   assert.match(await page.textContent('#ecran'), /1 sur 22/);
   await page.goto(adresse + '#/programme/arabe');
-  await page.waitForSelector('.badge-verifie');
+  await page.waitForSelector('[data-lecon]');
   const d = JSON.parse(await readFile(new URL('data/arabe/lecons.json', racine), 'utf8'));
-  assert.equal(await page.$$eval('.prog-phrases .arabe', (l) => l.length), d.lecons.flatMap((l) => l.phrases).length);
-  assert.equal(await page.textContent('.prog-phrases .arabe'), d.lecons[0].phrases[0].ar, 'phrase affichée telle quelle');
+  assert.equal(await page.$$eval('[data-lecon]', (l) => l.length), d.lecons.length);
+  assert.match(await page.textContent('#ecran'), /Mode conversation/);
   await page.goto(adresse + '#/programme/bilan');
   await page.waitForSelector('.coach');
   assert.match(await page.textContent('#ecran'), /Objectif de la semaine/);
+});
+
+test('arabe de tous les jours : leçon (phrase telle quelle, badge, Signaler cache la phrase) + conversation', async () => {
+  const d = JSON.parse(await readFile(new URL('data/arabe/lecons.json', racine), 'utf8'));
+  await page.goto(adresse + '#/programme/arabe/1');
+  await page.waitForSelector('.prog-phrase .arabe');
+  assert.deepEqual(await page.$$eval('.prog-phrase .arabe', (l) => l.map((x) => x.textContent)), d.lecons[0].phrases.map((p) => p.ar));
+  assert.equal(await page.$$eval('.prog-phrase .badge-verifie', (l) => l.length), d.lecons[0].phrases.length);
+  assert.deepEqual(await tropPetits(), [], 'leçon arabe : 44 px');
+  await page.click('.prog-phrase[data-phrase="arabe:1:1"] button:has-text("Signaler une erreur")');
+  await page.reload();
+  await page.waitForSelector('.prog-phrase');
+  assert.equal(await page.$$eval('.prog-phrase .arabe', (l) => l.length), d.lecons[0].phrases.length - 1, 'phrase signalée cachée');
+  await page.evaluate(() => localStorage.removeItem('la:signalements'));
+  await page.goto(adresse + '#/programme/arabe/conversation');
+  await page.waitForSelector('.prog-choix');
+  assert.equal(await page.$$eval('.prog-choix', (l) => l.length), 3);
+  await page.click('.prog-choix[data-bon="true"]');
+  assert.match(await page.textContent('.coach-retour'), /Juste ! « .+\? » → « .+ »/);
 });

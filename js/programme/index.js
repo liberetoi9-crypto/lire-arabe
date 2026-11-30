@@ -10,12 +10,14 @@
 import { enregistrerEcran, changerTitre } from '../core/routeur.js';
 import { el, icone, grosBouton, boutonSecondaire, lienBouton, message, etapes, enregistrerEntreePlus } from '../core/ui.js';
 import { morceaux } from '../core/arabe.js';
+import { boutonSignaler, estSignale } from '../core/signalement.js';
 import { getSourateLisible as getSourate, getSensMots, JUZ_AMMA, creerLecteur, texteSourate, getEcoute } from '../coran/api.js';
 import { getEtatSeance, commencerSeance, finirSeance } from '../seance/api.js';
 import { getMotsAReviser, reviserMot, ajouterMot, estDansMesMots } from '../mots/api.js';
 import { etapeChrono } from '../exercices/api.js';
 import { suivreRecitation } from '../lire/api.js';
 import { groupes } from '../lire/logique.js';
+import { pairesConversation } from './conversation.js';
 import { reperer, exemples, rappelsDuJour, RAPPELS, estVendredi } from './logique.js';
 import { REGARDER, leconDuCours, EXPLICATIONS_FACILES, questionsVerifier, reussi, bilanSemaine, ceQueJeSais } from './cours.js';
 import { getSeance, majSeance, etapesSeance, getEtat, noterVerification, noterRevisionRegle, finirSeanceCours } from './api.js';
@@ -49,13 +51,13 @@ enregistrerEntreePlus({ id: 'sunna', icone: 'coran', titre: 'Rappels de la Sunna
 const PAGES = { bilan: 'Bilan de la semaine', 'je-sais': 'Ce que je sais faire', lecon: 'Une règle', arabe: 'Arabe de tous les jours', sunna: 'Rappels de la Sunna' };
 enregistrerEcran('programme', {
   titre: (p) => PAGES[p[0]] ?? 'Ma séance du jour',
-  retour: (p) => (PAGES[p[0]] ? (p[0] === 'lecon' ? '#/programme/je-sais' : '#/plus') : '#/accueil'),
+  retour: (p) => (PAGES[p[0]] ? (p[0] === 'lecon' ? '#/programme/je-sais' : p[0] === 'arabe' && p[1] ? '#/programme/arabe' : '#/plus') : '#/accueil'),
   sansMenu: (p) => !PAGES[p[0]],
   async afficher(conteneur, [page, param]) {
     if (page === 'bilan') return afficherBilan(conteneur);
     if (page === 'je-sais') return afficherJeSais(conteneur);
     if (page === 'lecon') return afficherRegle(conteneur, leconDuCours(param) ?? leconDuCours('fatha'));
-    if (page === 'arabe') return afficherArabe(conteneur);
+    if (page === 'arabe') return param === 'conversation' ? afficherConversation(conteneur) : param ? afficherLeconArabe(conteneur, Number(param)) : afficherArabe(conteneur);
     if (page === 'sunna') return afficherSunna(conteneur);
     return afficherEtape(conteneur, page);
   },
@@ -380,15 +382,97 @@ function afficherSunna(conteneur) {
 // ---------- Arabe de tous les jours (phrases vérifiées par 2 IA) ----------
 let lecons = null;
 const chargerLecons = () => (lecons ??= fetch(new URL('../../data/arabe/lecons.json', import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+// Une phrase : seulement si vérifiée par 2 IA et pas signalée (règle zéro erreur).
+const idPhrase = (l, k) => `arabe:${l + 1}:${k + 1}`;
+const phraseVisible = (d, l, k) => Boolean(d.verifie && d.lecons[l].phrases[k].ar && !estSignale('phrase', idPhrase(l, k)));
+// Écoute : voix arabe de l'iPhone (décision du 30/11, comme « Mes textes » ; jamais pour le Coran ni les adhkar).
+function dire(texte, { lent = false, apres } = {}) {
+  if (!('speechSynthesis' in window)) return false;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texte);
+  u.lang = 'ar-SA';
+  u.rate = lent ? 0.7 : 0.9;
+  if (apres) u.onend = apres;
+  speechSynthesis.speak(u);
+  return true;
+}
+window.addEventListener('hashchange', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
+const melanger = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+
 async function afficherArabe(conteneur) {
-  const donnees = await chargerLecons();
-  if (!donnees?.lecons?.length) { conteneur.append(message('Les leçons d’arabe ne sont pas encore là.')); return; }
-  conteneur.append(message('Lis chaque phrase à voix haute 3 fois.'));
-  donnees.lecons.forEach((l, i) => conteneur.append(el('div', { className: 'carte prog-lecon' },
-    el('h2', { textContent: `Leçon ${i + 1} · ${l.titre}` }),
-    el('p', { textContent: l.explication }),
-    el('ul', { className: 'prog-phrases' }, ...l.phrases.map((p) => el('li', {},
-      donnees.verifie && p.ar ? el('span', { className: 'arabe', lang: 'ar', dir: 'rtl', textContent: p.ar }) : null,
-      el('span', { textContent: p.fr })))),
-    donnees.verifie ? el('p', { className: 'badge-verifie', textContent: '✓ Vérifié par 2 IA' }) : null)));
+  const d = await chargerLecons();
+  if (!d?.lecons?.length) { conteneur.append(message('Les leçons d’arabe ne sont pas encore là.')); return; }
+  conteneur.append(message('Des phrases de tous les jours en arabe (fusha). Chaque phrase a été écrite par 2 IA, chacune de son côté : on garde seulement celles qui sont identiques.'),
+    lienBouton('Mode conversation', '#/programme/arabe/conversation', { gros: true, sousTexte: 'Une question en arabe : choisis la bonne réponse' }),
+    el('div', { className: 'prog-etapes' }, ...d.lecons.map((l, i) => el('a', { className: 'prog-etape', href: `#/programme/arabe/${i + 1}`, 'data-lecon': i + 1 },
+      el('span', { className: 'prog-coche' }, String(i + 1)),
+      el('span', { className: 'prog-texte' }, el('b', { textContent: l.titre }), el('small', { textContent: `${l.phrases.length} phrases` }))))));
+}
+
+async function afficherLeconArabe(conteneur, n) {
+  const d = await chargerLecons();
+  const l = d?.lecons?.[n - 1];
+  if (!l) { location.replace('#/programme/arabe'); return; }
+  changerTitre(`Leçon ${n}`);
+  conteneur.append(el('div', { className: 'carte prog-lecon' }, el('h2', { textContent: l.titre }), el('p', { textContent: l.explication })),
+    message('Écoute, puis répète à voix haute. « Répète après moi » : la phrase est dite lentement, puis c’est à toi.'));
+  l.phrases.forEach((p, k) => {
+    if (!phraseVisible(d, n - 1, k)) {
+      conteneur.append(el('div', { className: 'carte prog-phrase' }, el('p', { textContent: p.fr }), el('p', { className: 'credit', textContent: 'Phrase arabe pas encore vérifiée (ou signalée).' })));
+      return;
+    }
+    const aToi = el('p', { className: 'coach-retour bon', hidden: true, textContent: 'À toi ! Répète la phrase à voix haute.' });
+    conteneur.append(el('div', { className: 'carte prog-phrase', 'data-phrase': idPhrase(n - 1, k) },
+      el('p', { className: 'arabe', lang: 'ar', dir: 'rtl', textContent: p.ar }),
+      el('p', { className: 'prog-fr', textContent: p.fr }),
+      el('div', { className: 'prog-choix-ligne' },
+        boutonSecondaire('Écouter', () => dire(p.ar), { icone: 'ecouter' }),
+        boutonSecondaire('Répète après moi', () => { aToi.hidden = true; dire(p.ar, { lent: true, apres: () => { aToi.hidden = false; } }); }, { icone: 'repeter' })),
+      aToi,
+      el('p', { className: 'badge-verifie', textContent: '✓ Vérifié par 2 IA' }),
+      boutonSignaler('phrase', idPhrase(n - 1, k))));
+  });
+}
+
+// Mode conversation : une question en arabe (phrase vérifiée), choisir la bonne réponse (phrase vérifiée) parmi 3.
+async function afficherConversation(conteneur) {
+  const d = await chargerLecons();
+  const paires = pairesConversation(d, (l, k) => phraseVisible(d, l, k));
+  if (paires.length < 3) { conteneur.append(message('Pas encore assez de phrases vérifiées pour la conversation.')); return; }
+  changerTitre('Conversation');
+  const zone = el('div', { className: 'prog-exo' });
+  conteneur.append(message('Lis la question en arabe. Quelle est la bonne réponse ?'), zone);
+  const qs = melanger(paires).slice(0, 5);
+  let i = 0; let score = 0;
+  const une = () => {
+    if (i >= qs.length) {
+      zone.replaceChildren(el('p', { className: 'prog-score', textContent: `Score : ${score} / ${qs.length}` }),
+        grosBouton('Encore', () => { zone.replaceChildren(); afficherConversation(conteneur.replaceChildren() ?? conteneur); }, { icone: 'repeter' }));
+      return;
+    }
+    const q = qs[i];
+    // Les mauvaises réponses viennent d'AUTRES leçons : jamais deux réponses possibles à la même question.
+    const autres = melanger(paires.filter((x) => x.lecon !== q.lecon && x.reponse.ar !== q.reponse.ar)).slice(0, 2).map((x) => x.reponse);
+    const choix = melanger([q.reponse, ...autres]);
+    const retour = el('p', { className: 'coach-retour', hidden: true });
+    const boutons = choix.map((c) => {
+      const b = el('button', { type: 'button', className: 'prog-choix', 'data-bon': String(c === q.reponse) }, el('span', { className: 'arabe', lang: 'ar', dir: 'rtl', textContent: c.ar }));
+      b.addEventListener('click', () => {
+        const juste = c === q.reponse;
+        if (juste) score++;
+        boutons.forEach((x, k) => { x.disabled = true; if (choix[k] === q.reponse) x.classList.add('bon'); });
+        if (!juste) b.classList.add('erreur');
+        retour.hidden = false;
+        retour.className = `coach-retour${juste ? ' bon' : ''}`;
+        // Le sens français reste visible après la réponse (cahier).
+        retour.textContent = `${juste ? 'Juste !' : 'Non.'} « ${q.question.fr} » → « ${q.reponse.fr} »`;
+        zone.append(grosBouton(i < qs.length - 1 ? 'Question suivante' : 'Voir mon score', () => { i++; une(); }, { id: 'question-suivante' }));
+      });
+      return b;
+    });
+    zone.replaceChildren(el('p', { className: 'message-doux', textContent: `Question ${i + 1} sur ${qs.length}` }),
+      el('div', { className: 'carte centre' }, el('p', { className: 'arabe flash-mot', lang: 'ar', dir: 'rtl', textContent: q.question.ar })),
+      el('div', { className: 'prog-liste-choix' }, ...boutons), retour);
+  };
+  une();
 }

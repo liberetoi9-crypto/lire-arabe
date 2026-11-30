@@ -135,3 +135,12 @@ test('leçons d’arabe : français seulement tant que ce n’est pas vérifié 
   assert.ok(d.lecons.length >= 12);
   if (!d.verifie) for (const l of d.lecons) for (const p of l.phrases) assert.equal(p.ar, undefined);
 });
+
+test('conversation : question (« ? ») + réponse suivante de la même leçon ; phrases non vérifiées écartées', async () => {
+  const { pairesConversation } = await import('../../js/programme/conversation.js');
+  const d = JSON.parse(await readFile(new URL('data/arabe/lecons.json', racine), 'utf8'));
+  const p = pairesConversation(d);
+  assert.ok(p.length >= 6);
+  for (const x of p) { assert.ok(x.question.fr.trim().endsWith('?')); assert.ok(!x.reponse.fr.trim().endsWith('?')); }
+  assert.equal(pairesConversation(d, (l) => l !== 1).filter((x) => x.lecon === 2).length, 0, 'leçon cachée = aucune paire');
+});

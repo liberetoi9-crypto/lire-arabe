@@ -61,3 +61,6 @@
 .demo-etiquette.bon { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .demo-regarder .prog-mot { transition: none; } }
 #suivant-cours[hidden] { display: none; }
+.prog-phrase { display: grid; gap: 8px; margin-bottom: 10px; }
+.prog-phrase .arabe { font-size: calc(var(--taille-arabe) * .9); margin: 0; }
+.prog-fr { margin: 0; color: var(--doux); }
