@@ -41,3 +41,17 @@ Vidéo « 16 من 17 – برنامج مفاتح الطلب – تحفة الأ�
 - 36:07 : madd naturel → « حركتين » (2 temps). ✅ Source du « 2 temps » des voyelles longues.
 - 42:37 : madd muttasil (madd + hamza dans le même mot, ex. السماء) → « أربع أو خمس أو ست حركات » (4, 5 ou 6 temps). 18:55 : « ولا الضالين » → 6 temps. ✅ Source du « 4 à 6 temps » de la vague : remis dans le texte.
 - 43:14 : le madd séparé (munfasil) peut être raccourci quand l'imam lit vite. Noté, pas utilisé dans l'appli.
+
+## Musa'id at-Tayyar, « al-Muharrar fi 'Ulum al-Qur'an » (savant saoudien), chapitre « اصطلاحات الضبط لمصحف المدينة النبوية »
+Lu sur shamela.ws/book/13896, pages 276 à 301 : il cite le texte du comité du mushaf de Médine puis l'explique.
+- p. 279 : le signe du sukun (رأس خاء صغيرة) → la lettre n'a pas de voyelle et se prononce nettement. ✅ Sukun.
+- p. 280 : quand la lettre suivante a une shadda, la première se fond dedans (idgham). ✅ Shadda (en partie : lettre « appuyée »).
+- p. 283 : la voyelle écrite deux fois (ـٌ ـً ـٍ) = tanwin, prononcé. ✅ Tanwin.
+- p. 284 : petit mim = le N devient M. ✅ Iqlab.
+- p. 286 : les petites lettres sont des lettres à PRONONCER. Exemples : ذَلِكَ (petit alif), دَاوُودُ, رَبَّهُ كَانَ بِهِ بَصِيرًا (petits waw et ya après « hou » / « hi »). ✅ Petit alif, petits waw et ya.
+- p. 286 : quand la petite lettre remplace une autre lettre, on lit la petite lettre. Exemples : الرِّبَا, مُوسَى (ya sans points lu « aa »). ✅ Ya sans points avec petit alif.
+- p. 278 : le zéro allongé = alif muet quand on continue, lu à l'arrêt. Exemple : أَنَا. Noté, pas encore utilisé dans l'appli.
+
+## Encore sans source écrite (30/11)
+- Le son des voyelles (fatha « a », kasra « i », damma « ou »), la hamza, les 6 lettres qui ne s'attachent pas : c'est l'alphabet. Ce n'est pas une règle de tajwid, donc ce n'est dans aucun livre de tajwid.
+- L'alif de liaison (signe ٱ), le « ta » rond lu « h » à l'arrêt, les petits waw et ya qu'on ne dit pas à l'arrêt : ce sont des règles d'arrêt (waqf). Il faut une explication de la Jazariyya ou un cours sur le waqf.
