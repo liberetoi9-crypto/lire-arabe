@@ -60,3 +60,12 @@ Lu sur shamela.ws/book/13896, pages 276 à 301 : il cite le texte du comité du 
 Vers vérifiés sur deux copies en ligne (biglobe.ne.jp/~tayu/Alfiyah-Ibn-Malik.html et « Charh Ibn an-Nazim », vers 891 et suivants) :
 - « في الوقف تا تأنيث الاسم ها جعل » : à l'arrêt, le ta du féminin devient « h ». ✅ Le « ta » rond.
 - « للوصل همز سابق لا يثبت إلا إذا ابتدي به » : l'alif de liaison n'est prononcé que si on commence par lui. ✅ L'alif de liaison.
+
+## Dernières sources (30/11, recherche web + YouTube)
+- **Shadda** : 'Uthman al-Khamis, cours Tuhfa, 17:55 : la lettre avec shadda « ce n'est pas une lettre, ce sont deux lettres » (« حرفان »). ✅ « La lettre se dit DEUX fois ».
+- **Hamza** : Tuhfa, vers 8 : la hamza est la 1re des 6 lettres de la gorge (« همز فهاء… », « للحلق »). ✅ « Petit coup de gorge ».
+- **Fatha « a », damma « ou », kasra « i », sukun, voyelles longues** : programme officiel saoudien « لغتي », 1re année de primaire (wajibatisedu.com, unité 1 : son de la lettre, puis fatha, damma, kasra, puis le madd avec alif, waw et ya, puis le sukun). ✅
+- **Les 6 lettres qui ne s'attachent pas (ا د ذ ر ز و)** : même programme saoudien de 1re année (fiches d'un enseignant, x.com/mnor3650) et cours d'écriture (youtube.com/watch?v=Fhux0TOQewk). ✅
+- **Petits waw et ya muets à l'arrêt** : règle de tous les lecteurs : la silah se fait « en continuant, pas à l'arrêt » (« وصلاً لا وقفًا »), et à l'arrêt on s'arrête sur un sukun (alitkaan.com/هاء-الكناية, alagme.com). Sites de tajwid, pas un savant salafi nommé. ✅ (source secondaire)
+
+→ Les 22 leçons ont maintenant chacune au moins une source. Les moins fortes : l'alphabet (programme d'école) et la silah à l'arrêt (sites de tajwid).
