@@ -18,7 +18,8 @@ Tout ce qui touche au texte arabe (Coran, adhkar), aux récitateurs ou à la rè
 12. **Défaut trouvé par Codex, corrigé** : un verset que tu as signalé restait dans les exercices de « Lire ». Il n'y est plus.
 13. **Madd** : j'ai remplacé « 4 à 5 temps » par « de 4 à 6 temps selon le cas » (remarque de Codex). Voir aussi la question C ci-dessous.
 14. **Codex** : il a fait X20 (les phrases), X22 (sa relecture, avec 7 remarques) et une partie de X23 (les résultats pour le coach). Puis il a atteint sa limite d'utilisation (« reviens à 5 h 33 »). J'ai enregistré son travail sur la branche `codex/nuit`. X19 (vérifier les sens des mots) est bloqué : son bac à sable n'a pas Internet.
-15. **Claude in Chrome sur Edge** : pas utilisé, car je n'avais pas de vraie question à poser (les décisions ci-dessus sont petites et réversibles).
+15. **Arabe de tous les jours (début)** : dans Plus, 12 leçons. Pour chaque phrase : Écouter, Répète après moi (voix de l’iPhone), badge « Vérifié par 2 IA » et Signaler (la phrase est alors cachée). Il y a aussi un **mode conversation** : une question en arabe, tu choisis la bonne réponse parmi 3. Pas encore fait : l’enregistrement de ta voix (Codex, X5), l’explication des mots nouveaux, et les 10 thèmes (se présenter, famille…). Ces thèmes passeront par la double vérification avec Codex.
+16. **Claude in Chrome sur Edge** : pas utilisé, car je n'avais pas de vraie question à poser (les décisions ci-dessus sont petites et réversibles).
 
 ## Questions pour toi (j'attends ta réponse)
 **A. Adhkar : quelle source ?** (je n'ai RIEN choisi, c'est la règle zéro erreur)
