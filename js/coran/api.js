@@ -95,21 +95,25 @@ export async function getTraduction(cle, id = getTraductionActive()) {
 
 // (idNote) => Promise<texte de la note Hamidullah (quran.com)>
 export const getNoteHamidullah = (idNote) => chargerNoteQuranCom(idNote);
-// ('112:1') => Promise<[{ position, sens, langue: 'fr'|'en', sensEn, source }]> — sens de chaque mot.
-// Français quand il existe (data/coran/sens-fr.json : anglais de quran.com traduit, Hamidullah en priorité), sinon anglais de quran.com.
-// sens = null si quran.com n'a pas exactement le même mot à cette place (on n'affiche alors rien).
+// ('112:1') => Promise<[{ position, sens, langue: 'fr'|null, source }]> — sens de chaque mot, TOUJOURS en français.
+// Français validé (data/coran/sens-fr.json : anglais de quran.com traduit, Hamidullah en priorité) ; sinon sens = null
+// et l'écran affiche SENS_EN_VERIFICATION. Règle du 30/11 : l'anglais ne s'affiche jamais (il n'est même plus renvoyé).
 let sensFr = null;
 export const chargerSensFr = () => (sensFr ??= fetch(new URL('../../data/coran/sens-fr.json', import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 export const MENTION_SENS_FR = 'Sens traduit de l’anglais (quran.com), vérifié avec Hamidullah';
+export const SENS_EN_VERIFICATION = 'Sens en cours de vérification';
+// Logique pure (testée) : sens quran.com [{ position, sens }] + liste française du verset → sens français ou null.
+export function fusionnerSens(sensQuranCom, listeFr) {
+  const okFr = Array.isArray(listeFr) && listeFr.length === sensQuranCom.length;
+  return sensQuranCom.map((x, i) => (okFr && x.sens && listeFr[i]
+    ? { position: x.position, sens: listeFr[i], langue: 'fr', source: MENTION_SENS_FR }
+    : { position: x.position, sens: null, langue: null, source: null }));
+}
 export async function getSensMots(cle) {
   cleValide(cle);
   const v = await getVerset(cle);
   const [d, fr] = await Promise.all([chargerQuranCom(await getSourate(v.sourate)).then((m) => m.get(cle)), chargerSensFr()]);
-  const liste = fr?.versets?.[cle];
-  const okFr = liste && liste.length === d.sens.length;
-  return d.sens.map((x, i) => (okFr && x.sens
-    ? { ...x, sens: liste[i], sensEn: x.sens, langue: 'fr', source: MENTION_SENS_FR }
-    : { ...x, sensEn: x.sens, source: 'quran.com (mot à mot, anglais)' }));
+  return fusionnerSens(d.sens, fr?.versets?.[cle]);
 }
 // ---- Récitateurs et sons (C4) ----
 // () => [{ id, nom, riwaya, principal }] : seulement les récitateurs autorisés (liste fermée, Hafs).

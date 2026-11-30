@@ -5,11 +5,11 @@
 //   #/lire/recitation[/n]     « Suis la récitation » : Husary récite, le mot dit s'allume ; la vitesse monte à chaque sourate finie
 // Texte : fichiers officiels (quran.com, contrôlés avec Tanzil). Son : everyayah, Husary mu'allim.
 // Moments des mots : quran.com (data/coran/segments-husary-muallim.json), servent SEULEMENT à allumer le mot.
-// Sens des mots : français (anglais de quran.com traduit, Hamidullah en priorité), sinon anglais de quran.com. Traduction du verset : Hamidullah (quran.com), telle quelle.
+// Sens des mots : français seulement (anglais de quran.com traduit, Hamidullah en priorité), sinon « en vérification ». Traduction du verset : Hamidullah (quran.com), telle quelle.
 import { enregistrerEcran, changerTitre } from '../core/routeur.js';
 import { el, icone, grosBouton, boutonSecondaire, message, enregistrerEntreePlus } from '../core/ui.js';
 import { lire, ecrire } from '../core/stockage.js';
-import { getSourate, getListeSourates, ordreJuzAmma, urlAudio, getSensMots, getTraduction, MENTION_SENS_FR } from '../coran/api.js';
+import { getSourate, getListeSourates, ordreJuzAmma, urlAudio, getSensMots, getTraduction, MENTION_SENS_FR, SENS_EN_VERIFICATION } from '../coran/api.js';
 import { NIVEAUX_FLASH, motsPourNiveau, questionFlash, DUREE_FLASH, nouvelleDuree, groupes, RYTHMES, VITESSES_RECITATION, vitesseSuivante, motAuTemps } from './logique.js';
 
 const NB_QUESTIONS = 10;
@@ -136,10 +136,10 @@ async function jeuFlash(conteneur, niveau) {
     if (!juste) b.classList.add('faux');
     dureeMs = nouvelleDuree(dureeMs, juste, serie);
     // Le sens du mot, puis on passe au suivant quand il veut.
-    const sens = el('p', { className: 'sens-flash', lang: 'en', textContent: '…' });
+    const sens = el('p', { className: 'sens-flash', lang: 'fr', textContent: '…' });
     cadre.replaceChildren(el('p', { className: 'arabe flash-mot', lang: 'ar', dir: 'rtl', textContent: q.bon.texte }), sens,
       el('small', { className: 'credit', textContent: `${MENTION_SENS_FR} · ${q.bon.cle}` }));
-    sensVerset(q.bon.cle).then((m) => { sens.textContent = m.get(q.bon.position) ? `« ${m.get(q.bon.position)} »` : 'Sens pas disponible pour ce mot.'; });
+    sensVerset(q.bon.cle).then((m) => { sens.textContent = m.get(q.bon.position) ? `« ${m.get(q.bon.position)} »` : `${SENS_EN_VERIFICATION}.`; });
     // Bouton dans le cadre, juste sous le sens : toujours visible, jamais caché par le menu.
     cadre.append(grosBouton(numero < NB_QUESTIONS ? 'Mot suivant' : 'Voir mon score', () => (numero < NB_QUESTIONS ? question() : fin()), { id: 'mot-suivant' }));
     cadre.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -156,17 +156,17 @@ async function jeuFlash(conteneur, niveau) {
 }
 
 // ---- Affichage d'un verset mot par mot (texte exact de la source) ----
-// Sous chaque mot : son sens en anglais (quran.com), ajouté dès qu'il est chargé.
+// Sous chaque mot : son sens en français, ajouté dès qu'il est chargé (sinon « en vérification »).
 function ligneVerset(v, classe = '') {
   const ligne = el('p', { className: `arabe verset avec-sens ${classe}`, lang: 'ar', dir: 'rtl', 'data-cle': v.cle });
   const sens = [];
   v.mots.forEach((m, i) => {
-    const s = el('span', { className: 'sens-mot', lang: 'en', dir: 'ltr' });
+    const s = el('span', { className: 'sens-mot', lang: 'fr', dir: 'ltr' });
     sens.push([m.position, s]);
     ligne.append(el('span', { className: 'mot-bloc' }, el('span', { className: 'mot', textContent: m.texte, 'data-position': m.position }), s));
     if (i < v.mots.length - 1) ligne.append(' ');
   });
-  sensVerset(v.cle).then((carte) => sens.forEach(([pos, s]) => { s.textContent = carte.get(pos) ?? ''; }));
+  sensVerset(v.cle).then((carte) => sens.forEach(([pos, s]) => { s.textContent = carte.get(pos) ?? 'en vérification'; s.classList.toggle('en-verification', !carte.has(pos)); }));
   return ligne;
 }
 

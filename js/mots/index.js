@@ -2,7 +2,7 @@
 // Le mot arabe est toujours relu dans le texte officiel (sourate + verset + position) : jamais recopié à la main.
 import { enregistrerEcran } from '../core/routeur.js';
 import { el, grosBouton, lienBouton, boutonSecondaire, ouvrirFeuille, message } from '../core/ui.js';
-import { getVerset, getListeSourates, chargerMotsFrequents } from '../coran/api.js';
+import { getVerset, getListeSourates, chargerMotsFrequents, SENS_EN_VERIFICATION } from '../coran/api.js';
 import { estSignale } from '../core/signalement.js';
 import { getMesMots, getMotsAReviser, retirerMot, reviserMot } from './api.js';
 
@@ -15,6 +15,9 @@ async function depuisLaSource(m) {
   return { verset: v, mot };
 }
 
+// Règle du 30/11 : jamais d'anglais. Un mot gardé avant (sens anglais) affiche « en vérification ».
+const sensFr = (m) => (m.sens && m.langue !== 'en' ? m.sens : SENS_EN_VERIFICATION);
+const sourceFr = (m) => (m.sens && m.langue !== 'en' ? m.source : null);
 const lienVerset = (m) => `#/coran/${m.sourate}/${m.verset}/${m.position}`;
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
@@ -50,7 +53,7 @@ async function afficherListe(conteneur) {
     try {
       const { mot } = await depuisLaSource(m);
       ligne.append(
-        el('span', { className: 'ligne-mot-texte' }, el('b', { textContent: m.sens ?? 'Sens pas disponible' }), el('small', { textContent: `${noms.get(m.sourate)} · verset ${m.verset}${m.source ? ' · ' + m.source : ''}` })),
+        el('span', { className: 'ligne-mot-texte' }, el('b', { textContent: sensFr(m) }), el('small', { textContent: `${noms.get(m.sourate)} · verset ${m.verset}${sourceFr(m) ? ' · ' + sourceFr(m) : ''}` })),
         el('span', { className: 'arabe coran', lang: 'ar', dir: 'rtl', textContent: mot.texte }));
     } catch (e) {
       ligne.append(el('span', { className: 'ligne-mot-texte' }, el('small', { textContent: e.message })));
@@ -87,8 +90,8 @@ async function afficherRevision(conteneur) {
       ligneVerset.append(el('span', { className: x.position === m.position ? 'mot mot-cible' : 'mot', textContent: x.texte }), k < verset.mots.length - 1 ? ' ' : '');
     });
     dos.append(
-      el('p', { className: 'sens', textContent: m.sens ?? 'Sens pas disponible' }),
-      ...(m.source ? [el('p', { className: 'credit centre', textContent: `Sens : ${m.source}` })] : []),
+      el('p', { className: 'sens', textContent: sensFr(m) }),
+      ...(sourceFr(m) ? [el('p', { className: 'credit centre', textContent: `Sens : ${sourceFr(m)}` })] : []),
       ligneVerset,
       el('div', { className: 'deux-boutons' },
         grosBouton('Je savais', () => { reviserMot(m.id, true); i++; carte(); }, { icone: 'ok' }),

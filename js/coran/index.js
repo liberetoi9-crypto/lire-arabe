@@ -11,7 +11,7 @@ import { getSourate, getVerset, getListeSourates, ordreJuzAmma, SOURCE_TEXTE,
   getRecitateurs, getRecitateurActif, setRecitateurActif, creerLecteur,
   recitateurPourSourate, getSonsAVerifier, noterVerificationSon,
   chargerMotsFrequents, estMotFrequent, getColorerFrequents, setColorerFrequents,
-  getTraduction, getTraductions, getTraductionActive, setTraductionActive, getNoteHamidullah, getSensMots } from './api.js';
+  getTraduction, getTraductions, getTraductionActive, setTraductionActive, getNoteHamidullah, getSensMots, SENS_EN_VERIFICATION } from './api.js';
 import { ajouterMot, estDansMesMots } from '../mots/api.js';
 import { getEcoute, ouvrirReglagesEcoute } from './reglages.js';
 
@@ -414,8 +414,8 @@ on('mot:touche', async ({ source, cle, position, texte }) => {
   let infos = null;
   try {
     infos = (await getSensMots(cle)).find((x) => x.position === position);
-    sens.textContent = infos?.sens ? `« ${infos.sens} »` : 'Sens pas disponible pour ce mot.';
-    if (infos?.sens) sens.nextElementSibling.after(el('p', { className: 'credit centre', textContent: infos.langue === 'fr' ? infos.source : 'Sens en anglais · quran.com' }));
+    sens.textContent = infos?.sens ? `« ${infos.sens} »` : `${SENS_EN_VERIFICATION}.`;
+    if (infos?.sens) sens.nextElementSibling.after(el('p', { className: 'credit centre', textContent: infos.source }));
   } catch (e) { sens.textContent = e.message; }
   bouton.onclick = () => {
     ajouterMot({ cle, position, sens: infos?.sens ?? null, langue: infos?.langue ?? null, source: infos?.source ?? null });

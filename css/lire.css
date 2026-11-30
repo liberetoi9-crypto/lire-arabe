@@ -41,3 +41,4 @@
 .traduction-lire { font-size: 1rem; line-height: 1.5; margin: 8px 4px 14px; color: var(--texte); }
 .traduction-lire .credit { color: var(--doux); }
 .mention-sens { text-align: center; color: var(--doux); font-size: .8rem; margin: 4px 0; }
+.sens-mot.en-verification { font-style: italic; opacity: .6; }

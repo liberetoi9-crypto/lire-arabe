@@ -216,7 +216,7 @@ async function afficherMots(conteneur) {
     el('span', { className: 'arabe', lang: 'ar', dir: 'rtl', textContent: m.texte }),
     el('span', { className: 'sens', textContent: m.sens }),
     el('small', { className: 'credit', textContent: m.cle }))));
-  conteneur.append(el('p', { className: 'credit centre', textContent: choisis[0].langue === 'fr' ? choisis[0].source : 'Sens en anglais · quran.com' }),
+  conteneur.append(el('p', { className: 'credit centre', textContent: choisis[0].source }),
     grosBouton(`Je garde ces ${choisis.length} mots`, () => {
       choisis.forEach(({ cle, position, sens, langue, source }) => ajouterMot({ cle, position, sens, langue, source }));
       cocher('mots');
