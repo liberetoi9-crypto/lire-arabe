@@ -10,7 +10,7 @@
 import { enregistrerEcran, changerTitre } from '../core/routeur.js';
 import { el, icone, grosBouton, boutonSecondaire, lienBouton, message, etapes, enregistrerEntreePlus } from '../core/ui.js';
 import { morceaux } from '../core/arabe.js';
-import { getSourate, getSensMots, JUZ_AMMA, creerLecteur, texteSourate, getEcoute } from '../coran/api.js';
+import { getSourateLisible as getSourate, getSensMots, JUZ_AMMA, creerLecteur, texteSourate, getEcoute } from '../coran/api.js';
 import { getEtatSeance, commencerSeance, finirSeance } from '../seance/api.js';
 import { getMotsAReviser, reviserMot, ajouterMot, estDansMesMots } from '../mots/api.js';
 import { etapeChrono } from '../exercices/api.js';
@@ -147,7 +147,7 @@ function revisionMots(zone, suivant) {
       boutonSecondaire('Je ne savais pas', () => { reviserMot(m.id, false); i++; carte(); }),
       grosBouton('Je savais', () => { reviserMot(m.id, true); i++; carte(); }));
     const motArabe = el('p', { className: 'arabe flash-mot', lang: 'ar', dir: 'rtl', textContent: '…' });
-    getSourate(m.sourate).then((s) => { motArabe.textContent = s.versets[m.verset - 1].mots.find((x) => x.position === m.position)?.texte ?? ''; });
+    getSourate(m.sourate).then((s) => { motArabe.textContent = s.versets.find((v) => v.cle === m.cle)?.mots.find((x) => x.position === m.position)?.texte ?? ''; });
     zone.replaceChildren(el('p', { className: 'message-doux', textContent: `Mot ${i + 1} sur ${aReviser.length} : que veut-il dire ?` }),
       el('div', { className: 'carte centre' }, motArabe, sens),
       grosBouton('Voir le sens', (e) => { sens.hidden = false; boutons.hidden = false; e.currentTarget.remove(); }, { id: 'voir-sens' }), boutons);
@@ -186,7 +186,7 @@ function ecouter(cle) {
 // Jour 1 : « bien regarder » — démonstration animée (lettre par lettre = mauvais, mot entier puis groupes = bon) + conseils.
 async function demoRegarder(conteneur, suivant) {
   const lecon = leconDuCours(REGARDER);
-  const v = (await getSourate(112)).versets[0]; // texte officiel
+  const v = (await getSourate(112)).versets[0] ?? (await getSourate(1)).versets[0]; // texte officiel, versets signalés exclus
   const scene = el('p', { className: 'arabe verset demo-regarder', lang: 'ar', dir: 'rtl' });
   const etiquette = el('p', { className: 'demo-etiquette' });
   const blocs = v.mots.map((m) => ({ m, span: motColore(m.texte, []) }));

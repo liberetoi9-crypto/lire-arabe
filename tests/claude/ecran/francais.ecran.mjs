@@ -72,3 +72,15 @@ test('Mes mots : un ancien mot gardé en anglais affiche « en vérification »'
   assert.match(t, /Sens en cours de vérification/);
   assert.ok(!/This|anglais/.test(t), t);
 });
+
+// Remarque de Codex (X22, 30/11) : un verset signalé ne doit plus être proposé dans les exercices.
+test('verset signalé (112:2) : absent de « Lire » (groupes) et du cours', async () => {
+  await page.evaluate(() => localStorage.setItem('la:signalements', JSON.stringify([{ type: 'coran', id: '112:2', raison: '', date: '2026-11-30' }])));
+  await page.goto(adresse + '#/lire/groupes/112');
+  await page.waitForSelector('#commencer-groupes');
+  assert.match(await page.textContent('#ecran'), /3 versets/);
+  await page.goto(adresse + '#/lire/recitation/112');
+  await page.waitForSelector('.texte-recitation .verset');
+  assert.deepEqual(await page.$$eval('.texte-recitation .verset', (l) => l.map((v) => v.dataset.cle)), ['112:1', '112:3', '112:4']);
+  await page.evaluate(() => localStorage.removeItem('la:signalements'));
+});

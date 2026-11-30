@@ -5,6 +5,7 @@ import { recitateursDisponibles, trouverRecitateur, construireUrl,
   SOURATES_A_VERIFIER, etatVerification, recitateurEffectif } from './recitateurs.js';
 import { fabriquerLecteur } from './lecteur.js';
 import { lire, ecrire } from '../core/stockage.js';
+import { estSignale } from '../core/signalement.js';
 import { squelette } from './frequents.js';
 import { TRADUCTIONS, chargerQuranCom, chargerNoteQuranCom, chargerRachid, chargerVersionRachid } from './traductions.js';
 
@@ -16,6 +17,11 @@ export const JUZ_AMMA = Array.from({ length: 37 }, (_, i) => 78 + i); // sourate
 // Les objets renvoyés sont gelés : personne ne peut modifier le texte par erreur.
 export async function getSourate(n) {
   return gelerProfond(await chargerSourate(n));
+}
+// Pour les exercices (Lire, Mon cours) : la sourate SANS les versets signalés (mis de côté jusqu'à vérification).
+export async function getSourateLisible(n) {
+  const s = await getSourate(n);
+  return { ...s, versets: s.versets.filter((v) => !estSignale('coran', v.cle)) };
 }
 
 // ('112:1') => Promise<verset>. Vérifie que le verset renvoyé est EXACTEMENT celui demandé.

@@ -9,7 +9,7 @@
 import { enregistrerEcran, changerTitre } from '../core/routeur.js';
 import { el, icone, grosBouton, boutonSecondaire, message, enregistrerEntreePlus } from '../core/ui.js';
 import { lire, ecrire } from '../core/stockage.js';
-import { getSourate, getListeSourates, ordreJuzAmma, urlAudio, getSensMots, getTraduction, MENTION_SENS_FR, SENS_EN_VERIFICATION } from '../coran/api.js';
+import { getSourateLisible as getSourate, getListeSourates, ordreJuzAmma, urlAudio, getSensMots, getTraduction, MENTION_SENS_FR, SENS_EN_VERIFICATION } from '../coran/api.js';
 import { NIVEAUX_FLASH, motsPourNiveau, questionFlash, DUREE_FLASH, nouvelleDuree, groupes, RYTHMES, VITESSES_RECITATION, vitesseSuivante, motAuTemps } from './logique.js';
 
 const NB_QUESTIONS = 10;
