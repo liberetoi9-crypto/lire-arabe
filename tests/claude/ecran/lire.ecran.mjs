@@ -41,10 +41,10 @@ const tropPetits = () => page.$$eval('button, a', (els) => els
 const visibleAuDoigt = (sel) => page.$eval(sel, (b) => { const r = b.getBoundingClientRect(); const x = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return b.contains(x); });
 const pasDeDefilementLateral = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
-test('menu : « Lire » en premier, 5 onglets, accueil de la partie avec 3 exercices', async () => {
+test('« Lire » est rangé dans Plus (4 onglets), accueil de la partie avec 3 exercices', async () => {
   const onglets = await page.$$eval('nav.menu a', (as) => as.map((a) => a.dataset.onglet));
-  assert.deepEqual(onglets, ['lire', 'accueil', 'coran', 'mots', 'plus']);
-  assert.equal(await page.getAttribute('nav.menu a.actif', 'data-onglet'), 'lire');
+  assert.deepEqual(onglets, ['accueil', 'coran', 'mots', 'plus']);
+  assert.equal(await page.getAttribute('nav.menu a.actif', 'data-onglet'), 'plus');
   assert.deepEqual(await page.$$eval('.carte-exo', (c) => c.map((x) => x.dataset.exo)), ['flash', 'groupes', 'recitation']);
   assert.deepEqual(await tropPetits(), []);
   assert.ok(await pasDeDefilementLateral());

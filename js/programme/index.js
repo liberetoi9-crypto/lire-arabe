@@ -19,7 +19,7 @@ import { getJour, etapesDuJour, cocher, peutFinir, finirJour, noterSourate, sour
 const ADRESSES = { revision: '#/mots/revision', lecon: null, lecture: '#/seance', mots: '#/programme/mots', arabe: '#/programme/arabe', sourates: '#/programme/sourates', regles: '#/programme/quiz' };
 
 enregistrerEcran('programme', {
-  titre: (p) => ({ lecon: 'Règle du jour', quiz: 'Quiz de la semaine', mots: 'Mots du jour', sourates: 'Sourates de la semaine', arabe: 'Arabe', sunna: 'Rappels de la Sunna' })[p[0]] ?? 'Mon programme',
+  titre: (p) => ({ lecon: 'Règle du jour', quiz: 'Quiz de la semaine', mots: 'Mots du jour', sourates: 'Sourates de la semaine', arabe: 'Arabe', sunna: 'Rappels de la Sunna' })[p[0]] ?? 'Ma séance du jour',
   retour: (p) => (p[0] ? '#/programme' : '#/accueil'),
   async afficher(conteneur, [page, param]) {
     if (page === 'lecon') return afficherLecon(conteneur, Number(param) || getJour().lecon || 1);

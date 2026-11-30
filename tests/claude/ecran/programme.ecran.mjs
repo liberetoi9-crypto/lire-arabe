@@ -45,8 +45,9 @@ const changerJour = (fn) => page.evaluate((code) => {
   localStorage.setItem('la:programme.jour', JSON.stringify(j));
 }, fn);
 
-test('accueil : « Commencer le jour 1 » mène au programme (5 étapes, révision cochée car aucun mot)', async () => {
-  assert.match(await page.textContent('#commencer'), /Commencer le jour 1/);
+test('accueil : « Commencer ma séance du jour » mène au jour 1 (5 étapes, révision cochée car aucun mot)', async () => {
+  assert.match(await page.textContent('#commencer'), /Commencer ma séance du jour/);
+  assert.match(await page.textContent('#commencer'), /Jour 1/);
   await page.click('#commencer');
   await page.waitForSelector('.prog-etapes');
   assert.equal(await page.textContent('.prog-jour'), 'Jour 1');
@@ -109,7 +110,7 @@ test('5 mots du jour : sens en français, « Je garde » → dans Mes mots, éta
 test('jour pas fini → repris le lendemain ; les mots gardés sont à réviser', async () => {
   await changerJour("j.date = '2000-01-01';");
   await aller('#/accueil', '.accueil');
-  assert.match(await page.textContent('#commencer'), /Continuer le jour 1/);
+  assert.match(await page.textContent('#commencer'), /Continuer ma séance du jour/);
   await aller('#/programme', '.prog-etapes');
   assert.equal(await page.textContent('.prog-jour'), 'Jour 1');
   assert.ok(!(await fait('revision')), 'mots ajoutés = à réviser');

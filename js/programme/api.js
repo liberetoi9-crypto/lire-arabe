@@ -1,7 +1,8 @@
 // Propriétaire : Claude Code. « Mon programme » : un jour = des étapes cochées. SEUL fichier du programme importable par les autres modules.
 // Un jour par date (7 jours sur 7) ; le 7e jour de chaque semaine = révision. Un jour pas fini reste le même le lendemain.
 import { lire, ecrire } from '../core/stockage.js';
-import { estJourRevision, leconDuJour, semaineDuJour } from './logique.js';
+import { estJourRevision, leconDuJour, semaineDuJour, getLecon } from './logique.js';
+import { getMotsAReviser } from '../mots/api.js';
 
 const aujourdhui = () => new Date().toLocaleDateString('sv'); // AAAA-MM-JJ, heure du téléphone
 
@@ -80,3 +81,17 @@ export function leconsDeLaSemaine(n) {
 }
 // Rang du jour « nouveau » (1, 2, 3…) : sert à choisir la leçon d'arabe.
 export const rangNouveau = (n) => n - Math.floor(n / 7);
+
+// Message du coach à l'accueil (version simple du 30/11, basée sur ce qui est enregistré ; le coach complet = tâche C20).
+// Renvoie 1 à 3 phrases courtes en français simple.
+export function messageCoach(j = getJour()) {
+  if (j.fini) return [`Jour ${j.n} fini, bravo !`, 'Demain, on continue. Repose-toi bien.'];
+  const lignes = [];
+  const hier = lire('programme.joursFinis', 0);
+  if (hier > 0) lignes.push(`Tu as déjà fini ${hier} jour${hier > 1 ? 's' : ''}. Continue comme ça !`);
+  else lignes.push('Bienvenue ! On commence tout doucement.');
+  const aReviser = getMotsAReviser().length;
+  if (j.revision) lignes.push('Aujourd’hui : on révise toute la semaine, sans rien de nouveau.');
+  else lignes.push(`Aujourd’hui : ${getLecon(j.lecon).titre.toLowerCase()}${aReviser ? `, et ${aReviser} mot${aReviser > 1 ? 's' : ''} à réviser` : ''}.`);
+  return lignes;
+}

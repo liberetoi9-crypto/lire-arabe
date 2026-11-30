@@ -1,6 +1,6 @@
 // Propriétaire : Claude Code. Tests d'ÉCRAN dans WebKit (le moteur de Safari), taille iPhone.
 // Lancer : npm run test:ecran   (Internet nécessaire : police, sens des mots, traductions)
-// Nouvelle mise en page (C13/C14) : menu 5 onglets (Lire ajouté le 11/11), ⚙️, barre du bas, feuilles qui montent du bas.
+// Nouvelle mise en page (C13/C14) : menu 4 onglets (cahier du 30/11 : Lire rangé dans Plus), ⚙️, barre du bas, feuilles qui montent du bas.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -81,18 +81,19 @@ test('Safari : la police uthmani officielle est chargée', async () => {
   assert.ok(ok);
 });
 
-test('menu du bas : 5 onglets, « Lire » en premier (icône + mot), tous visibles, sans défilement', async () => {
+test('menu du bas : 4 onglets (icône + mot), tous visibles, sans défilement', async () => {
   await aller('#/accueil', '.accueil');
   const onglets = await page.$$eval('.menu a', (as) => as.map((a) => [a.textContent.trim(), Boolean(a.querySelector('svg'))]));
-  assert.deepEqual(onglets, [['Lire', true], ['Accueil', true], ['Coran', true], ['Mes mots', true], ['Plus', true]]);
+  assert.deepEqual(onglets, [['Accueil', true], ['Coran', true], ['Mes mots', true], ['Plus', true]]);
   assert.ok(await page.$eval('.menu', (m) => m.scrollWidth <= m.clientWidth));
 });
 
-test('accueil : un seul gros bouton « Commencer le jour 1 » (mon programme)', async () => {
+test('accueil : message du coach + un seul gros bouton « Commencer ma séance du jour »', async () => {
   await vider();
   await aller('#/accueil', '.accueil');
   assert.equal(await page.$$eval('#ecran .gros-bouton', (b) => b.length), 1);
-  assert.match(await page.textContent('#ecran .gros-bouton'), /Commencer le jour 1/);
+  assert.match(await page.textContent('#ecran .gros-bouton'), /Commencer ma séance du jour/);
+  assert.match(await page.textContent('.coach'), /Bienvenue/);
   assert.equal(await page.$$eval('#ecran button, #ecran a', (b) => b.length), 1, 'rien d\'autre à toucher');
 });
 

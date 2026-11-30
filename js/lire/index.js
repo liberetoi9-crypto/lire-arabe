@@ -7,7 +7,7 @@
 // Moments des mots : quran.com (data/coran/segments-husary-muallim.json), servent SEULEMENT à allumer le mot.
 // Sens des mots : français (anglais de quran.com traduit, Hamidullah en priorité), sinon anglais de quran.com. Traduction du verset : Hamidullah (quran.com), telle quelle.
 import { enregistrerEcran, changerTitre } from '../core/routeur.js';
-import { el, icone, grosBouton, boutonSecondaire, message } from '../core/ui.js';
+import { el, icone, grosBouton, boutonSecondaire, message, enregistrerEntreePlus } from '../core/ui.js';
 import { lire, ecrire } from '../core/stockage.js';
 import { getSourate, getListeSourates, ordreJuzAmma, urlAudio, getSensMots, getTraduction, MENTION_SENS_FR } from '../coran/api.js';
 import { NIVEAUX_FLASH, motsPourNiveau, questionFlash, DUREE_FLASH, nouvelleDuree, groupes, RYTHMES, VITESSES_RECITATION, vitesseSuivante, motAuTemps } from './logique.js';
@@ -22,10 +22,12 @@ const duree = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? `${s} s
 let nettoyer = () => {};
 window.addEventListener('hashchange', () => { nettoyer(); nettoyer = () => {}; });
 
+enregistrerEntreePlus({ id: 'lire', icone: 'lire', titre: 'Lire', sousTitre: 'Mot flash, groupes, suis la récitation', adresse: '#/lire', ordre: 5 });
+
 enregistrerEcran('lire', {
   titre: 'Lire',
-  onglet: 'lire',
-  retour: (p) => (p.length === 0 ? undefined : p.length === 1 ? '#/lire' : `#/lire/${p[0]}`),
+  onglet: 'plus', // cahier du 30/11 : 4 onglets maximum, « Lire » est rangé dans Plus
+  retour: (p) => (p.length === 0 ? '#/plus' : p.length === 1 ? '#/lire' : `#/lire/${p[0]}`),
   async afficher(conteneur, [exo, choix]) {
     if (!exo) return accueil(conteneur);
     if (exo === 'flash') return choix in NIVEAUX_FLASH ? jeuFlash(conteneur, choix) : choixNiveau(conteneur);

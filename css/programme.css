@@ -40,3 +40,5 @@
 .prog-phrases { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 .prog-attente { color: var(--doux); line-height: 1.5; }
 .centre { text-align: center; }
+.coach { display: grid; gap: 4px; max-width: 32em; margin: 0 auto 8px; padding: 14px 16px; border-radius: var(--rayon); background: var(--accent-clair); text-align: center; line-height: 1.45; }
+.coach p { margin: 0; }
