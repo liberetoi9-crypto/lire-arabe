@@ -1,0 +1,25 @@
+# Vérification des explications de Mon cours (choix B de Zakou, 30/11)
+
+On compare chaque explication de `js/programme/logique.js` à un livre reconnu, puis on écrit la source sous la règle.
+
+## Les livres utilisés
+
+- **Tuhfat al-Atfal**, d'al-Jamzuri : le poème de tajwid qu'on apprend aux débutants. Texte complet lu sur dr-nadyelkot.com (vers numérotés 1 à 61).
+- **Al-Muqaddima al-Jazariyya**, d'Ibn al-Jazari : vers de la qalqala lus sur ar.wikisource.org et mawdoo3.com.
+- **La page « Signes du mushaf »** à la fin du mushaf de Médine (complexe du roi Fahd) : elle explique chaque petit signe.
+
+## Résultat, leçon par leçon
+
+| Leçon | Source | Verdict |
+|---|---|---|
+| Le N qui devient M (iqlab) | Tuhfa, vers 13 : l'iqlab se fait devant le ba, le N devient mim avec ghunna. | ✅ Conforme. Le texte doit ajouter « devant un B ». |
+| Le son du nez (ghunna) | Tuhfa, vers 17 : faire la ghunna sur le mim et le noun avec shadda. | ✅ Règle conforme. Le chiffre « 2 temps » n'est pas dans le vers. |
+| « Al » : on dit le L | Tuhfa, vers 24-25 et 28 : lam qamariyya, prononcé devant 14 lettres. | ✅ Conforme |
+| « Al » : le L disparaît | Tuhfa, vers 26-28 : lam shamsiyya, assimilé dans 14 lettres. | ✅ Conforme |
+| Les voyelles longues | Tuhfa, vers 37 et 39-40 : lettres alif, waw et ya, avec fatha avant l'alif, damma avant le waw et kasra avant le ya. | ✅ Conforme. Le chiffre « 2 temps » n'est pas dans le vers. |
+| La vague (madd) | Tuhfa, vers 42-47 : madd obligatoire, permis ou nécessaire. Le poème ne donne aucun nombre de temps. | ⚠️ Le chiffre « 4 à 6 temps » n'est pas sourcé. Écrire plutôt « plus long que 2 temps ». |
+| La qalqala | Jazariyya : « qalqala : qutb jad ». Les lettres sont Q, T emphatique, B, J et D, avec un sukun, et le rebond est plus fort à l'arrêt. | ✅ Conforme |
+| Les lettres qu'on ne lit pas | Mushaf de Médine : le rond au-dessus d'une lettre veut dire qu'elle n'est lue ni en continuant ni à l'arrêt. Exemple : قَالُوا. | ✅ Conforme, avec le même exemple. Le texte doit dire « petit rond », pas « rond ovale », car le signe allongé est un autre signe. |
+| Le « ta » rond | Pas dans ces livres. | ⚠️ « Tu dis « a » » est imprécis : à l'arrêt, on prononce un h léger. |
+| Fatha, kasra, damma, sukun, shadda, tanwin, hamza, les 6 lettres qui ne s'attachent pas | Bases de la lecture : elles ne sont ni dans la Tuhfa ni dans la Jazariyya. | Il faut un livre de lecture pour débutants, comme al-Qa'ida an-Nouraniyya. |
+| Petit alif, petits waw et ya, alif de liaison, ya sans points | Page des signes du mushaf de Médine. | En attente : texte de la page en cours de lecture. |

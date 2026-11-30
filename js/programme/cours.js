@@ -26,8 +26,8 @@ export const EXPLICATIONS_FACILES = {
   shadda: 'Le petit « w » = on appuie fort sur la lettre, comme si on la disait deux fois.',
   tanwin: 'Voyelle écrite 2 fois à la fin = on ajoute « n » : « an », « in », « oun ».',
   longues: 'Voyelle + sa lettre muette (alif, ya, waw) = on tient le son plus longtemps, comme « aaa ».',
-  madd: 'La vague = on tient le son encore plus longtemps. Compte dans ta tête jusqu’à 4 (ou plus) : imite le récitateur.',
-  'ta-marbuta': 'Le « h » avec 2 points, à la fin : on s’arrête dessus → « a » ; on continue → « t ».',
+  madd: 'La vague = on tient le son encore plus longtemps. Plus long qu’une voyelle longue : imite le récitateur.',
+  'ta-marbuta': 'Le « h » avec 2 points, à la fin : on s’arrête dessus → un léger « h » ; on continue → « t ».',
   'al-lunaire': 'Le L a un petit rond (sukun) : tu dis le L. « al ».',
   'al-solaire': 'Le L n’a rien, la lettre d’après a un petit « w » : tu sautes le L et tu appuies sur la lettre d’après.',
   wasla: 'L’alif avec un petit « s » dessus : en lisant d’un trait, tu le sautes.',
@@ -37,8 +37,8 @@ export const EXPLICATIONS_FACILES = {
   silah: 'Le tout petit waw ou ya après « hou » / « hi » : on allonge si on continue de lire.',
   qalqala: 'Q, T, B, J, D avec un petit rond : la lettre rebondit, comme une balle qui touche le sol.',
   ghunna: 'N ou M avec le petit « w » : garde le son dans le nez, « mmm » ou « nnn ».',
-  muette: 'Petit rond ovale dessus = cette lettre ne se dit pas.',
-  iqlab: 'Tout petit mim sur le N = tu dis « m » au lieu de « n ».',
+  muette: 'Petit rond dessus = cette lettre ne se dit pas.',
+  iqlab: 'Tout petit mim sur le N, devant un B = tu dis « m » au lieu de « n ».',
 };
 
 export const leconDuCours = (id) => (id === REGARDER ? LECON_REGARDER : getLeconParId(id));
