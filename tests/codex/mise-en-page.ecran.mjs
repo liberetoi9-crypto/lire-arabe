@@ -6,12 +6,12 @@ let app, page;
 before(async () => { app = await ouvrirApp(); page = app.page; await page.waitForSelector('.ligne-plus'); });
 after(async () => app?.fermer());
 
-test('Plus : les six entrées, le verrou, le badge et le bon onglet', async () => {
+test('Plus : les anciennes entrées (11 lignes depuis C17), le verrou, le badge et le bon onglet', async () => {
   const titres = await page.$$eval('.ligne-plus', ls => ls.map(l => l.textContent));
   for (const titre of ['Mes textes', 'Ma progression', 'Mémorisation', 'Sons', 'Réglages', 'Revoir l’explication']) {
     assert.ok(titres.some(t => t.replaceAll("'", '’').includes(titre)), titre);
   }
-  assert.equal(titres.length, 6);
+  assert.equal(titres.length, 11); // C17 (30/11) : + Lire, Arabe de tous les jours, Rappels, Ce que je sais faire, Bilan
   assert.equal(await page.getAttribute('.ligne-plus.verrouillee', 'href'), null);
   assert.equal(await page.getAttribute('.ligne-plus.verrouillee', 'aria-disabled'), 'true');
   assert.equal(await page.textContent('.menu a[aria-current="page"]'), 'Plus');

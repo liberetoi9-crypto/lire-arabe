@@ -79,8 +79,8 @@ test('séance complète : 1 écoute → 2 lis 5 fois → 3 chrono → fin → pr
   assert.match(await page.textContent('.demain'), /Sourate suivante : Al-Kawthar/);
   assert.deepEqual(await tropPetits(), [], 'fin : 44 px');
   await page.click('a.gros-bouton');
-  await page.waitForSelector('.prog-etapes');
-  assert.ok(await page.$('[data-etape="lecture"].fait'), 'programme : lecture cochée');
+  // C17 (30/11) : « Retour au programme » mène à Mon cours (séance guidée).
+  await page.waitForFunction(() => location.hash.startsWith('#/programme/'));
 });
 
 test('fin de séance : « Encore la même » garde la sourate pour demain, « Sourate suivante » avance', async () => {
