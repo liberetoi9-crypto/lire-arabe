@@ -34,3 +34,10 @@ Texte de la page du mushaf lu dans une thèse de l'université d'Alger (biblio.u
 - École saoudienne : il existe un livre « Tajwid », 1re année du collège, section Coran (le madd naturel y est étudié). Pas de texte en ligne trouvé, seulement des vidéos de cours.
 - Ibn 'Uthaymin : il a des fatwas sur le tajwid (alukah.net 173799), mais pas de livre de règles pour débutants trouvé.
 - Pas encore de source salafie écrite pour « 2 temps » ni pour les bases (fatha, kasra…).
+
+## Explication de la Tuhfa par 'Uthman al-Khamis (transcrite le 30/11)
+Vidéo « 16 من 17 – برنامج مفاتح الطلب – تحفة الأطفال » (youtube.com/watch?v=qJ7DHU7M2sg, 54 min), transcrite sur le PC (faster-whisper, modèle small : petites fautes de transcription possibles, minutes à réécouter pour confirmer).
+- 18:03 : noun et mim avec shadda → ghunna « بمقدار حركتين » (2 temps). ✅ Source du « 2 temps » de la ghunna.
+- 36:07 : madd naturel → « حركتين » (2 temps). ✅ Source du « 2 temps » des voyelles longues.
+- 42:37 : madd muttasil (madd + hamza dans le même mot, ex. السماء) → « أربع أو خمس أو ست حركات » (4, 5 ou 6 temps). 18:55 : « ولا الضالين » → 6 temps. ✅ Source du « 4 à 6 temps » de la vague : remis dans le texte.
+- 43:14 : le madd séparé (munfasil) peut être raccourci quand l'imam lit vite. Noté, pas utilisé dans l'appli.
