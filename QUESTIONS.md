@@ -34,3 +34,8 @@ Tout ce qui touche au texte arabe (Coran, adhkar), aux récitateurs ou à la rè
 
 **D. Rappels de la Sunna** : « al-Kahf dès le jeudi soir » est affiché à partir de 17 h, et non au vrai coucher du soleil. On garde 17 h, ou tu préfères 16 h en hiver ?
 
+
+## Matin 30/11 — retour de Codex
+17. Codex a fini X23 (résultats pour le coach), X21 (exercices de compréhension, sans texte), X24 (compteur d'adhkar, sans texte ni source). 117 tests OK. Rien n'est encore branché dans l'appli : il faut des données vérifiées (X21) et ta réponse A (X24).
+18. Corrigé grâce à sa relecture : la démo du jour 1 s'arrêtait trop tôt ; le menu avait encore 5 cases au lieu de 4.
+19. Reste à corriger (noté par Codex) : si le téléphone n'arrive pas à sauvegarder, l'appli ne le dit pas ; un verset signalé pendant la séance reste dans les questions jusqu'à la fermeture ; il peut y avoir moins de 3 questions si un sens manque.

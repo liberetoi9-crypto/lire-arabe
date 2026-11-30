@@ -194,14 +194,15 @@ async function demoRegarder(conteneur, suivant) {
   const blocs = v.mots.map((m) => ({ m, span: motColore(m.texte, []) }));
   blocs.forEach((b, i) => { scene.append(b.span); if (i < blocs.length - 1) scene.append(' '); });
   let minuteurs = [];
-  const effacer = () => { minuteurs.forEach(clearTimeout); minuteurs = []; scene.querySelectorAll('.allume, .lettre-allumee').forEach((x) => x.classList.remove('allume', 'lettre-allumee')); };
+  const eteindre = () => scene.querySelectorAll('.allume, .lettre-allumee').forEach((x) => x.classList.remove('allume', 'lettre-allumee'));
+  const effacer = () => { minuteurs.forEach(clearTimeout); minuteurs = []; eteindre(); };
   const plus = (ms, f) => minuteurs.push(setTimeout(f, ms));
   const jouer = () => {
     effacer();
     let t = 0;
     etiquette.className = 'demo-etiquette mauvais'; etiquette.textContent = '✗ Lettre par lettre : très lent, on oublie le début.';
     blocs.forEach((b) => [...b.span.children].forEach((lettre) => { plus(t, () => { scene.querySelectorAll('.lettre-allumee').forEach((x) => x.classList.remove('lettre-allumee')); lettre.classList.add('lettre-allumee'); }); t += 450; }));
-    plus(t, () => { effacer(); etiquette.className = 'demo-etiquette bon'; etiquette.textContent = '✓ Le mot entier, d’un coup d’œil.'; });
+    plus(t, () => { eteindre(); etiquette.className = 'demo-etiquette bon'; etiquette.textContent = '✓ Le mot entier, d’un coup d’œil.'; });
     blocs.forEach((b) => { plus(t + 300, () => { blocs.forEach((x) => x.span.classList.remove('allume')); b.span.classList.add('allume'); }); t += 900; });
     t += 600;
     plus(t, () => { etiquette.textContent = '✓✓ Encore mieux : des petits groupes de mots.'; });
