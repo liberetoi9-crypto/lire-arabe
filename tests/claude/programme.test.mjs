@@ -1,8 +1,9 @@
-// Propriétaire : Claude Code. « Mon programme » : logique pure (calendrier, règles de lecture, rappels de la Sunna).
+// Propriétaire : Claude Code. « Mon cours » + coach : logique pure (parcours, coach, révisions, questions, règles de lecture, rappels).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { LECONS, leconDuJour, estJourRevision, estLeconRevue, reperer, exemples, exercice, rappelsDuJour, RAPPELS, estVendredi } from '../../js/programme/logique.js';
+import { LECONS, reperer, exemples, exercice, rappelsDuJour, RAPPELS, estVendredi } from '../../js/programme/logique.js';
+import { ORDRE, REGARDER, leconDuCours, EXPLICATIONS_FACILES, planDuJour, messageCoach, planifierRevision, noterRevision, revisionsDues, questionsVerifier, reussi, bilanSemaine, ceQueJeSais } from '../../js/programme/cours.js';
 
 const racine = new URL('../../', import.meta.url);
 const source = async (n) => JSON.parse(await readFile(new URL(`data/coran/sourates/${String(n).padStart(3, '0')}.json`, racine), 'utf8'));
@@ -12,16 +13,77 @@ let mots;
 const tousLesMots = async () => (mots ??= (await Promise.all(SOURATES.map(source)))
   .flatMap((s) => s.versets.flatMap((v) => v.mots.map((m) => ({ cle: v.cle, position: m.position, texte: m.texte })))));
 
-test('calendrier : 6 jours avec une règle, le 7e = révision ; les règles se suivent sans trou', () => {
-  const vues = [];
-  for (let n = 1; n <= 7 * 4; n++) {
-    if (n % 7 === 0) { assert.ok(estJourRevision(n)); assert.equal(leconDuJour(n), null); continue; }
-    assert.ok(!estJourRevision(n));
-    vues.push(leconDuJour(n));
+test('parcours : jour 1 « bien regarder », puis les 12 leçons du cahier (et les autres règles), chacune avec une 2e explication', () => {
+  assert.equal(ORDRE[0], REGARDER);
+  for (const id of ['fatha', 'kasra', 'damma', 'sukun', 'shadda', 'tanwin', 'madd', 'ta-marbuta', 'al-lunaire', 'al-solaire', 'wasla', 'non-attachees', 'hamza', 'petit-alif']) assert.ok(ORDRE.includes(id), id);
+  assert.equal(new Set(ORDRE).size, ORDRE.length);
+  assert.deepEqual([...ORDRE].sort(), [REGARDER, ...LECONS.map((l) => l.id)].sort(), 'toutes les règles sont dans le parcours');
+  for (const id of ORDRE) { assert.ok(leconDuCours(id)?.explication, id); assert.ok(EXPLICATIONS_FACILES[id], id); }
+});
+
+test('coach : plan du jour (nouvelle règle, reprise douce après un jour sauté, plus dur si trop facile)', () => {
+  const vide = { reussies: [], echecs: {}, resultats: [], dernierJour: null, revisions: {} };
+  assert.deepEqual(planDuJour(vide, '2026-12-01').lecon, REGARDER);
+  const e = { ...vide, reussies: [REGARDER, 'fatha'], dernierJour: '2026-12-01', resultats: [{ date: '2026-12-01', lecon: 'fatha', score: 4, total: 4 }] };
+  assert.deepEqual([planDuJour(e, '2026-12-02').type, planDuJour(e, '2026-12-02').lecon], ['nouveau', 'kasra']);
+  const absent = planDuJour({ ...e, echecs: { fatha: 2 } }, '2026-12-05');
+  assert.deepEqual([absent.type, absent.lecon, absent.absence], ['reprise', 'fatha', 4]);
+  const facile = { ...e, resultats: [{ date: '2026-11-30', lecon: REGARDER, score: 4, total: 4 }, ...e.resultats] };
+  assert.equal(planDuJour(facile, '2026-12-02').difficile, true);
+  assert.equal(planDuJour(e, '2026-12-02').difficile, false);
+});
+
+test('coach : messages simples (bien fait / dur / aujourd’hui), honnêtes, sans IA', () => {
+  const vide = { reussies: [], echecs: {}, resultats: [], revisions: {} };
+  assert.match(messageCoach(vide, planDuJour(vide, '2026-12-01')).join(' '), /Bienvenue.*bien regarder/);
+  const e = { reussies: [REGARDER, 'fatha'], echecs: { damma: 2 }, resultats: [{ date: '2026-12-01', lecon: 'fatha', score: 2, total: 4 }], dernierJour: '2026-12-01', revisions: {} };
+  const m = messageCoach(e, planDuJour(e, '2026-12-02'), { aReviser: 3 }).join(' ');
+  assert.match(m, /pas encore ça/);
+  assert.match(m, /Ce qui était dur : la damma/);
+  assert.match(m, /3 mots à réviser/);
+  assert.match(messageCoach(e, planDuJour(e, '2026-12-06')).join(' '), /Ça fait 5 jours.*doucement/);
+  assert.deepEqual(messageCoach(e, planDuJour(e, '2026-12-02'), { fini: true }), ['Séance finie, bravo !', 'Demain, on continue. Repose-toi bien.']);
+});
+
+test('révisions des règles : le lendemain, 3 jours après, 1 semaine après ; ratée → demain', () => {
+  let r = planifierRevision({}, 'fatha', '2026-12-01');
+  assert.equal(r.fatha.prochaine, '2026-12-02');
+  assert.deepEqual(revisionsDues(r, '2026-12-02'), ['fatha']);
+  r = noterRevision(r, 'fatha', true, '2026-12-02'); assert.equal(r.fatha.prochaine, '2026-12-04'); // J+3
+  r = noterRevision(r, 'fatha', true, '2026-12-04'); assert.equal(r.fatha.prochaine, '2026-12-08'); // J+7
+  r = noterRevision(r, 'fatha', true, '2026-12-08'); assert.equal(r.fatha.prochaine, null); // acquise
+  assert.deepEqual(revisionsDues(r, '2027-01-01'), []);
+  const rate = noterRevision(planifierRevision({}, 'kasra', '2026-12-01'), 'kasra', false, '2026-12-02');
+  assert.deepEqual(rate.kasra, { etape: 0, prochaine: '2026-12-03' });
+});
+
+test('« On vérifie » : 3 à 5 questions, réponses justes, mots du texte officiel ; réussi = 75 %', async () => {
+  const m = await tousLesMots();
+  const lecon = leconDuCours('shadda');
+  const avecSens = m.slice(0, 40).map((x, i) => ({ ...x, sens: `sens ${i}` }));
+  for (const difficile of [false, true]) {
+    const qs = questionsVerifier(lecon, { motsCoran: m, motsAvecSens: avecSens, reperer, difficile });
+    assert.ok(qs.length >= 3 && qs.length <= 5, String(qs.length));
+    for (const q of qs) {
+      assert.ok(m.some((y) => y.texte === q.mot.texte), 'mot recopié tel quel');
+      if (q.type === 'regle') assert.equal(reperer(lecon, q.mot.texte).length > 0, q.reponse);
+      else { assert.equal(q.choix.length, 3); assert.ok(q.choix.includes(q.reponse)); assert.equal(new Set(q.choix).size, 3); }
+    }
   }
-  assert.deepEqual(vues.slice(0, LECONS.length), LECONS.map((_, i) => i + 1));
-  assert.equal(vues[LECONS.length], 1, 'après la dernière règle, on revoit la 1re');
-  assert.ok(!estLeconRevue(1) && estLeconRevue(7 * 4 - 1));
+  const regarder = questionsVerifier(leconDuCours(REGARDER), { motsCoran: m, motsAvecSens: avecSens, reperer });
+  assert.ok(regarder.length >= 3 && regarder.every((q) => q.type === 'sens'), 'jour 1 : questions de compréhension');
+  assert.deepEqual([reussi(3, 4), reussi(2, 4), reussi(0, 0)], [true, false, false]);
+});
+
+test('bilan du dimanche et « Ce que je sais faire »', () => {
+  const e = { reussies: [REGARDER, 'fatha'], echecs: { kasra: 1 }, resultats: [{ date: '2026-11-29', lecon: 'fatha', score: 4, total: 4 }, { date: '2026-11-30', lecon: 'kasra', score: 1, total: 4 }], revisions: { fatha: { etape: 3, prochaine: null } } };
+  const b = bilanSemaine(e, '2026-11-30');
+  assert.deepEqual([b.jours, b.reussiesSemaine, b.faibles], [2, ['fatha'], ['kasra']]);
+  assert.match(b.objectif, /séances/);
+  const s = ceQueJeSais(e);
+  assert.equal(s.length, ORDRE.length);
+  assert.deepEqual(s.filter((x) => x.su).map((x) => x.id), [REGARDER, 'fatha']);
+  assert.equal(s.find((x) => x.id === 'fatha').acquise, true);
 });
 
 test('chaque règle a au moins 6 vrais exemples dans le Coran et un exercice 4 avec / 4 sans', async () => {
@@ -50,7 +112,7 @@ test('règles : contrôles sur des mots connus', async () => {
 });
 
 test('aucun texte arabe écrit à la main dans le programme (code, leçons d’arabe, rappels)', async () => {
-  for (const f of ['js/programme/logique.js', 'js/programme/api.js', 'js/programme/index.js', 'data/arabe/lecons.json']) {
+  for (const f of ['js/programme/logique.js', 'js/programme/cours.js', 'js/programme/api.js', 'js/programme/index.js']) {
     const t = await readFile(new URL(f, racine), 'utf8');
     assert.ok(!ARABE.test(t), f);
   }

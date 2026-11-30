@@ -229,7 +229,7 @@ async function chargerSegments() {
   return segmentsHusary;
 }
 
-async function recitation(conteneur, n) {
+export async function recitation(conteneur, n, { surFin } = {}) {
   const [s, segs] = await Promise.all([getSourate(n), chargerSegments()]);
   changerTitre(s.nom);
   const parVerset = segs.sourates?.[n] ?? {};
@@ -306,5 +306,6 @@ async function recitation(conteneur, n) {
     texte.before(el('div', { className: 'carte bravo recitation-fin' }, icone('ok', 48),
       el('p', { textContent: prochaine > vitesse ? `Bravo ! La prochaine fois : ${pourcent(prochaine)}` : 'Bravo ! Tu es à la vitesse maximale.' })));
     vitesse = prochaine; regler(); majVitesse(); majBouton();
+    surFin?.();
   };
 }

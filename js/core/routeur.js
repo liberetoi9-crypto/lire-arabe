@@ -5,7 +5,7 @@
 //   retour       : adresse de la flèche ‹ (ou fonction (params) => adresse) ; absent = pas de flèche
 //   reglages     : fonction appelée par la roue ⚙️ ; absente = pas de roue
 //   reglagesSi   : (params) => booléen : roue seulement sur certaines adresses
-//   sansMenu     : true = cache le menu du bas (ex. séance guidée)
+//   sansMenu     : true (ou fonction des paramètres) = cache le menu du bas (ex. séance guidée)
 //   afficher(conteneur, params)
 import { icone } from './ui.js';
 
@@ -38,7 +38,7 @@ async function afficherEcranCourant() {
   roue.hidden = !ecran?.reglages || (ecran.reglagesSi ? !ecran.reglagesSi(params) : false);
   roue.onclick = () => ecran?.reglages?.(params);
 
-  document.body.classList.toggle('sans-menu', Boolean(ecran?.sansMenu));
+  document.body.classList.toggle('sans-menu', Boolean(valeur(ecran?.sansMenu, params)));
   document.querySelectorAll('.menu a').forEach((a) => {
     const actif = a.dataset.onglet === ecran?.onglet;
     a.classList.toggle('actif', actif);

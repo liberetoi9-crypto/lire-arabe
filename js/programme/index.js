@@ -1,94 +1,97 @@
-// Propriétaire : Claude Code. Écrans de « Mon programme » (un jour = Coran + Arabe, 7 jours sur 7, le 7e = révision) :
-//   #/programme              le jour : étapes à cocher, bouton « Finir le jour », rappels de la Sunna du jour
-//   #/programme/lecon/<num>  une règle de lecture : explication, vrais mots du Coran, exercice « touche les mots »
-//   #/programme/quiz         7e jour : quiz sur les règles de la semaine
-//   #/programme/mots         5 mots de la sourate du jour avec leur sens → ajoutés à « Mes mots » (révision espacée)
-//   #/programme/sourates     7e jour : relire les sourates de la semaine
-//   #/programme/arabe        la leçon d'arabe du jour (phrases affichées seulement si vérifiées par 2 IA)
-//   #/programme/sunna        tous les rappels de la Sunna, avec leur source
-// Aucun texte arabe écrit ici : les mots viennent du texte officiel (data/coran), les phrases de data/arabe (vérifiées).
-import { enregistrerEcran, rafraichir } from '../core/routeur.js';
-import { el, icone, grosBouton, lienBouton, message } from '../core/ui.js';
+// Propriétaire : Claude Code. « Mon cours » (cahier du 30/11, PROJET.md §4 points 12-13) : une séance guidée de 20 min par jour.
+//   #/programme                 → l'étape en cours de la séance du jour (ou la fin si elle est finie)
+//   #/programme/<etape>         revision · montrer · ensemble · seul · verifier · fin   (bouton « Suivant »)
+//   #/programme/bilan           bilan de la semaine (dimanche) + objectif
+//   #/programme/je-sais         « Ce que je sais faire » (grandit à chaque règle réussie)
+//   #/programme/lecon/<id>      revoir une règle quand on veut
+//   #/programme/arabe           leçons d'arabe (phrases vérifiées par 2 IA)
+//   #/programme/sunna           rappels de la Sunna, avec leur source
+// Aucun texte arabe écrit ici : les mots viennent du texte officiel (data/coran), les phrases de data/arabe (vérifiées par 2 IA).
+import { enregistrerEcran, changerTitre } from '../core/routeur.js';
+import { el, icone, grosBouton, boutonSecondaire, lienBouton, message, etapes, enregistrerEntreePlus } from '../core/ui.js';
 import { morceaux } from '../core/arabe.js';
-import { getSourate, getSensMots, JUZ_AMMA } from '../coran/api.js';
-import { getEtatSeance } from '../seance/api.js';
-import { getMotsAReviser, ajouterMot, estDansMesMots } from '../mots/api.js';
-import { getLecon, reperer, exemples, exercice, rappelsDuJour, RAPPELS, estVendredi } from './logique.js';
-import { getJour, etapesDuJour, cocher, peutFinir, finirJour, noterSourate, souratesDeLaSemaine, leconsDeLaSemaine, rangNouveau } from './api.js';
+import { getSourate, getSensMots, JUZ_AMMA, creerLecteur, texteSourate, getEcoute } from '../coran/api.js';
+import { getEtatSeance, commencerSeance, finirSeance } from '../seance/api.js';
+import { getMotsAReviser, reviserMot, ajouterMot, estDansMesMots } from '../mots/api.js';
+import { etapeChrono } from '../exercices/api.js';
+import { suivreRecitation } from '../lire/api.js';
+import { groupes } from '../lire/logique.js';
+import { reperer, exemples, rappelsDuJour, RAPPELS, estVendredi } from './logique.js';
+import { REGARDER, leconDuCours, EXPLICATIONS_FACILES, questionsVerifier, reussi, bilanSemaine, ceQueJeSais } from './cours.js';
+import { getSeance, majSeance, etapesSeance, getEtat, noterVerification, noterRevisionRegle, finirSeanceCours } from './api.js';
 
-const ADRESSES = { revision: '#/mots/revision', lecon: null, lecture: '#/seance', mots: '#/programme/mots', arabe: '#/programme/arabe', sourates: '#/programme/sourates', regles: '#/programme/quiz' };
+const TEXTES = {
+  revision: 'Révision : ce que tu as appris avant',
+  montrer: 'Je te montre',
+  ensemble: 'On fait ensemble',
+  seul: 'Tu fais seul',
+  verifier: 'On vérifie',
+  fin: 'Bravo !',
+};
+// Le coach dit POURQUOI on fait chaque étape (cahier : « pourquoi chaque exercice »).
+const POURQUOI = {
+  revision: 'Pourquoi ? On revoit juste avant d’oublier : c’est comme ça que ça reste dans la tête.',
+  montrer: 'Pourquoi ? Une seule chose nouvelle à la fois, avec de vrais mots du Coran.',
+  ensemble: 'Pourquoi ? Ton œil suit le mot pendant que ton oreille l’entend : tu apprends le mot entier.',
+  seul: 'Pourquoi ? Lire sans aide, c’est ce qui rend la lecture fluide. Le chrono te montre tes progrès.',
+  verifier: 'Pourquoi ? Pour être sûr que c’est compris avant de passer à la suite.',
+};
 
+let lecteur = null;
+let composant = null;
+window.addEventListener('hashchange', () => { lecteur?.arreter(); lecteur = null; composant?.detruire?.(); composant = null; });
+
+enregistrerEntreePlus({ id: 'je-sais', icone: 'progression', titre: 'Ce que je sais faire', adresse: '#/programme/je-sais', ordre: 15 });
+enregistrerEntreePlus({ id: 'bilan', icone: 'progression', titre: 'Bilan de la semaine', adresse: '#/programme/bilan', ordre: 16 });
+enregistrerEntreePlus({ id: 'arabe', icone: 'textes', titre: 'Arabe de tous les jours', sousTitre: 'Phrases vérifiées par 2 IA', adresse: '#/programme/arabe', ordre: 7 });
+enregistrerEntreePlus({ id: 'sunna', icone: 'coran', titre: 'Rappels de la Sunna', sousTitre: 'Al-Kahf le vendredi, le soir…', adresse: '#/programme/sunna', ordre: 8 });
+
+const PAGES = { bilan: 'Bilan de la semaine', 'je-sais': 'Ce que je sais faire', lecon: 'Une règle', arabe: 'Arabe de tous les jours', sunna: 'Rappels de la Sunna' };
 enregistrerEcran('programme', {
-  titre: (p) => ({ lecon: 'Règle du jour', quiz: 'Quiz de la semaine', mots: 'Mots du jour', sourates: 'Sourates de la semaine', arabe: 'Arabe', sunna: 'Rappels de la Sunna' })[p[0]] ?? 'Ma séance du jour',
-  retour: (p) => (p[0] ? '#/programme' : '#/accueil'),
+  titre: (p) => PAGES[p[0]] ?? 'Ma séance du jour',
+  retour: (p) => (PAGES[p[0]] ? (p[0] === 'lecon' ? '#/programme/je-sais' : '#/plus') : '#/accueil'),
+  sansMenu: (p) => !PAGES[p[0]],
   async afficher(conteneur, [page, param]) {
-    if (page === 'lecon') return afficherLecon(conteneur, Number(param) || getJour().lecon || 1);
-    if (page === 'quiz') return afficherQuiz(conteneur);
-    if (page === 'mots') return afficherMots(conteneur);
-    if (page === 'sourates') return afficherSourates(conteneur);
+    if (page === 'bilan') return afficherBilan(conteneur);
+    if (page === 'je-sais') return afficherJeSais(conteneur);
+    if (page === 'lecon') return afficherRegle(conteneur, leconDuCours(param) ?? leconDuCours('fatha'));
     if (page === 'arabe') return afficherArabe(conteneur);
-    if (page === 'sunna') return afficherSunna(conteneur, RAPPELS);
-    return afficherJour(conteneur);
+    if (page === 'sunna') return afficherSunna(conteneur);
+    return afficherEtape(conteneur, page);
   },
 });
 
-// ---------- Le jour ----------
-async function afficherJour(conteneur) {
-  let j = getJour();
-  // Coches automatiques : rien à réviser → révision faite ; séance du jour finie → lecture faite.
-  if (!j.fini && getMotsAReviser().length === 0) j = cocher('revision');
-  const seance = await getEtatSeance();
-  if (!j.fini && !j.revision && seance.faiteAujourdhui) { j = cocher('lecture'); if (seance.sourate) noterSourate(j.n, seance.sourate.numero); }
-
-  conteneur.append(el('div', { className: 'prog-entete' },
-    el('p', { className: 'prog-jour', textContent: `Jour ${j.n}` }),
-    el('p', { className: 'message-doux', textContent: j.revision ? `Semaine ${j.semaine} · jour de révision` : `Semaine ${j.semaine} · environ 35 minutes` })));
-
-  if (estVendredi()) conteneur.append(carteRappel(RAPPELS.find((r) => r.id === 'kahf'), true));
-
-  const liste = el('div', { className: 'prog-etapes' });
-  for (const e of etapesDuJour(j.n)) {
-    const fait = Boolean(j.faites[e.id]);
-    const adresse = e.id === 'lecon' ? `#/programme/lecon/${j.lecon}` : ADRESSES[e.id];
-    let sous = `${e.minutes} min${e.obligatoire ? '' : ' · en plus'}`;
-    if (e.id === 'lecon') sous = `${getLecon(j.lecon).titre} · ${sous}`;
-    if (e.id === 'lecture' && seance.sourate) sous = `${seance.sourate.nom} · ${sous}`;
-    liste.append(el('a', { className: `prog-etape${fait ? ' fait' : ''}`, href: adresse, 'data-etape': e.id },
-      el('span', { className: 'prog-coche' }, fait ? icone('ok', 22) : null),
-      el('span', { className: 'prog-texte' }, el('b', { textContent: e.titre }), el('small', { textContent: sous }))));
+// ---------- La séance guidée ----------
+async function afficherEtape(conteneur, demande) {
+  const seance = getSeance();
+  const liste = etapesSeance(seance);
+  if (seance.fini && demande !== 'fin') { location.replace('#/programme/fin'); return; }
+  if (!liste.includes(demande)) { location.replace(`#/programme/${liste[Math.min(seance.etape, liste.length - 1)]}`); return; }
+  const k = liste.indexOf(demande);
+  // On ne saute pas d'étape en avant (chaque étape débloque la suivante) ; revenir en arrière est permis.
+  if (k > seance.etape) { location.replace(`#/programme/${liste[seance.etape]}`); return; }
+  const suivant = () => {
+    if (seance.etape < k + 1) majSeance({ etape: k + 1 });
+    location.hash = `#/programme/${liste[k + 1]}`;
+  };
+  const lecon = leconDuCours(seance.plan.lecon);
+  if (demande !== 'fin') {
+    conteneur.append(etapes(k + 1, liste.length - 1, TEXTES[demande]),
+      el('p', { className: 'coach-pourquoi', textContent: POURQUOI[demande] }));
   }
-  conteneur.append(liste);
-
-  if (j.fini) {
-    conteneur.append(el('div', { className: 'bravo' }, icone('ok', 40), el('p', { textContent: `Jour ${j.n} fini. À demain !` })));
-  } else if (peutFinir(j)) {
-    conteneur.append(grosBouton(`Finir le jour ${j.n}`, () => { finirJour(); rafraichir(); }, { icone: 'ok', id: 'finir-jour' }));
-  } else {
-    conteneur.append(message('Fais les étapes dans l’ordre. Chaque étape se coche toute seule quand elle est finie.'));
-  }
-
-  const rappels = rappelsDuJour().filter((r) => r.quand !== 'vendredi' && r.quand !== 'objectif').slice(0, 3);
-  conteneur.append(el('h2', { className: 'prog-titre', textContent: 'Aujourd’hui, selon la Sunna' }),
-    ...rappels.map((r) => carteRappel(r)),
-    el('a', { className: 'lien-discret', href: '#/programme/sunna', textContent: 'Tous les rappels de la Sunna' }));
+  if (demande === 'revision') return etapeRevision(conteneur, seance, suivant);
+  if (demande === 'montrer') return etapeMontrer(conteneur, lecon, seance, suivant);
+  if (demande === 'ensemble') return etapeEnsemble(conteneur, suivant);
+  if (demande === 'seul') return etapeSeul(conteneur, suivant);
+  if (demande === 'verifier') return etapeVerifier(conteneur, lecon, seance, suivant);
+  return etapeFin(conteneur, lecon);
 }
 
-function carteRappel(r, important = false) {
-  return el('div', { className: `carte prog-rappel${important ? ' important' : ''}`, 'data-rappel': r.id },
-    el('b', { textContent: r.titre }),
-    el('p', { textContent: r.texte }),
-    el('p', { className: 'credit', textContent: `Source : ${r.source}` }),
-    r.adresse ? el('a', { className: 'bouton-secondaire', href: r.adresse, textContent: 'Ouvrir dans le Coran' }) : null);
-}
-
-function afficherSunna(conteneur, rappels) {
-  const groupes = [['vendredi', 'Le vendredi'], ['matin-soir', 'Matin et soir'], ['jour', 'Après les prières'], ['soir', 'Le soir, avant de dormir'], ['objectif', 'Objectifs']];
-  conteneur.append(message('Seulement des hadiths authentiques (sahih ou hasan), avec leur référence.'));
-  for (const [quand, titre] of groupes) {
-    conteneur.append(el('h2', { className: 'prog-titre', textContent: titre }), ...rappels.filter((r) => r.quand === quand).map((r) => carteRappel(r)));
-  }
-  conteneur.append(el('p', { className: 'credit centre', textContent: 'Pas mis ici car les hadiths sont faibles : Ya-Sin le vendredi ou la nuit, al-Waqi’a contre la pauvreté.' }));
-}
+const boutonSuivant = (action, { visible = true } = {}) => {
+  const b = grosBouton('Suivant', action, { id: 'suivant-cours' });
+  b.hidden = !visible;
+  return b;
+};
 
 // ---------- Mots du texte officiel ----------
 let tousLesMots = null;
@@ -99,174 +102,293 @@ async function motsJuzAmma() {
   return tousLesMots;
 }
 
-// Le mot, avec les lettres concernées par la règle en couleur.
-// Couper un mot en morceaux casse les liaisons des lettres dans Safari : on ajoute un « joint invisible » (U+200D, pas une lettre)
-// des deux côtés de chaque coupure, seulement si la lettre d'avant se lie à la suivante. Le texte lu (aria-label) reste l'original.
+// Le mot avec les lettres de la règle en couleur. Couper un mot casse les liaisons dans Safari : joint invisible (U+200D, pas une
+// lettre) des deux côtés de chaque coupure, seulement si la lettre d'avant se lie à la suivante. Le texte lu (aria-label) = l'original.
 const SANS_LIAISON_GAUCHE = new Set([0x621, 0x622, 0x623, 0x624, 0x625, 0x627, 0x629, 0x62f, 0x630, 0x631, 0x632, 0x648, 0x671, 0x6e5, 0x6e6]);
 const JOINT = String.fromCodePoint(0x200d);
-function motColore(texte, indices) {
+function motColore(texte, indices, classe = 'surligne') {
   const garde = new Set(indices);
   const ms = morceaux(texte);
   const lie = (i) => i < ms.length - 1 && !SANS_LIAISON_GAUCHE.has(ms[i].lettre.codePointAt(0)) && ms[i + 1].lettre.codePointAt(0) !== 0x621;
   return el('span', { className: 'arabe prog-mot', lang: 'ar', dir: 'rtl', 'aria-label': texte, 'data-texte': texte },
-    ...ms.map((m, i) => el('span', { className: garde.has(i) ? 'surligne' : '', textContent: (i > 0 && lie(i - 1) ? JOINT : '') + m.lettre + m.signes.join('') + (lie(i) ? JOINT : '') })));
+    ...ms.map((m, i) => el('span', { className: garde.has(i) ? classe : '', textContent: (i > 0 && lie(i - 1) ? JOINT : '') + m.lettre + m.signes.join('') + (lie(i) ? JOINT : '') })));
 }
 
-// ---------- Règle de lecture ----------
-async function afficherLecon(conteneur, num) {
-  const lecon = getLecon(num);
-  if (!lecon) { location.replace('#/programme'); return; }
+// ---------- 1. Révision ----------
+async function etapeRevision(conteneur, seance, suivant) {
+  const zone = el('div', { className: 'prog-exo' });
+  conteneur.append(zone);
   const mots = await motsJuzAmma();
-  conteneur.append(el('div', { className: 'carte prog-lecon' },
+  const regles = seance.plan.revisions.map(leconDuCours).filter(Boolean);
+  const finRegles = () => revisionMots(zone, suivant);
+  if (!regles.length) return finRegles();
+  let i = 0;
+  const suite = () => {
+    if (i >= regles.length) return finRegles();
+    const lecon = regles[i++];
+    zone.replaceChildren(el('p', { className: 'message-doux', textContent: `Règle à réviser : ${lecon.titre}` }));
+    const qs = questionsVerifier(lecon, { motsCoran: mots, reperer }).filter((q) => q.type === 'regle');
+    poserQuestions(zone, qs, lecon, (score, total) => {
+      noterRevisionRegle(lecon.id, reussi(score, total));
+      zone.append(message(reussi(score, total) ? 'Bien ! Tu la reverras plus tard.' : 'On la reverra demain.'), grosBouton('Continuer', suite));
+    });
+  };
+  suite();
+}
+function revisionMots(zone, suivant) {
+  const aReviser = getMotsAReviser().slice(0, 10);
+  if (!aReviser.length) { zone.replaceChildren(message('Rien d’autre à réviser aujourd’hui.'), boutonSuivant(suivant)); return; }
+  let i = 0;
+  const carte = () => {
+    if (i >= aReviser.length) { zone.replaceChildren(message('Mots révisés !'), boutonSuivant(suivant)); return; }
+    const m = aReviser[i];
+    const sens = el('p', { className: 'sens', hidden: true, textContent: m.sens && m.langue !== 'en' ? m.sens : 'Sens en cours de vérification' });
+    const boutons = el('div', { className: 'prog-choix-ligne', hidden: true },
+      boutonSecondaire('Je ne savais pas', () => { reviserMot(m.id, false); i++; carte(); }),
+      grosBouton('Je savais', () => { reviserMot(m.id, true); i++; carte(); }));
+    const motArabe = el('p', { className: 'arabe flash-mot', lang: 'ar', dir: 'rtl', textContent: '…' });
+    getSourate(m.sourate).then((s) => { motArabe.textContent = s.versets[m.verset - 1].mots.find((x) => x.position === m.position)?.texte ?? ''; });
+    zone.replaceChildren(el('p', { className: 'message-doux', textContent: `Mot ${i + 1} sur ${aReviser.length} : que veut-il dire ?` }),
+      el('div', { className: 'carte centre' }, motArabe, sens),
+      grosBouton('Voir le sens', (e) => { sens.hidden = false; boutons.hidden = false; e.currentTarget.remove(); }, { id: 'voir-sens' }), boutons);
+  };
+  carte();
+}
+
+// ---------- 2. Je te montre ----------
+async function etapeMontrer(conteneur, lecon, seance, suivant) {
+  if (lecon.id === REGARDER) return demoRegarder(conteneur, suivant);
+  const mots = await motsJuzAmma();
+  const ex = exemples(lecon, mots);
+  const facile = (getEtat().echecs[lecon.id] ?? 0) >= 2;
+  conteneur.append(carteRegle(lecon, { facile }),
+    el('h2', { className: 'prog-titre', textContent: 'Dans le Coran (en couleur)' }),
+    el('div', { className: 'prog-exemples' }, ...ex.map((m) => el('div', { className: 'prog-exemple' }, motColore(m.texte, reperer(lecon, m.texte)), el('small', { textContent: m.cle })))),
+    el('div', { className: 'actions-seance' },
+      boutonSecondaire('Écouter un exemple', () => ecouter(ex[0].cle), { icone: 'ecouter' }),
+      boutonSuivant(suivant)));
+}
+function carteRegle(lecon, { facile = false } = {}) {
+  return el('div', { className: 'carte prog-lecon' },
     el('h2', { textContent: lecon.titre }),
     el('p', { className: 'prog-son' }, 'Son : ', el('b', { textContent: lecon.son })),
-    el('p', { textContent: lecon.explication })),
-  el('h2', { className: 'prog-titre', textContent: 'Dans le Coran (en couleur)' }),
-  el('div', { className: 'prog-exemples' }, ...exemples(lecon, mots).map((m) => el('a', { className: 'prog-exemple', href: `#/coran/${m.cle.replace(':', '/')}/${m.position}` },
-    motColore(m.texte, reperer(lecon, m.texte)), el('small', { textContent: m.cle })))),
-  message('Touche un mot pour le voir dans son verset.'));
-  const zone = el('div', { className: 'prog-exo' });
-  conteneur.append(zone);
-  const lancer = () => jouerExercice(zone, [{ lecon, mots: exercice(lecon, mots) }], () => cocher('lecon'));
-  zone.append(grosBouton('À toi : l’exercice', lancer, { icone: 'ok', id: 'lancer-exo' }));
+    el('p', { textContent: lecon.explication }),
+    facile ? el('p', { className: 'prog-facile' }, el('b', { textContent: 'Autrement dit : ' }), EXPLICATIONS_FACILES[lecon.id]) : null);
+}
+// Démonstration audio : le verset de l'exemple, avec le récitateur choisi (vrai son, jamais de voix de synthèse).
+function ecouter(cle) {
+  lecteur?.arreter();
+  lecteur = creerLecteur();
+  lecteur.vitesse(getEcoute().vitesse);
+  lecteur.jouer([cle], { fois: 1 });
 }
 
-// Exercice : pour chaque manche, toucher les mots où on voit la règle, puis « Vérifier ».
-function jouerExercice(zone, manches, quandReussi) {
-  let i = 0; let bons = 0; let total = 0;
-  const manche = () => {
-    const { lecon, mots } = manches[i];
-    const choisis = new Set();
-    const grille = el('div', { className: 'prog-grille' }, ...mots.map((m, k) => {
-      const b = el('button', { type: 'button', className: 'prog-choix', 'data-bon': String(m.bon) }, el('span', { className: 'arabe', lang: 'ar', dir: 'rtl', textContent: m.texte }));
-      b.addEventListener('click', () => { if (choisis.has(k)) choisis.delete(k); else choisis.add(k); b.classList.toggle('choisi'); });
-      return b;
-    }));
-    const verifier = grosBouton('Vérifier', () => {
-      let justes = 0;
-      grille.querySelectorAll('.prog-choix').forEach((b, k) => {
-        const juste = mots[k].bon === choisis.has(k);
-        if (juste) justes++;
-        b.disabled = true;
-        b.classList.add(mots[k].bon ? 'bon' : 'pas-bon');
-        if (!juste) b.classList.add('erreur');
-      });
-      bons += justes; total += mots.length;
-      verifier.remove();
-      const dernier = i === manches.length - 1;
-      zone.append(message(`${justes} sur ${mots.length} juste${justes > 1 ? 's' : ''}. En vert : les mots avec « ${lecon.titre} ».`),
-        dernier ? fin() : grosBouton('Suivant', () => { i++; manche(); }, { id: 'manche-suivante' }));
-    }, { id: 'verifier' });
-    zone.replaceChildren(
-      manches.length > 1 ? el('p', { className: 'message-doux', textContent: `${i + 1} / ${manches.length} · ${lecon.titre}` }) : null,
-      el('p', { className: 'prog-consigne', textContent: `Touche les mots où tu vois : ${lecon.titre.toLowerCase()} (${lecon.son}).` }),
-      grille, verifier);
+// Jour 1 : « bien regarder » — démonstration animée (lettre par lettre = mauvais, mot entier puis groupes = bon) + conseils.
+async function demoRegarder(conteneur, suivant) {
+  const lecon = leconDuCours(REGARDER);
+  const v = (await getSourate(112)).versets[0]; // texte officiel
+  const scene = el('p', { className: 'arabe verset demo-regarder', lang: 'ar', dir: 'rtl' });
+  const etiquette = el('p', { className: 'demo-etiquette' });
+  const blocs = v.mots.map((m) => ({ m, span: motColore(m.texte, []) }));
+  blocs.forEach((b, i) => { scene.append(b.span); if (i < blocs.length - 1) scene.append(' '); });
+  let minuteurs = [];
+  const effacer = () => { minuteurs.forEach(clearTimeout); minuteurs = []; scene.querySelectorAll('.allume, .lettre-allumee').forEach((x) => x.classList.remove('allume', 'lettre-allumee')); };
+  const plus = (ms, f) => minuteurs.push(setTimeout(f, ms));
+  const jouer = () => {
+    effacer();
+    let t = 0;
+    etiquette.className = 'demo-etiquette mauvais'; etiquette.textContent = '✗ Lettre par lettre : très lent, on oublie le début.';
+    blocs.forEach((b) => [...b.span.children].forEach((lettre) => { plus(t, () => { scene.querySelectorAll('.lettre-allumee').forEach((x) => x.classList.remove('lettre-allumee')); lettre.classList.add('lettre-allumee'); }); t += 450; }));
+    plus(t, () => { effacer(); etiquette.className = 'demo-etiquette bon'; etiquette.textContent = '✓ Le mot entier, d’un coup d’œil.'; });
+    blocs.forEach((b) => { plus(t + 300, () => { blocs.forEach((x) => x.span.classList.remove('allume')); b.span.classList.add('allume'); }); t += 900; });
+    t += 600;
+    plus(t, () => { etiquette.textContent = '✓✓ Encore mieux : des petits groupes de mots.'; });
+    for (const g of groupes(blocs.map((_, i) => i))) {
+      plus(t + 300, () => { blocs.forEach((x, i) => x.span.classList.toggle('allume', g.includes(i))); });
+      t += 1400;
+    }
+    plus(t + 300, () => { blocs.forEach((x) => x.span.classList.add('allume')); etiquette.textContent = '✓ Et à la fin, la phrase entière.'; });
   };
-  const fin = () => {
-    const reussi = bons / total >= 0.75;
-    if (reussi) quandReussi();
-    return el('div', { className: 'prog-fin' },
-      el('p', { className: 'prog-score', textContent: `Score : ${bons} / ${total}` }),
-      reussi
-        ? lienBouton('Bravo ! Retour au programme', '#/programme', { gros: true })
-        : grosBouton('Presque ! On recommence', () => { i = 0; bons = 0; total = 0; manche(); }, { id: 'recommencer' }));
-  };
-  manche();
+  window.addEventListener('hashchange', effacer, { once: true });
+  conteneur.append(carteRegle(lecon), el('div', { className: 'carte centre' }, scene, etiquette),
+    boutonSecondaire('Revoir la démonstration', jouer, { icone: 'repeter' }),
+    el('h2', { className: 'prog-titre', textContent: 'Les conseils' }),
+    el('ul', { className: 'prog-conseils' }, ...lecon.conseils.map((c) => el('li', { textContent: c }))),
+    el('div', { className: 'actions-seance' }, boutonSuivant(suivant)));
+  jouer();
 }
 
-// ---------- Quiz du 7e jour ----------
-async function afficherQuiz(conteneur) {
-  const j = getJour();
-  const mots = await motsJuzAmma();
-  const lecons = leconsDeLaSemaine(j.n).map(getLecon);
-  if (!lecons.length) { conteneur.append(message('Pas de règle cette semaine.')); return; }
-  conteneur.append(message(`${lecons.length} règles vues cette semaine. Il faut 75 % de bonnes réponses.`));
-  const zone = el('div', { className: 'prog-exo' });
-  conteneur.append(zone);
-  jouerExercice(zone, lecons.map((lecon) => ({ lecon, mots: exercice(lecon, mots, { avec: 2 }) })), () => cocher('regles'));
-}
-
-// ---------- 5 mots du jour ----------
-async function afficherMots(conteneur) {
+// ---------- 3. On fait ensemble (Husary récite, le mot dit s'allume) ----------
+async function etapeEnsemble(conteneur, suivant) {
   const etat = await getEtatSeance();
-  if (!etat.sourate) { conteneur.append(message('Pas de sourate aujourd’hui.')); return; }
+  commencerSeance(etat.sourate.numero);
+  changerTitre(etat.sourate.nom);
+  const zone = el('div');
+  const suite = boutonSuivant(suivant);
+  conteneur.append(message('Touche « Écouter ». Suis le mot qui s’allume avec tes yeux, et lis tout bas en même temps.'), zone, el('div', { className: 'actions-seance' }, suite));
+  await suivreRecitation(zone, etat.sourate.numero, { surFin: () => suite.classList.add('mis-en-avant') });
+}
+
+// ---------- 4. Tu fais seul (sans aide, avec chrono) ----------
+async function etapeSeul(conteneur, suivant) {
+  const etat = await getEtatSeance();
   const s = await getSourate(etat.sourate.numero);
-  conteneur.append(message(`5 mots de ${s.nom}. Ils vont dans « Mes mots » : l’appli te les fera réviser demain, puis dans 3 jours, puis 1 semaine…`));
-  const zone = el('div', { className: 'prog-liste-mots' }, message('Chargement des sens…'));
+  changerTitre(s.nom);
+  const zone = el('div', { className: 'actions-seance' });
+  const suite = boutonSuivant(suivant, { visible: false });
+  conteneur.append(message('Lis la sourate seul, à voix haute. Touche « Démarrer », puis « J’ai fini ».'), el('div', { className: 'carte texte-seance' }, await texteSourate(s)), zone);
+  composant = etapeChrono(zone, { id: `coran:${s.numero}`, surTermine: () => { suite.hidden = false; suite.classList.add('mis-en-avant'); } });
+  zone.append(suite);
+}
+
+// ---------- 5. On vérifie (3 à 5 questions ; raté → réexplication, on recommence) ----------
+async function etapeVerifier(conteneur, lecon, seance, suivant) {
+  const mots = await motsJuzAmma();
+  const etat = await getEtatSeance();
+  const s = await getSourate(etat.sourate.numero);
+  const motsAvecSens = [];
+  for (const v of s.versets.slice(0, 6)) {
+    try {
+      const sens = await getSensMots(v.cle);
+      for (const m of v.mots) { const x = sens.find((y) => y.position === m.position); if (x?.sens && [...m.texte].length >= 3) motsAvecSens.push({ cle: v.cle, position: m.position, texte: m.texte, sens: x.sens, source: x.source }); }
+    } catch { /* sans Internet : seulement les questions sur la règle */ }
+  }
+  const zone = el('div', { className: 'prog-exo' });
   conteneur.append(zone);
-  const choisis = [];
-  for (const v of s.versets) {
-    if (choisis.length >= 5) break;
-    let sens;
-    try { sens = await getSensMots(v.cle); } catch { zone.replaceChildren(message('Il faut Internet pour charger le sens des mots.')); return; }
-    for (const m of v.mots) {
-      const x = sens.find((y) => y.position === m.position);
-      if (!x?.sens || estDansMesMots(v.cle, m.position) || [...m.texte].length < 3) continue;
-      if (choisis.some((c) => c.texte === m.texte)) continue;
-      choisis.push({ cle: v.cle, position: m.position, texte: m.texte, sens: x.sens, langue: x.langue, source: x.source });
-      if (choisis.length >= 5) break;
-    }
-  }
-  if (!choisis.length) {
-    zone.replaceChildren(message('Tu as déjà tous les mots de cette sourate dans « Mes mots ». Bravo !'));
-    cocher('mots');
-    return;
-  }
-  zone.replaceChildren(...choisis.map((m) => el('div', { className: 'carte prog-mot-sens' },
-    el('span', { className: 'arabe', lang: 'ar', dir: 'rtl', textContent: m.texte }),
-    el('span', { className: 'sens', textContent: m.sens }),
-    el('small', { className: 'credit', textContent: m.cle }))));
-  conteneur.append(el('p', { className: 'credit centre', textContent: choisis[0].source }),
-    grosBouton(`Je garde ces ${choisis.length} mots`, () => {
-      choisis.forEach(({ cle, position, sens, langue, source }) => ajouterMot({ cle, position, sens, langue, source }));
-      cocher('mots');
-      location.hash = '#/programme';
-    }, { icone: 'mots', id: 'garder-mots' }));
+  const lancer = () => {
+    const qs = questionsVerifier(lecon, { motsCoran: mots, motsAvecSens, reperer, difficile: seance.plan.difficile }).slice(0, 5);
+    poserQuestions(zone, qs, lecon, (score, total) => {
+      const ok = noterVerification(lecon.id, score, total);
+      const vus = qs.filter((q) => q.type === 'sens').map((q) => q.mot);
+      vus.forEach(({ cle, position, sens, source }) => { if (!estDansMesMots(cle, position)) ajouterMot({ cle, position, sens, langue: 'fr', source }); });
+      if (ok) {
+        zone.append(el('p', { className: 'coach-retour bon', textContent: score === total ? 'Parfait ! Tout est juste.' : `Bien ! ${score} sur ${total}, c’est réussi.` }),
+          vus.length ? message(`${vus.length} mot${vus.length > 1 ? 's' : ''} ajouté${vus.length > 1 ? 's' : ''} à « Mes mots » : tu les reverras demain.`) : null,
+          boutonSuivant(suivant));
+        return;
+      }
+      // Raté : le coach réexplique (autrement après 2 échecs, avec des exemples plus faciles), puis on recommence.
+      const echecs = getEtat().echecs[lecon.id] ?? 0;
+      const facile = echecs >= 2;
+      const plusFaciles = lecon.trouve ? exemples(lecon, mots.filter((m) => [...m.texte].length <= 4), 4) : [];
+      zone.append(el('p', { className: 'coach-retour', textContent: `${score} sur ${total}. Pas encore : il faut 3 bonnes réponses sur 4. ${facile ? 'Je t’explique autrement :' : 'Relis bien l’explication :'}` }),
+        carteRegle(lecon, { facile }),
+        plusFaciles.length ? el('div', { className: 'prog-exemples' }, ...plusFaciles.map((m) => el('div', { className: 'prog-exemple' }, motColore(m.texte, reperer(lecon, m.texte))))) : null,
+        grosBouton('On recommence', lancer, { icone: 'repeter', id: 'recommencer' }));
+    });
+  };
+  lancer();
 }
 
-// ---------- 7e jour : sourates de la semaine ----------
-async function afficherSourates(conteneur) {
-  const j = getJour();
-  const liste = souratesDeLaSemaine(j.n);
-  if (!liste.length) {
-    conteneur.append(message('Aucune sourate notée cette semaine. Relis la dernière sourate de ta séance.'));
-  } else {
-    conteneur.append(message('Relis chaque sourate une fois, à voix haute. Touche-la pour l’ouvrir.'));
-    for (const n of liste) {
-      const s = await getSourate(n);
-      conteneur.append(el('a', { className: 'ligne-plus', href: `#/coran/${n}` }, el('span', { textContent: `${s.numero}. ${s.nom}` })));
-    }
-  }
-  conteneur.append(grosBouton('J’ai relu les sourates', () => { cocher('sourates'); location.hash = '#/programme'; }, { icone: 'ok', id: 'sourates-relues' }));
+// Pose les questions une par une. q.type : 'regle' (oui / non) ou 'sens' (3 choix). Le sens français reste visible après la réponse.
+function poserQuestions(zone, qs, lecon, fini) {
+  let i = 0; let score = 0;
+  if (!qs.length) { fini(0, 0); return; }
+  const une = () => {
+    if (i >= qs.length) { zone.append(el('p', { className: 'prog-score', textContent: `Score : ${score} / ${qs.length}` })); fini(score, qs.length); return; }
+    const q = qs[i];
+    const titre = q.type === 'regle' ? `Vois-tu « ${lecon.titre.toLowerCase()} » dans ce mot ?` : 'Que veut dire ce mot ?';
+    const choix = q.type === 'regle' ? [['Oui', true], ['Non', false]] : q.choix.map((c) => [c, c]);
+    const retour = el('p', { className: 'coach-retour', hidden: true });
+    const boutons = choix.map(([texte, valeur]) => {
+      const b = el('button', { type: 'button', className: 'prog-choix', textContent: texte, 'data-bon': String(valeur === q.reponse) });
+      b.addEventListener('click', () => {
+        const juste = valeur === q.reponse;
+        if (juste) score++;
+        boutons.forEach((x, k) => { x.disabled = true; if (choix[k][1] === q.reponse) x.classList.add('bon'); });
+        if (!juste) b.classList.add('erreur');
+        retour.hidden = false;
+        retour.className = `coach-retour${juste ? ' bon' : ''}`;
+        retour.textContent = q.type === 'sens' ? `${juste ? 'Juste !' : 'Non.'} Ce mot veut dire « ${q.reponse} ».` : `${juste ? 'Juste !' : 'Non.'} ${q.reponse ? 'Il y a bien la règle (en couleur).' : 'Ce mot n’a pas cette règle.'}`;
+        if (q.type === 'regle' && q.reponse) motZone.replaceChildren(motColore(q.mot.texte, reperer(lecon, q.mot.texte)));
+        zone.append(grosBouton(i < qs.length - 1 ? 'Question suivante' : 'Voir mon score', () => { i++; une(); }, { id: 'question-suivante' }));
+      });
+      return b;
+    });
+    const motZone = el('div', { className: 'carte centre' }, el('p', { className: 'arabe flash-mot', lang: 'ar', dir: 'rtl', textContent: q.mot.texte }));
+    zone.replaceChildren(el('p', { className: 'message-doux', textContent: `Question ${i + 1} sur ${qs.length}` }),
+      el('p', { className: 'prog-consigne', textContent: titre }), motZone,
+      el('div', { className: q.type === 'regle' ? 'prog-grille' : 'prog-liste-choix' }, ...boutons), retour);
+  };
+  une();
 }
 
-// ---------- Arabe ----------
+// ---------- Fin ----------
+async function etapeFin(conteneur, lecon) {
+  const avant = getSeance();
+  if (!avant.fini) {
+    finirSeanceCours();
+    const etat = await getEtatSeance();
+    if (!etat.faiteAujourdhui) finirSeance(); // la sourate suivante sera proposée demain
+  }
+  const etat = getEtat();
+  const dernier = etat.resultats.at(-1);
+  conteneur.append(el('div', { className: 'fin-seance' },
+    el('div', { className: 'bravo' }, icone('ok', 48), el('p', { textContent: `Jour ${avant.n} fini, bravo !` })),
+    el('div', { className: 'coach' },
+      el('p', { textContent: dernier ? `Aujourd’hui : ${lecon.titre.toLowerCase()}, ${dernier.score} sur ${dernier.total}.` : `Aujourd’hui : ${lecon.titre.toLowerCase()}.` }),
+      el('p', { textContent: 'Demain, on revoit ce que tu as appris, puis une nouvelle étape.' }))),
+  new Date().getDay() === 0 ? lienBouton('Mon bilan de la semaine', '#/programme/bilan') : null,
+  lienBouton('Ce que je sais faire', '#/programme/je-sais'),
+  lienBouton('Retour à l’accueil', '#/accueil', { gros: true }));
+}
+
+// ---------- Bilan du dimanche + « Ce que je sais faire » ----------
+function afficherBilan(conteneur) {
+  const b = bilanSemaine(getEtat(), new Date().toLocaleDateString('sv'));
+  conteneur.append(el('div', { className: 'carte prog-lecon' },
+    el('h2', { textContent: 'Cette semaine' }),
+    el('p', { textContent: `${b.jours} jour${b.jours > 1 ? 's' : ''} de séance sur 7.` }),
+    el('p', { textContent: b.reussiesSemaine.length ? `Règles réussies : ${b.reussiesSemaine.map((id) => leconDuCours(id).titre).join(', ')}.` : 'Aucune nouvelle règle réussie cette semaine.' }),
+    b.faibles.length ? el('p', { textContent: `À retravailler : ${b.faibles.map((id) => leconDuCours(id).titre).join(', ')}.` }) : null),
+  el('div', { className: 'carte coach' }, el('p', {}, el('b', { textContent: 'Objectif de la semaine : ' }), b.objectif)));
+}
+function afficherJeSais(conteneur) {
+  const liste = ceQueJeSais(getEtat());
+  const sues = liste.filter((x) => x.su).length;
+  conteneur.append(message(`${sues} sur ${liste.length} étapes du cours réussies.`),
+    el('div', { className: 'prog-etapes' }, ...liste.map((x) => el('a', { className: `prog-etape${x.su ? ' fait' : ''}`, href: `#/programme/lecon/${x.id}` },
+      el('span', { className: 'prog-coche' }, x.su ? icone('ok', 22) : null),
+      el('span', { className: 'prog-texte' }, el('b', { textContent: x.titre }), el('small', { textContent: x.acquise ? 'Acquis (révisé 3 fois)' : x.su ? 'Réussi' : 'Pas encore' }))))));
+}
+async function afficherRegle(conteneur, lecon) {
+  if (lecon.id === REGARDER) { conteneur.append(carteRegle(lecon), el('ul', { className: 'prog-conseils' }, ...lecon.conseils.map((c) => el('li', { textContent: c })))); return; }
+  const mots = await motsJuzAmma();
+  conteneur.append(carteRegle(lecon, { facile: true }),
+    el('div', { className: 'prog-exemples' }, ...exemples(lecon, mots).map((m) => el('a', { className: 'prog-exemple', href: `#/coran/${m.cle.replace(':', '/')}/${m.position}` },
+      motColore(m.texte, reperer(lecon, m.texte)), el('small', { textContent: m.cle })))));
+}
+
+// ---------- Rappels de la Sunna ----------
+function carteRappel(r, important = false) {
+  return el('div', { className: `carte prog-rappel${important ? ' important' : ''}`, 'data-rappel': r.id },
+    el('b', { textContent: r.titre }),
+    el('p', { textContent: r.texte }),
+    el('p', { className: 'credit', textContent: `Source : ${r.source}` }),
+    r.adresse ? el('a', { className: 'bouton-secondaire', href: r.adresse, textContent: 'Ouvrir dans le Coran' }) : null);
+}
+function afficherSunna(conteneur) {
+  const groupesR = [['vendredi', 'Le vendredi'], ['matin-soir', 'Matin et soir'], ['jour', 'Après les prières'], ['soir', 'Le soir, avant de dormir'], ['objectif', 'Objectifs']];
+  conteneur.append(message('Seulement des hadiths authentiques (sahih ou hasan), avec leur référence.'));
+  if (estVendredi()) conteneur.append(carteRappel(rappelsDuJour().find((r) => r.id === 'kahf'), true));
+  for (const [quand, titre] of groupesR) {
+    conteneur.append(el('h2', { className: 'prog-titre', textContent: titre }), ...RAPPELS.filter((r) => r.quand === quand).map((r) => carteRappel(r)));
+  }
+  conteneur.append(el('p', { className: 'credit centre', textContent: 'Pas mis ici car les hadiths sont faibles : Ya-Sin le vendredi ou la nuit, al-Waqi’a contre la pauvreté.' }));
+}
+
+// ---------- Arabe de tous les jours (phrases vérifiées par 2 IA) ----------
 let lecons = null;
 const chargerLecons = () => (lecons ??= fetch(new URL('../../data/arabe/lecons.json', import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
-
 async function afficherArabe(conteneur) {
-  const j = getJour();
   const donnees = await chargerLecons();
   if (!donnees?.lecons?.length) { conteneur.append(message('Les leçons d’arabe ne sont pas encore là.')); return; }
-  const total = donnees.lecons.length;
-  const rang = rangNouveau(j.n);
-  // Jour de révision : toutes les leçons vues jusqu'ici ; sinon celle du jour.
-  const indices = j.revision
-    ? Array.from({ length: Math.min(rang, total) }, (_, i) => i)
-    : [(rang - 1) % total];
-  for (const i of indices) {
-    const l = donnees.lecons[i];
-    conteneur.append(el('div', { className: 'carte prog-lecon' },
-      el('h2', { textContent: `Leçon ${i + 1} · ${l.titre}` }),
-      el('p', { textContent: l.explication }),
-      el('ul', { className: 'prog-phrases' }, ...l.phrases.map((p) => el('li', {},
-        donnees.verifie && p.ar ? el('span', { className: 'arabe', lang: 'ar', dir: 'rtl', textContent: p.ar }) : null,
-        el('span', { textContent: p.fr }))))));
-  }
-  if (!donnees.verifie) {
-    conteneur.append(el('p', { className: 'carte prog-attente', textContent: 'Les phrases en arabe arrivent bientôt. Claude et Codex les écrivent chacun de leur côté, et on garde seulement celles qui sont identiques lettre par lettre.' }));
-  } else {
-    conteneur.append(message('Lis chaque phrase à voix haute 3 fois.'), el('p', { className: 'credit centre', textContent: 'Vérifié par 2 IA' }));
-  }
-  conteneur.append(grosBouton('J’ai fait la leçon', () => { cocher('arabe'); location.hash = '#/programme'; }, { icone: 'ok', id: 'arabe-fait' }));
+  conteneur.append(message('Lis chaque phrase à voix haute 3 fois.'));
+  donnees.lecons.forEach((l, i) => conteneur.append(el('div', { className: 'carte prog-lecon' },
+    el('h2', { textContent: `Leçon ${i + 1} · ${l.titre}` }),
+    el('p', { textContent: l.explication }),
+    el('ul', { className: 'prog-phrases' }, ...l.phrases.map((p) => el('li', {},
+      donnees.verifie && p.ar ? el('span', { className: 'arabe', lang: 'ar', dir: 'rtl', textContent: p.ar }) : null,
+      el('span', { textContent: p.fr })))),
+    donnees.verifie ? el('p', { className: 'badge-verifie', textContent: '✓ Vérifié par 2 IA' }) : null)));
 }

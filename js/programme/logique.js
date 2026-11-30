@@ -1,19 +1,7 @@
-// Propriétaire : Claude Code. Logique PURE du « Programme » (testable sans navigateur).
+// Propriétaire : Claude Code. Logique PURE de « Mon cours » (règles de lecture, rappels) (testable sans navigateur).
 // Aucun texte arabe écrit ici : les exemples sont TROUVÉS dans le texte officiel du Coran (data/coran),
 // avec seulement des numéros de caractères Unicode.
 import { morceaux } from '../core/arabe.js';
-
-// ---- Le calendrier : 6 jours avec du nouveau, puis 1 jour de révision (7 jours sur 7) ----
-export const JOURS_PAR_SEMAINE = 7;
-export const estJourRevision = (n) => n % JOURS_PAR_SEMAINE === 0;
-export const semaineDuJour = (n) => Math.ceil(n / JOURS_PAR_SEMAINE);
-// Numéro de la leçon de lecture du jour n (1, 2, 3…), en sautant les jours de révision ; null le jour de révision.
-export function leconDuJour(n) {
-  if (estJourRevision(n)) return null;
-  const rang = n - Math.floor(n / JOURS_PAR_SEMAINE); // jours « nouveaux » faits jusqu'ici
-  return ((rang - 1) % LECONS.length) + 1; // après la dernière leçon, on revoit depuis la 1re
-}
-export const estLeconRevue = (n) => !estJourRevision(n) && (n - Math.floor(n / JOURS_PAR_SEMAINE)) > LECONS.length;
 
 // ---- Les signes (numéros Unicode) ----
 const C = (h) => String.fromCodePoint(h);
@@ -23,6 +11,9 @@ const PETIT_WAW = C(0x6e5); const PETIT_YA = C(0x6e6); const ROND = C(0x6df); co
 const ALIF = C(0x627); const ALIF_WASLA = C(0x671); const LAM = C(0x644); const WAW = C(0x648); const YA = C(0x64a);
 const ALIF_MAQSURA = C(0x649); const TA_MARBUTA = C(0x629); const NOUN = C(0x646); const MIM = C(0x645);
 const QALQALA = [0x642, 0x637, 0x628, 0x62c, 0x62f].map(C); // les 5 lettres de la qalqala
+const NON_ATTACHEES = [0x627, 0x62f, 0x630, 0x631, 0x632, 0x648].map(C); // alif, dal, dhal, ra, zay, waw
+const HAMZAS = [0x621, 0x623, 0x624, 0x625, 0x626].map(C); // hamza seule, ou sur alif / waw / ya
+const HAMZA_SIGNE = [C(0x654), C(0x655)];
 
 const a = (m, s) => m.signes.includes(s);
 const nu = (m) => m && m.signes.length === 0;
@@ -46,7 +37,7 @@ export const LECONS = [
   { id: 'al-lunaire', titre: '« Al » : on dit le L', son: '« al »', explication: 'Quand le L de « al » porte un sukun, on le prononce : « al-qamar » (la lune). La lettre d\'après n\'a pas de shadda.', trouve: (ms) => (ms[0]?.lettre === ALIF_WASLA && ms[1]?.lettre === LAM && a(ms[1], SUKUN) ? [0, 1] : []) },
   { id: 'al-solaire', titre: '« Al » : le L disparaît', son: 'L muet', explication: 'Quand le L de « al » n\'a AUCUN signe et que la lettre d\'après a une shadda, on ne dit pas le L : on double la lettre d\'après. « ach-chams » (le soleil), pas « al-chams ».', trouve: (ms) => (ms[0]?.lettre === ALIF_WASLA && ms[1]?.lettre === LAM && nu(ms[1]) && ms[2] && a(ms[2], SHADDA) ? [1, 2] : []) },
   { id: 'wasla', titre: 'L\'alif de liaison', son: 'muet en liaison', explication: 'Un alif avec un petit signe en forme de « s » au-dessus. Quand on lit sans s\'arrêter, on ne le prononce pas : on passe directement du mot d\'avant au mot suivant.', trouve: (ms) => ms.flatMap((m, i) => (m.lettre === ALIF_WASLA ? [i] : [])) },
-  { id: 'madd', titre: 'La vague (madd)', son: 'très long (4 à 5 temps)', explication: 'Une petite vague au-dessus d\'une lettre longue. On allonge BEAUCOUP plus : 4 à 5 temps au lieu de 2. Écoute bien le récitateur pour sentir la durée.', trouve: parSigne(MADDA) },
+  { id: 'madd', titre: 'La vague (madd)', son: 'très long (4 à 6 temps)', explication: 'Une petite vague au-dessus d\'une lettre longue. On allonge BEAUCOUP plus que 2 temps : de 4 à 6 temps selon le cas. Écoute bien le récitateur pour sentir la durée.', trouve: parSigne(MADDA) },
   { id: 'ta-marbuta', titre: 'Le « ta » rond', son: '« a » ou « t »', explication: 'Un « h » avec deux points dessus, à la fin du mot. Si tu t\'arrêtes dessus, tu dis « a » (ou un léger « h »). Si tu continues, tu dis « t ».', trouve: (ms) => ms.flatMap((m, i) => (m.lettre === TA_MARBUTA ? [i] : [])) },
   { id: 'petit-alif', titre: 'Le petit alif', son: '« aa »', explication: 'Un tout petit alif droit au-dessus de la lettre. Il se lit comme un vrai alif : un « a » long (2 temps). Exemple : dans le mot « Allah », le « laa » est long.', trouve: parSigne(PETIT_ALIF) },
   { id: 'alif-maqsura', titre: 'Le ya sans points', son: '« aa » ou « ii »', explication: 'Un ya SANS les deux points, à la fin du mot. Avec un petit alif dessus : « a » long. Après une kasra : « i » long.', trouve: (ms) => ms.flatMap((m, i) => (m.lettre === ALIF_MAQSURA ? [i] : [])) },
@@ -54,6 +45,8 @@ export const LECONS = [
   { id: 'qalqala', titre: 'La qalqala (le rebond)', son: 'petit rebond', explication: 'Les lettres Q, T (emphatique), B, J, D avec un sukun « rebondissent » : on entend un tout petit écho, comme une balle qui rebondit. Exemple : « yalid ».', trouve: (ms) => ms.flatMap((m, i) => (QALQALA.includes(m.lettre) && a(m, SUKUN) ? [i] : [])) },
   { id: 'ghunna', titre: 'Le son du nez (ghunna)', son: 'nasal, 2 temps', explication: 'Un N ou un M avec une shadda : on garde le son dans le nez pendant 2 temps, comme un petit « mmm » ou « nnn ». Exemple : « inna ».', trouve: (ms) => ms.flatMap((m, i) => ((m.lettre === NOUN || m.lettre === MIM) && a(m, SHADDA) ? [i] : [])) },
   { id: 'muette', titre: 'Les lettres qu\'on ne lit pas', son: 'silence', explication: 'Une lettre avec un petit rond ovale au-dessus : on ne la prononce pas. Elle est écrite, mais elle reste muette. Exemple : l’alif à la fin de « qalou » (ils ont dit).', trouve: parSigne(ROND) },
+  { id: 'non-attachees', titre: 'Les 6 lettres qui ne s’attachent pas', son: 'le mot se coupe', explication: 'Six lettres ne s’attachent JAMAIS à la lettre qui suit : alif, dal, dhal, ra, zay, waw. Après elles, le mot a un petit trou, mais c’est toujours le même mot. Ne t’arrête pas : lis le mot d’un seul coup.', trouve: (ms) => ms.flatMap((m, i) => (NON_ATTACHEES.includes(m.lettre) && i < ms.length - 1 ? [i] : [])) },
+  { id: 'hamza', titre: 'La hamza', son: 'petit coup de gorge', explication: 'La hamza est un petit signe qui ressemble à un « c » à l’envers. C’est un petit arrêt dans la gorge, comme entre les deux « o » de « oh-oh ». Elle peut être seule, ou posée sur un alif, un waw ou un ya sans points.', trouve: (ms) => ms.flatMap((m, i) => (HAMZAS.includes(m.lettre) || HAMZA_SIGNE.some((h) => a(m, h)) ? [i] : [])) },
   { id: 'iqlab', titre: 'Le N qui devient M', son: '« n » → « m »', explication: 'Un tout petit mim au-dessus (ou en dessous) d\'un N ou d\'un tanwin : le N se transforme en M, dit avec le nez. Exemple : « min ba3d » se lit « mim ba3d ».', trouve: (ms) => ms.flatMap((m, i) => (PETITS_MIM.some((s) => a(m, s)) ? [i] : [])) },
 ];
 export const getLecon = (num) => LECONS[num - 1] ?? null;
@@ -112,3 +105,4 @@ export function rappelsDuJour(date = new Date()) {
     .sort((x, y) => ordre.indexOf(x.quand) - ordre.indexOf(y.quand));
 }
 export const estVendredi = (date = new Date()) => date.getDay() === 5 || (date.getDay() === 4 && date.getHours() >= 17);
+export const getLeconParId = (id) => LECONS.find((l) => l.id === id) ?? null;

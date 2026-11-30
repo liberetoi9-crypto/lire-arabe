@@ -42,3 +42,22 @@
 .centre { text-align: center; }
 .coach { display: grid; gap: 4px; max-width: 32em; margin: 0 auto 8px; padding: 14px 16px; border-radius: var(--rayon); background: var(--accent-clair); text-align: center; line-height: 1.45; }
 .coach p { margin: 0; }
+/* Mon cours (30/11) */
+.coach-pourquoi { color: var(--doux); font-size: .92rem; text-align: center; margin: 4px 0 8px; line-height: 1.4; }
+.coach-retour { font-weight: 700; text-align: center; margin: 4px 0; color: #9a3412; }
+.coach-retour.bon { color: var(--accent); }
+.prog-facile { background: var(--accent-clair); border-radius: 12px; padding: 10px 12px; }
+.prog-conseils { display: grid; gap: 8px; padding-left: 20px; line-height: 1.45; }
+.prog-liste-choix { display: grid; gap: 10px; }
+.prog-liste-choix .prog-choix { min-height: 52px; font-size: 1.05rem; padding: 8px 12px; }
+.prog-choix-ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.badge-verifie { color: var(--accent); font-weight: 700; font-size: .85rem; margin: 4px 0 0; }
+.demo-regarder { text-align: center; font-size: calc(var(--taille-arabe) * 1.1); }
+.demo-regarder .prog-mot { border-radius: 10px; padding: 0 4px; transition: background-color .25s ease; }
+.demo-regarder .prog-mot.allume { background: var(--accent-clair); color: var(--accent); }
+.demo-regarder .lettre-allumee { color: #c2410c; }
+.demo-etiquette { font-weight: 700; text-align: center; min-height: 1.5em; margin: 6px 0 0; }
+.demo-etiquette.mauvais { color: #9a3412; }
+.demo-etiquette.bon { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .demo-regarder .prog-mot { transition: none; } }
+#suivant-cours[hidden] { display: none; }

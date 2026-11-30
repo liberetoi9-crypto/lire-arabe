@@ -1,4 +1,5 @@
-// Propriétaire : Claude Code. « Mon programme » dans WebKit (moteur de Safari), taille iPhone : un jour complet.
+// Propriétaire : Claude Code. « Mon cours » dans WebKit (moteur de Safari), taille iPhone : une séance guidée complète.
+// Les sons sont BLOQUÉS (aucun bruit, demande de Zakou du 30/11) : on teste l'enchaînement, pas l'audio.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -22,6 +23,7 @@ before(async () => {
   adresse = `http://localhost:${serveur.address().port}/`;
   navigateur = await webkit.launch();
   const contexte = await navigateur.newContext({ ...devices['iPhone 13'] });
+  await contexte.route(/\.(mp3|ogg|wav|m4a)(\?|$)/, (r) => r.abort());
   await contexte.addInitScript((e) => {
     if (!localStorage.getItem('la:acces')) localStorage.setItem('la:acces', e);
     if (!localStorage.getItem('la:accueil.bienvenueVue')) localStorage.setItem('la:accueil.bienvenueVue', 'true');
@@ -32,114 +34,141 @@ before(async () => {
 });
 after(async () => { await navigateur?.close(); serveur?.close(); });
 
-const source = async (n) => JSON.parse(await readFile(new URL(`data/coran/sourates/${String(n).padStart(3, '0')}.json`, racine), 'utf8'));
 const tropPetits = () => page.$$eval('button, a, select', (els) => els
   .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
   .map((e) => [e.textContent.trim().slice(0, 30), Math.round(e.getBoundingClientRect().height)])
   .filter(([, h]) => h < 44));
-const aller = async (hash, sel) => { await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForSelector(sel); };
-const fait = (id) => page.$(`[data-etape="${id}"].fait`).then(Boolean);
-const changerJour = (fn) => page.evaluate((code) => {
-  const j = JSON.parse(localStorage.getItem('la:programme.jour'));
-  new Function('j', code)(j);
-  localStorage.setItem('la:programme.jour', JSON.stringify(j));
-}, fn);
+const hash = () => page.evaluate(() => location.hash);
+const attendreHash = (h) => page.waitForFunction((x) => location.hash === x, h);
+const etat = () => page.evaluate(() => JSON.parse(localStorage.getItem('la:programme.cours') ?? '{}'));
+async function repondreJuste() {
+  while (await page.$('.prog-choix[data-bon="true"]:not([disabled])')) {
+    await page.click('.prog-choix[data-bon="true"]:not([disabled])');
+    await page.click('#question-suivante');
+  }
+}
 
-test('accueil : « Commencer ma séance du jour » mène au jour 1 (5 étapes, révision cochée car aucun mot)', async () => {
+test('accueil : message du coach (bienvenue) + « Commencer ma séance du jour » (jour 1)', async () => {
+  assert.match(await page.textContent('.coach'), /Bienvenue.*bien regarder/s);
   assert.match(await page.textContent('#commencer'), /Commencer ma séance du jour/);
   assert.match(await page.textContent('#commencer'), /Jour 1/);
+  assert.deepEqual(await tropPetits(), []);
+});
+
+test('jour 1 « bien regarder » : démonstration + conseils, puis Suivant (sans menu, étapes)', async () => {
   await page.click('#commencer');
-  await page.waitForSelector('.prog-etapes');
-  assert.equal(await page.textContent('.prog-jour'), 'Jour 1');
-  assert.deepEqual(await page.$$eval('.prog-etape', (l) => l.map((e) => e.dataset.etape)), ['revision', 'lecon', 'lecture', 'mots', 'arabe']);
-  assert.ok(await fait('revision'));
-  assert.ok(!(await fait('lecon')));
-  assert.equal(await page.$('#finir-jour'), null, 'pas de « Finir » avant les étapes');
-  assert.ok((await page.$$('.prog-rappel')).length >= 3, 'rappels de la Sunna');
-  assert.deepEqual(await tropPetits(), [], 'programme : 44 px');
+  await attendreHash('#/programme/montrer');
+  await page.waitForSelector('.demo-regarder .prog-mot');
+  assert.equal(await page.isVisible('nav.menu'), false, 'pas de menu pendant la séance');
+  assert.match(await page.textContent('.etapes-texte'), /Étape 1 sur 4 · Je te montre/);
+  assert.match(await page.textContent('.coach-pourquoi'), /Pourquoi/);
+  await page.waitForSelector('.demo-regarder .lettre-allumee', { timeout: 5000 });
+  assert.match(await page.textContent('.demo-etiquette'), /Lettre par lettre/);
+  assert.equal(await page.$$eval('.prog-conseils li', (l) => l.length), 4);
+  // Le texte de la démonstration = le texte officiel (joints invisibles mis à part).
+  const s = JSON.parse(await readFile(new URL('data/coran/sourates/112.json', racine), 'utf8'));
+  const affiche = await page.$$eval('.demo-regarder .prog-mot', (l) => l.map((e) => e.textContent.replace(/‍/g, '')).join(' '));
+  assert.equal(affiche, s.versets[0].texte);
+  // On ne peut pas sauter une étape en avant.
+  await page.evaluate(() => { location.hash = '#/programme/verifier'; });
+  await attendreHash('#/programme/montrer');
+  await page.waitForSelector('#suivant-cours');
+  assert.deepEqual(await tropPetits(), [], 'montrer : 44 px');
+  await page.click('#suivant-cours');
 });
 
-test('règle du jour : explication, 6 vrais mots du Coran, exercice réussi → étape cochée', async () => {
-  await page.click('[data-etape="lecon"]');
-  await page.waitForSelector('.prog-exemple');
-  assert.match(await page.textContent('.prog-lecon h2'), /La fatha/);
-  const ex = await page.$$eval('.prog-exemple', (l) => l.map((e) => [e.querySelector('.prog-mot').dataset.texte, e.querySelector('small').textContent]));
-  assert.equal(ex.length, 6);
-  for (const [texte, cle] of ex) {
-    const s = await source(Number(cle.split(':')[0]));
-    assert.ok(s.versets.find((v) => v.cle === cle).mots.some((m) => m.texte === texte), `${cle} : mot tel quel`);
-  }
-  assert.ok(await page.$('.prog-mot .surligne'), 'lettres en couleur');
-  assert.deepEqual(await page.$$eval('.prog-mot', (l) => l.filter((e) => e.textContent.replace(/‍/g, '') !== e.dataset.texte).length), 0, 'affiché = texte officiel (+ joints invisibles seulement)');
-  await page.click('#lancer-exo');
-  await page.waitForSelector('.prog-choix');
-  for (const b of await page.$$('.prog-choix[data-bon="true"]')) await b.click();
-  await page.click('#verifier');
-  assert.match(await page.textContent('.prog-score'), /8 \/ 8/);
-  assert.deepEqual(await tropPetits(), [], 'exercice : 44 px');
-  await page.click('.prog-fin a.gros-bouton');
-  await page.waitForSelector('.prog-etapes');
-  assert.ok(await fait('lecon'));
+test('on fait ensemble (Suis la récitation), puis tu fais seul (chrono)', async () => {
+  await attendreHash('#/programme/ensemble');
+  await page.waitForSelector('.texte-recitation .mot');
+  assert.match(await page.textContent('.etapes-texte'), /Étape 2 sur 4 · On fait ensemble/);
+  await page.click('#suivant-cours');
+  await attendreHash('#/programme/seul');
+  await page.waitForSelector('[data-etape="chrono"]');
+  assert.equal(await page.isVisible('#suivant-cours'), false, 'Suivant caché avant la lecture');
+  await page.click('[data-etape="chrono"]');
+  await page.waitForTimeout(1200);
+  await page.click('[data-etape="chrono"]');
+  await page.waitForSelector('#suivant-cours:not([hidden])');
+  await page.click('#suivant-cours');
 });
 
-test('exercice raté (tout coché) → « On recommence », étape pas cochée', async () => {
-  await changerJour('delete j.faites.lecon;');
-  await aller('#/programme/lecon/6', '#lancer-exo');
-  await page.click('#lancer-exo');
-  await page.waitForSelector('.prog-choix');
-  for (const b of await page.$$('.prog-choix')) await b.click();
-  await page.click('#verifier');
-  assert.match(await page.textContent('.prog-score'), /4 \/ 8/);
-  assert.ok(await page.$('#recommencer'));
-  await aller('#/programme', '.prog-etapes');
-  assert.ok(!(await fait('lecon')));
-  await changerJour('j.faites.lecon = true;');
+test('on vérifie : questions de compréhension, sens français visible après la réponse, réussi → fin', async () => {
+  await attendreHash('#/programme/verifier');
+  await page.waitForSelector('.prog-choix', { timeout: 30_000 });
+  assert.match(await page.textContent('.prog-consigne'), /Que veut dire ce mot/);
+  // Une mauvaise réponse montre quand même le bon sens.
+  await page.click('.prog-choix[data-bon="false"]');
+  assert.match(await page.textContent('.coach-retour'), /Non\. Ce mot veut dire « /);
+  await page.click('#question-suivante');
+  await repondreJuste();
+  await page.waitForSelector('.prog-score');
+  assert.deepEqual(await tropPetits(), [], 'vérifier : 44 px');
+  const e = await etat();
+  assert.equal(e.resultats.length, 1);
+  assert.ok(e.resultats[0].score >= e.resultats[0].total - 1);
+  assert.ok(e.reussies.includes('regarder'));
+  await page.click('#suivant-cours');
+  await attendreHash('#/programme/fin');
+  await page.waitForSelector('.fin-seance');
+  assert.match(await page.textContent('.fin-seance'), /Jour 1 fini/);
+  assert.ok((await page.evaluate(() => JSON.parse(localStorage.getItem('la:mots.liste') ?? '[]'))).length >= 1, 'mots vus ajoutés à Mes mots');
 });
 
-test('5 mots du jour : sens en français, « Je garde » → dans Mes mots, étape cochée', async () => {
-  await aller('#/programme/mots', '.prog-mot-sens');
-  const sens = await page.$$eval('.prog-mot-sens .sens', (l) => l.map((e) => e.textContent));
-  assert.equal(sens.length, 5);
-  assert.ok(sens.every((s) => s && !/[؀-ۿ]/.test(s)));
-  await page.click('#garder-mots');
-  await page.waitForSelector('.prog-etapes');
-  assert.ok(await fait('mots'));
-  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('la:mots.liste') ?? '[]').length), 5);
-});
-
-test('jour pas fini → repris le lendemain ; les mots gardés sont à réviser', async () => {
-  await changerJour("j.date = '2000-01-01';");
-  await aller('#/accueil', '.accueil');
-  assert.match(await page.textContent('#commencer'), /Continuer ma séance du jour/);
-  await aller('#/programme', '.prog-etapes');
-  assert.equal(await page.textContent('.prog-jour'), 'Jour 1');
-  assert.ok(!(await fait('revision')), 'mots ajoutés = à réviser');
-});
-
-test('arabe : leçon en français, pas d’arabe tant que pas vérifié ; puis « Finir le jour 1 » → accueil', async () => {
-  await aller('#/programme/arabe', '.prog-lecon');
-  assert.match(await page.textContent('.prog-lecon h2'), /Leçon 1/);
-  assert.ok(!/[؀-ۿ]/.test(await page.textContent('#ecran')));
-  assert.ok(await page.$('.prog-attente'));
-  await page.click('#arabe-fait');
-  await page.waitForSelector('.prog-etapes');
-  assert.ok(await fait('arabe'));
-  await changerJour('j.faites.revision = true;');
-  await page.evaluate(() => localStorage.setItem('la:seance.dernierJour', JSON.stringify(new Date().toLocaleDateString('sv'))));
-  await aller('#/accueil', '.accueil');
-  await aller('#/programme', '#finir-jour');
-  assert.ok(await fait('lecture'));
-  await page.click('#finir-jour');
-  await page.waitForSelector('.bravo');
-  assert.match(await page.textContent('#ecran'), /Jour 1 fini/);
-  await aller('#/accueil', '.accueil');
+test('accueil après la séance : « Séance finie » ; le lendemain = jour 2 (la fatha) avec révision des mots', async () => {
+  await page.goto(adresse + '#/accueil');
+  await page.waitForSelector('.accueil');
   assert.match(await page.textContent('.accueil'), /Jour 1 fini/);
+  await page.evaluate(() => {
+    const e = JSON.parse(localStorage.getItem('la:programme.cours'));
+    e.seance.date = '2000-01-01'; e.dernierJour = new Date(Date.now() - 86_400_000).toLocaleDateString('sv');
+    localStorage.setItem('la:programme.cours', JSON.stringify(e));
+  });
+  await page.goto(adresse + '#/accueil');
+  await page.waitForSelector('#commencer');
+  assert.match(await page.textContent('#commencer'), /Jour 2/);
+  assert.match(await page.textContent('.coach'), /la fatha/);
+  await page.click('#commencer');
+  await attendreHash('#/programme/revision');
+  await page.waitForSelector('#voir-sens');
+  await page.click('#voir-sens');
+  assert.ok(!/[a-z]{3,} (the|of|and) /i.test(await page.textContent('.carte .sens')));
 });
 
-test('rappels de la Sunna : la page complète, chaque rappel a sa source', async () => {
-  await aller('#/programme/sunna', '.prog-rappel');
-  const avecSource = await page.$$eval('.prog-rappel', (l) => l.filter((e) => /Source :/.test(e.textContent)).length);
-  assert.equal(avecSource, (await page.$$('.prog-rappel')).length);
-  assert.match(await page.textContent('#ecran'), /al-Kahf/);
-  assert.deepEqual(await tropPetits(), [], 'sunna : 44 px');
+test('raté 2 fois → le coach explique autrement, avec des exemples plus faciles', async () => {
+  await page.evaluate(() => {
+    const e = JSON.parse(localStorage.getItem('la:programme.cours'));
+    e.seance.etape = 4; // révision, montrer, ensemble, seul faits
+    localStorage.setItem('la:programme.cours', JSON.stringify(e));
+  });
+  await page.goto(adresse + '#/programme/verifier');
+  for (let fois = 1; fois <= 2; fois++) {
+    if (fois === 2) await page.click('#recommencer');
+    await page.waitForSelector('.prog-choix', { timeout: 30_000 });
+    while (await page.$('.prog-choix[data-bon="false"]:not([disabled])')) {
+      await page.click('.prog-choix[data-bon="false"]:not([disabled])');
+      await page.click('#question-suivante');
+    }
+    await page.waitForSelector('#recommencer');
+  }
+  assert.match(await page.textContent('.prog-exo'), /Je t’explique autrement/);
+  assert.ok(await page.$('.prog-facile'), '2e explication');
+  assert.equal((await etat()).echecs.fatha, 2);
+});
+
+test('Plus : Lire, Arabe de tous les jours (vérifié par 2 IA), Rappels, Ce que je sais faire, Bilan', async () => {
+  await page.goto(adresse + '#/plus');
+  await page.waitForSelector('.ligne-plus');
+  const t = await page.textContent('#ecran');
+  for (const x of ['Lire', 'Arabe de tous les jours', 'Rappels de la Sunna', 'Ce que je sais faire', 'Bilan de la semaine']) assert.match(t, new RegExp(x));
+  await page.goto(adresse + '#/programme/je-sais');
+  await page.waitForSelector('.prog-etape');
+  assert.match(await page.textContent('#ecran'), /1 sur 22/);
+  await page.goto(adresse + '#/programme/arabe');
+  await page.waitForSelector('.badge-verifie');
+  const d = JSON.parse(await readFile(new URL('data/arabe/lecons.json', racine), 'utf8'));
+  assert.equal(await page.$$eval('.prog-phrases .arabe', (l) => l.length), d.lecons.flatMap((l) => l.phrases).length);
+  assert.equal(await page.textContent('.prog-phrases .arabe'), d.lecons[0].phrases[0].ar, 'phrase affichée telle quelle');
+  await page.goto(adresse + '#/programme/bilan');
+  await page.waitForSelector('.coach');
+  assert.match(await page.textContent('#ecran'), /Objectif de la semaine/);
 });
