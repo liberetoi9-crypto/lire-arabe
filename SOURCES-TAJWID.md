@@ -28,3 +28,9 @@ On compare chaque explication de `js/programme/logique.js` à un livre reconnu, 
 | Alif de liaison, ya sans points | Pas dans l'extrait lu de la page du mushaf. | ⚠️ À sourcer. |
 
 Texte de la page du mushaf lu dans une thèse de l'université d'Alger (biblio.univ-alger.dz, document 1635/8486), qui la recopie.
+
+## Recherche « livres de la salafiyya » (Zakou, 30/11)
+- Tuhfat al-Atfal : 'Uthman al-Khamis (savant salafi du Koweït) en a fait une explication complète en vidéo (youtube.com/watch?v=HvE_LcNvAOc, puis qJ7DHU7M2sg). → La Tuhfa est enseignée chez eux.
+- École saoudienne : il existe un livre « Tajwid », 1re année du collège, section Coran (le madd naturel y est étudié). Pas de texte en ligne trouvé, seulement des vidéos de cours.
+- Ibn 'Uthaymin : il a des fatwas sur le tajwid (alukah.net 173799), mais pas de livre de règles pour débutants trouvé.
+- Pas encore de source salafie écrite pour « 2 temps » ni pour les bases (fatha, kasra…).
