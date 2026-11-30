@@ -54,4 +54,9 @@ Lu sur shamela.ws/book/13896, pages 276 à 301 : il cite le texte du comité du 
 
 ## Encore sans source écrite (30/11)
 - Le son des voyelles (fatha « a », kasra « i », damma « ou »), la hamza, les 6 lettres qui ne s'attachent pas : c'est l'alphabet. Ce n'est pas une règle de tajwid, donc ce n'est dans aucun livre de tajwid.
-- L'alif de liaison (signe ٱ), le « ta » rond lu « h » à l'arrêt, les petits waw et ya qu'on ne dit pas à l'arrêt : ce sont des règles d'arrêt (waqf). Il faut une explication de la Jazariyya ou un cours sur le waqf.
+- Les petits waw et ya qu'on ne dit pas à l'arrêt : pas encore de texte trouvé.
+
+## Alfiyya d'Ibn Malik (poème de grammaire expliqué notamment par Ibn 'Uthaymin)
+Vers vérifiés sur deux copies en ligne (biglobe.ne.jp/~tayu/Alfiyah-Ibn-Malik.html et « Charh Ibn an-Nazim », vers 891 et suivants) :
+- « في الوقف تا تأنيث الاسم ها جعل » : à l'arrêt, le ta du féminin devient « h ». ✅ Le « ta » rond.
+- « للوصل همز سابق لا يثبت إلا إذا ابتدي به » : l'alif de liaison n'est prononcé que si on commence par lui. ✅ L'alif de liaison.
