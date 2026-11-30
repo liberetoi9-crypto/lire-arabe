@@ -22,4 +22,9 @@ On compare chaque explication de `js/programme/logique.js` à un livre reconnu, 
 | Les lettres qu'on ne lit pas | Mushaf de Médine : le rond au-dessus d'une lettre veut dire qu'elle n'est lue ni en continuant ni à l'arrêt. Exemple : قَالُوا. | ✅ Conforme, avec le même exemple. Le texte doit dire « petit rond », pas « rond ovale », car le signe allongé est un autre signe. |
 | Le « ta » rond | Pas dans ces livres. | ⚠️ « Tu dis « a » » est imprécis : à l'arrêt, on prononce un h léger. |
 | Fatha, kasra, damma, sukun, shadda, tanwin, hamza, les 6 lettres qui ne s'attachent pas | Bases de la lecture : elles ne sont ni dans la Tuhfa ni dans la Jazariyya. | Il faut un livre de lecture pour débutants, comme al-Qa'ida an-Nouraniyya. |
-| Petit alif, petits waw et ya, alif de liaison, ya sans points | Page des signes du mushaf de Médine. | En attente : texte de la page en cours de lecture. |
+| Petit alif, petits waw et ya | Page des signes du mushaf de Médine : les petites lettres sont des lettres absentes de l'écriture d'Othman qu'il FAUT prononcer. | ✅ Conforme pour le petit alif. Pour les petits waw et ya, le fait qu'on ne les dise pas à l'arrêt n'est pas dans cet extrait : ⚠️ partiellement sourcé. |
+| La vague (madd), suite | Page du mushaf : le signe ~ oblige à allonger plus que le madd naturel. | ✅ Conforme au nouveau texte (« plus que 2 temps »). |
+| Le N qui devient M, suite | Page du mushaf : petit mim sur le N sakin ou le tanwin, quand un B suit → on le change en mim. | ✅ Confirme l'ajout « devant un B ». |
+| Alif de liaison, ya sans points | Pas dans l'extrait lu de la page du mushaf. | ⚠️ À sourcer. |
+
+Texte de la page du mushaf lu dans une thèse de l'université d'Alger (biblio.univ-alger.dz, document 1635/8486), qui la recopie.
