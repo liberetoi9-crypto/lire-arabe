@@ -42,7 +42,7 @@ test('coach : messages simples (bien fait / dur / aujourd’hui), honnêtes, san
   assert.match(m, /Ce qui était dur : la damma/);
   assert.match(m, /3 mots à réviser/);
   assert.match(messageCoach(e, planDuJour(e, '2026-12-06')).join(' '), /Ça fait 5 jours.*doucement/);
-  assert.deepEqual(messageCoach(e, planDuJour(e, '2026-12-02'), { fini: true }), ['Séance finie, bravo !', 'Demain, on continue. Repose-toi bien.']);
+  assert.deepEqual(messageCoach(e, planDuJour(e, '2026-12-02'), { fini: true }), ['Séance finie, bravo !', 'Tu peux t’arrêter là, ou continuer avec le jour suivant.']);
 });
 
 test('révisions des règles : le lendemain, 3 jours après, 1 semaine après ; ratée → demain', () => {

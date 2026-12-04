@@ -24,7 +24,25 @@ const getVoirTraduction = () => lire('coran.voirTraduction', false);
 
 // « Continuer : sourate, verset » (écran Coran)
 const getDerniere = () => lire('coran.derniere', null);
-const noterDerniere = (sourate, verset) => ecrire('coran.derniere', { sourate, verset });
+const noterDerniere = (sourate, verset) => {
+  ecrire('coran.derniere', { sourate, verset });
+  ecrire('coran.positions', { ...lire('coran.positions', {}), [sourate]: verset });
+};
+// Le verset où on s'était arrêté dans une sourate (1 = le début).
+const getPosition = (sourate) => lire('coran.positions', {})[sourate] ?? (getDerniere()?.sourate === sourate ? getDerniere().verset : 1);
+
+// Pendant la lecture, on retient le verset au milieu de l'écran (tout en bas = le dernier).
+let minuteurPosition = null;
+window.addEventListener('scroll', () => {
+  clearTimeout(minuteurPosition);
+  minuteurPosition = setTimeout(() => {
+    if (!/^#\/coran\/\d/.test(location.hash) || window.scrollY < 50) return;
+    const blocs = [...document.querySelectorAll('.texte-sourate .bloc-verset')];
+    const enBas = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
+    const bloc = enBas ? blocs.at(-1) : blocs.find((b) => b.getBoundingClientRect().bottom > window.innerHeight / 2);
+    if (bloc) noterDerniere(...bloc.dataset.cle.split(':').map(Number));
+  }, 400);
+}, { passive: true });
 
 // ---- Un seul lecteur ; il s'arrête quand on change d'écran ----
 let lecteur = null;
@@ -39,6 +57,7 @@ function jouer(cles, { recitateur = null, repeter = false } = {}) {
   if (!lecteur) { lecteur = creerLecteur({ recitateur }); recitateurDuLecteur = recitateur; }
   const r = getEcoute();
   lecteur.vitesse(r.vitesse);
+  versetRepete = null;
   modeRepeter = repeter;
   lecteur.jouer(cles, { fois: r.fois, repeteApresMoi: repeter });
   majBarre();
@@ -75,19 +94,21 @@ function bandeau(texte) {
 }
 
 // ---- Écrans ----
+let derniereListe = '#/coran'; // la flèche d'une sourate ramène à la liste d'où on vient
 enregistrerEcran('coran', {
   titre: (p) => (p[0] === 'verifier' ? 'Sons à vérifier' : p[0] === 'toutes' ? 'Les 114 sourates' : 'Coran'),
   onglet: 'coran',
   retour: (p) => {
     if (!p[0]) return null;
     if (p[0] === 'verifier') return p[1] ? '#/coran/verifier' : '#/plus';
-    return '#/coran';
+    return estNombre(p[0]) ? derniereListe : '#/coran';
   },
   reglages: () => ouvrirReglages(),
   reglagesSi: (p) => estNombre(p[0]),
   async afficher(conteneur, [a, b, c]) {
     document.body.classList.remove('avec-barre');
     if (a === 'verifier') return b ? afficherVerificationSourate(conteneur, Number(b)) : afficherVerifications(conteneur);
+    if (!a || a === 'toutes') derniereListe = a ? '#/coran/toutes' : '#/coran';
     if (a === 'toutes') return afficherToutes(conteneur);
     if (estNombre(a)) return afficherSourate(conteneur, Number(a), Number(b) || null, Number(c) || null);
     return afficherListe(conteneur);
@@ -180,11 +201,22 @@ async function afficherSourate(conteneur, n, versetCible = null, motCible = null
       requestAnimationFrame(() => ligne.scrollIntoView({ block: 'center' }));
     }
   } else {
-    noterDerniere(n, getDerniere()?.sourate === n ? getDerniere().verset : 1);
+    const position = getPosition(n);
+    noterDerniere(n, position);
+    const bloc = conteneur.querySelector(`.bloc-verset[data-cle="${n}:${position}"]`);
+    if (bloc && position < s.versets.length && bloc.getBoundingClientRect().top > window.innerHeight) {
+      const b = boutonSecondaire(`Revenir au verset ${position}`, () => {
+        b.remove();
+        choisirVerset(`${n}:${position}`);
+        bloc.scrollIntoView({ block: 'center' });
+      });
+      b.id = 'revenir-verset';
+      conteneur.prepend(b);
+    }
   }
 }
 
-// Un verset : mots touchables, numéro touchable (= choisir le verset), appui long (= menu du verset).
+// Un verset : mots touchables, numéro ou vide autour touchable (= écouter CE verset seul), appui long (= menu du verset).
 function blocVerset(v, n) {
   if (v.cle !== `${n}:${v.verset}`) throw new Error(`Contrôle : verset ${v.cle} au mauvais endroit`);
   const ligne = el('p', { className: 'arabe coran verset', lang: 'ar', dir: 'rtl', 'data-cle': v.cle });
@@ -199,11 +231,14 @@ function blocVerset(v, n) {
     if (i < v.mots.length - 1) ligne.append(mot, ' ');
     else dernier = mot;
   });
-  const num = el('button', { type: 'button', className: 'num-verset', textContent: chiffres(v.verset), 'aria-label': `Choisir le verset ${v.verset}` });
-  num.addEventListener('click', () => choisirVerset(v.cle));
+  const num = el('button', { type: 'button', className: 'num-verset', 'aria-label': `Écouter le verset ${v.verset}` },
+    el('span', { textContent: v.verset }), el('span', { textContent: chiffres(v.verset) }));
   // Le dernier mot et le numéro restent ensemble (le numéro n'est jamais seul sur une ligne).
   ligne.append(el('span', { className: 'fin-verset' }, dernier, ' ', num));
   const bloc = el('div', { className: 'bloc-verset', 'data-cle': v.cle }, ligne, el('div', { className: 'traduction', hidden: true }));
+  bloc.addEventListener('click', (e) => {
+    if (!appuiLongFait && !e.target.closest('.mot, .appel-note, a')) ecouterVerset(v.cle);
+  });
   appuiLong(bloc, () => menuVerset(v.cle));
   return bloc;
 }
@@ -234,10 +269,15 @@ function appuiLong(element, action) {
   element.addEventListener('contextmenu', (e) => { e.preventDefault(); });
 }
 
+function ecouterVerset(cle) {
+  choisirVerset(cle);
+  jouer([cle], { recitateur: lecteurForce });
+}
+
 function menuVerset(cle) {
   const [, n] = cle.split(':');
   const f = ouvrirFeuille({ titre: `Verset ${n}`, contenu: [
-    grosBouton('Écouter ce verset', () => { f.fermer(); choisirVerset(cle); jouer([cle], { recitateur: lecteurForce }); }, { icone: 'ecouter' }),
+    grosBouton('Écouter ce verset', () => { f.fermer(); ecouterVerset(cle); }, { icone: 'ecouter' }),
     boutonSecondaire('Signaler une erreur', () => { f.fermer(); signaler('coran', cle); }),
   ] });
 }
@@ -405,12 +445,13 @@ on('mot:touche', async ({ source, cle, position, texte }) => {
   const bouton = grosBouton(dejaGarde ? 'Déjà dans mes mots' : 'Ajouter à mes mots', null, { icone: dejaGarde ? 'ok' : 'mots' });
   bouton.disabled = dejaGarde;
   const [s, v] = cle.split(':');
-  ouvrirFeuille({ contenu: [
+  const f = ouvrirFeuille({ contenu: [
     el('p', { className: 'arabe coran mot-panneau', lang: 'ar', dir: 'rtl', textContent: texte }),
     sens,
     el('p', { className: 'credit centre', textContent: `Sourate ${s}, verset ${v}` }),
     bouton,
-  ] });
+    document.querySelector(`.bloc-verset[data-cle="${cle}"]`) ? boutonSecondaire('Écouter ce verset', () => { f.fermer(); ecouterVerset(cle); }) : null,
+  ].filter(Boolean) });
   let infos = null;
   try {
     infos = (await getSensMots(cle)).find((x) => x.position === position);

@@ -1,7 +1,7 @@
 // Propriétaire : Claude Code (C7). SEUL fichier de la séance que les autres modules ont le droit d'importer.
 // Ordre des sourates de la séance (phase lecture) : Fatiha, puis Juz Amma du plus court au plus long.
 // Après chaque séance finie, la sourate suivante est proposée pour le lendemain ; Zakou peut choisir de garder la même.
-import { lire, ecrire } from '../core/stockage.js';
+import { lire, ecrire, effacer } from '../core/stockage.js';
 import { ordreJuzAmma, getListeSourates } from '../coran/api.js';
 
 export const aujourdhui = () => new Date().toLocaleDateString('sv'); // AAAA-MM-JJ, heure du téléphone
@@ -35,6 +35,9 @@ export function commencerSeance(sourate) {
   ecrire('seance.jour', nouvelle);
   return nouvelle;
 }
+
+// Deuxième séance le même jour : on repart avec la sourate suivante.
+export const nouvelleSeance = () => effacer('seance.jour');
 
 export function noterEtape(etape) {
   const s = getSeanceDuJour();

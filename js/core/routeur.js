@@ -21,9 +21,16 @@ function lireAdresse() {
   return { nom: nom || ecranParDefaut, params };
 }
 
+// Les listes gardent leur place : on les retrouve là où on les a quittées (demande de Zakou, 04/12).
+const LISTES = /^#\/(coran(\/toutes|\/verifier)?|mots|plus|lire|programme\/(je-sais|arabe))$/;
+const positions = new Map();
+let adresseAffichee = null;
+
 const valeur = (v, params) => (typeof v === 'function' ? v(params) : v);
 
 async function afficherEcranCourant() {
+  if (adresseAffichee !== null) positions.set(adresseAffichee, window.scrollY);
+  const adresse = adresseAffichee = location.hash;
   const { nom, params } = lireAdresse();
   const ecran = ecrans.get(nom) ?? ecrans.get(ecranParDefaut);
   const conteneur = document.getElementById('ecran');
@@ -49,6 +56,7 @@ async function afficherEcranCourant() {
   if (!ecran) return;
   try {
     await ecran.afficher(conteneur, params);
+    if (LISTES.test(adresse) && location.hash === adresse) window.scrollTo(0, positions.get(adresse) ?? 0);
   } catch (e) {
     console.error(e);
     const p = document.createElement('p');
@@ -70,6 +78,7 @@ export function demarrer(defaut) {
   ecranParDefaut = defaut;
   // Icônes du menu et de l'en-tête (dessinées par ui.js : même style partout).
   document.querySelectorAll('[data-icone]').forEach((e) => e.prepend(icone(e.dataset.icone, e.dataset.taille ?? 24)));
+  history.scrollRestoration = 'manual'; // c'est nous qui remettons la liste à sa place
   window.addEventListener('hashchange', afficherEcranCourant);
   afficherEcranCourant();
 }

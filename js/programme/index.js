@@ -20,7 +20,7 @@ import { groupes } from '../lire/logique.js';
 import { pairesConversation } from './conversation.js';
 import { reperer, exemples, rappelsDuJour, RAPPELS, estVendredi } from './logique.js';
 import { REGARDER, leconDuCours, EXPLICATIONS_FACILES, SOURCES_REGLES, questionsVerifier, reussi, bilanSemaine, ceQueJeSais } from './cours.js';
-import { getSeance, majSeance, etapesSeance, getEtat, noterVerification, noterRevisionRegle, finirSeanceCours } from './api.js';
+import { getSeance, majSeance, etapesSeance, getEtat, noterVerification, noterRevisionRegle, finirSeanceCours, commencerJourSuivant } from './api.js';
 
 const TEXTES = {
   revision: 'Révision : ce que tu as appris avant',
@@ -267,7 +267,7 @@ async function etapeVerifier(conteneur, lecon, seance, suivant) {
       vus.forEach(({ cle, position, sens, source }) => { if (!estDansMesMots(cle, position)) ajouterMot({ cle, position, sens, langue: 'fr', source }); });
       if (ok) {
         zone.append(el('p', { className: 'coach-retour bon', textContent: score === total ? 'Parfait ! Tout est juste.' : `Bien ! ${score} sur ${total}, c’est réussi.` }),
-          vus.length ? message(`${vus.length} mot${vus.length > 1 ? 's' : ''} ajouté${vus.length > 1 ? 's' : ''} à « Mes mots » : tu les reverras demain.`) : null,
+          vus.length ? message(`${vus.length} mot${vus.length > 1 ? 's' : ''} ajouté${vus.length > 1 ? 's' : ''} à « Mes mots » : tu les reverras en révision.`) : '',
           boutonSuivant(suivant));
         return;
       }
@@ -277,7 +277,7 @@ async function etapeVerifier(conteneur, lecon, seance, suivant) {
       const plusFaciles = lecon.trouve ? exemples(lecon, mots.filter((m) => [...m.texte].length <= 4), 4) : [];
       zone.append(el('p', { className: 'coach-retour', textContent: `${score} sur ${total}. Pas encore : il faut 3 bonnes réponses sur 4. ${facile ? 'Je t’explique autrement :' : 'Relis bien l’explication :'}` }),
         carteRegle(lecon, { facile }),
-        plusFaciles.length ? el('div', { className: 'prog-exemples' }, ...plusFaciles.map((m) => el('div', { className: 'prog-exemple' }, motColore(m.texte, reperer(lecon, m.texte))))) : null,
+        plusFaciles.length ? el('div', { className: 'prog-exemples' }, ...plusFaciles.map((m) => el('div', { className: 'prog-exemple' }, motColore(m.texte, reperer(lecon, m.texte))))) : '',
         grosBouton('On recommence', lancer, { icone: 'repeter', id: 'recommencer' }));
     });
   };
@@ -322,8 +322,7 @@ async function etapeFin(conteneur, lecon) {
   const avant = getSeance();
   if (!avant.fini) {
     finirSeanceCours();
-    const etat = await getEtatSeance();
-    if (!etat.faiteAujourdhui) finirSeance(); // la sourate suivante sera proposée demain
+    finirSeance(); // la sourate suivante sera proposée à la prochaine séance
   }
   const etat = getEtat();
   const dernier = etat.resultats.at(-1);
@@ -331,10 +330,11 @@ async function etapeFin(conteneur, lecon) {
     el('div', { className: 'bravo' }, icone('ok', 48), el('p', { textContent: `Jour ${avant.n} fini, bravo !` })),
     el('div', { className: 'coach' },
       el('p', { textContent: dernier ? `Aujourd’hui : ${lecon.titre.toLowerCase()}, ${dernier.score} sur ${dernier.total}.` : `Aujourd’hui : ${lecon.titre.toLowerCase()}.` }),
-      el('p', { textContent: 'Demain, on revoit ce que tu as appris, puis une nouvelle étape.' }))),
-  new Date().getDay() === 0 ? lienBouton('Mon bilan de la semaine', '#/programme/bilan') : null,
+      el('p', { textContent: 'Tu peux t’arrêter là, ou continuer tout de suite.' }))),
+  new Date().getDay() === 0 ? lienBouton('Mon bilan de la semaine', '#/programme/bilan') : '',
   lienBouton('Ce que je sais faire', '#/programme/je-sais'),
-  lienBouton('Retour à l’accueil', '#/accueil', { gros: true }));
+  lienBouton('Retour à l’accueil', '#/accueil'),
+  grosBouton(`Commencer le jour ${avant.n + 1}`, () => { commencerJourSuivant(); location.hash = '#/programme'; }, { id: 'jour-suivant' }));
 }
 
 // ---------- Bilan du dimanche + « Ce que je sais faire » ----------

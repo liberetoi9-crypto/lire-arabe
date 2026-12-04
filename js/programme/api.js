@@ -1,7 +1,8 @@
 // Propriétaire : Claude Code. « Mon cours » + coach : l'état enregistré. SEUL fichier du cours importable par les autres modules.
-// Un jour = une séance guidée de 20 min ; le jour suivant se débloque quand la séance est finie (cahier du 30/11).
+// Un jour = une séance guidée de 20 min ; le jour suivant se débloque dès que la séance est finie, même le jour même (Zakou, 04/12).
 import { lire, ecrire } from '../core/stockage.js';
 import { getMotsAReviser } from '../mots/api.js';
+import { nouvelleSeance } from '../seance/api.js';
 import { planDuJour, messageCoach as messagePur, planifierRevision, noterRevision as noterRev, reussi } from './cours.js';
 
 const CLE = 'programme.cours';
@@ -14,10 +15,19 @@ const sauver = (e) => ecrire(CLE, e);
 export function getSeance() {
   const e = getEtat();
   const d = aujourdhui();
-  if (e.seance?.date === d) return e.seance;
+  return e.seance?.date === d ? e.seance : creerSeance(e, d);
+}
+function creerSeance(e, d) {
   const seance = { date: d, n: e.joursFinis + 1, plan: planDuJour(e, d), etape: 0, fini: false, echecsJour: 0 };
   sauver({ ...e, seance });
   return seance;
+}
+// Séance finie : commencer le jour suivant sans attendre demain.
+export function commencerJourSuivant() {
+  const e = getEtat();
+  if (!e.seance?.fini) return;
+  nouvelleSeance();
+  creerSeance(e, aujourdhui());
 }
 export function majSeance(champs) {
   const e = getEtat();

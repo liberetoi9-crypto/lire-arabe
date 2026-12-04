@@ -31,7 +31,7 @@ export async function texteSourate(s) {
       else dernier = mot;
     });
     // Le dernier mot et le numéro restent ensemble (le numéro n'est jamais seul sur une ligne).
-    ligne.append(el('span', { className: 'fin-verset' }, dernier, ' ', el('span', { className: 'num-verset passif', textContent: chiffres(v.verset) })));
+    ligne.append(el('span', { className: 'fin-verset' }, dernier, ' ', el('span', { className: 'num-verset passif' }, el('span', { textContent: v.verset }), el('span', { textContent: chiffres(v.verset) }))));
     zone.append(el('div', { className: 'bloc-verset', 'data-cle': v.cle }, ligne));
   }
   return zone;

@@ -3,7 +3,7 @@
 import { enregistrerEcran } from '../core/routeur.js';
 import { lire, ecrire } from '../core/stockage.js';
 import { el, icone, grosBouton, enregistrerEntreePlus } from '../core/ui.js';
-import { getJour, messageCoach } from '../programme/api.js';
+import { getJour, messageCoach, commencerJourSuivant } from '../programme/api.js';
 
 enregistrerEcran('accueil', {
   titre: "Lire l'arabe",
@@ -14,7 +14,8 @@ enregistrerEcran('accueil', {
     centre.append(el('div', { className: 'coach' }, ...messageCoach().map((t) => el('p', { textContent: t }))));
     if (jour.fini) {
       centre.append(
-        el('div', { className: 'bravo' }, icone('ok', 40), el('p', { textContent: `Jour ${jour.n} fini. À demain !` })),
+        el('div', { className: 'bravo' }, icone('ok', 40), el('p', { textContent: `Jour ${jour.n} fini, bravo !` })),
+        grosBouton(`Commencer le jour ${jour.n + 1}`, () => { commencerJourSuivant(); location.hash = '#/programme'; }, { id: 'jour-suivant' }),
         el('a', { className: 'lien-discret', href: '#/programme', textContent: 'Revoir mon programme' }));
     } else {
       const commence = jour.commence;

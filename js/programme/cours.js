@@ -94,7 +94,7 @@ const nomRegle = (id) => (leconDuCours(id)?.titre ?? id).replace(/^./, (c) => c.
 export function messageCoach(etat, plan, { fini = false, aReviser = 0 } = {}) {
   const lignes = [];
   const dernier = (etat.resultats ?? []).at(-1);
-  if (fini) return ['Séance finie, bravo !', 'Demain, on continue. Repose-toi bien.'];
+  if (fini) return ['Séance finie, bravo !', 'Tu peux t’arrêter là, ou continuer avec le jour suivant.'];
   if (!dernier && !(etat.reussies ?? []).length) return ['Bienvenue ! On commence tout doucement.', 'Aujourd’hui : apprendre à bien regarder les mots.'];
   if (plan.type === 'reprise') lignes.push(`Ça fait ${plan.absence} jours. Pas grave : on reprend doucement, sans rien de nouveau.`);
   else if (dernier) {
