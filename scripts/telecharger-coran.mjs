@@ -1,6 +1,8 @@
 // Propriétaire : Claude Code (tâche C2).
-// Télécharge le texte officiel du Coran (uthmani, Hafs) depuis l'API quran.com,
-// le contrôle verset par verset avec Tanzil.net, puis l'enregistre dans data/coran/.
+// Télécharge le texte officiel du Coran (Hafs) depuis l'API quran.com et l'enregistre dans data/coran/.
+// On AFFICHE text_qpc_hafs : le texte du mushaf de Médine, écrit pour la police UthmanicHafs de l'appli.
+// (Avant le 04/12 : text_uthmani, dont cette police dessinait mal 2 signes : sukun en rond, lettre muette en point noir.)
+// Contrôle : text_uthmani = Tanzil.net verset par verset, puis chaque mot qpc_hafs = le même mot uthmani, signe par signe.
 // AUCUN texte arabe n'est écrit à la main : tout vient des sources.
 // Lancer : npm run donnees            → télécharge, contrôle TOUT, et seulement ensuite remplace data/coran/
 //         npm run verifier:coran     → retélécharge et compare avec data/coran/ SANS rien écrire
@@ -44,11 +46,20 @@ if (chapters.length !== 114) arreter('quran.com : pas 114 sourates');
 const VERIFIER = process.argv.includes('--verifier');
 const aEcrire = []; // rien n'est écrit tant que tout n'est pas contrôlé
 const manifeste = {
-  source: 'API quran.com v4 (text_uthmani, Hafs)',
-  controle: 'Tanzil.net, Uthmani 1.1 (CC BY 3.0, https://tanzil.net) — comparé verset par verset',
+  source: 'API quran.com v4 (text_qpc_hafs, mushaf de Médine, Hafs)',
+  controle: 'Tanzil.net, Uthmani 1.1 (CC BY 3.0, https://tanzil.net) — text_uthmani comparé verset par verset, puis text_qpc_hafs comparé à text_uthmani mot par mot',
   date: new Date().toISOString(),
   sourates: [],
 };
+// Les deux écritures notent les mêmes signes avec des numéros différents : on les ramène à une forme commune POUR COMPARER
+// seulement (jamais pour afficher). Les marques de pause ne sont pas comparées : elles changent d'une édition à l'autre.
+const trier = (s) => [...s.replace(/\u0640?\u0654\u064e\u0627/gu, '\u0623\u0653').replace(/[\u06d6-\u06db\u06de\u06e9\u06e4\u0640\s]/gu, '')
+  .replace(/\u0649/gu, '\u064a').replace(/\u0626/gu, '\u064a\u0655').replace(/\u0624/gu, '\u0648\u0655')].sort().join('');
+const communUthmani = (s) => trier(s.replace(/\u0652/gu, '\u06e1').replace(/\u06df/gu, '\u0652')
+  .replace(/[\u064b-\u064d](?=[\u06e2\u06ed])/gu, (c) => String.fromCodePoint(c.codePointAt(0) + 3))); // tanwin + petit mim
+const communQpc = (s) => trier(s.replace(/\u0657/gu, '\u064b').replace(/\u065e/gu, '\u064c').replace(/\u0656/gu, '\u064d'));
+// 4 mots notés autrement, regardés un par un avec la police le 04/12 (le dessin porte bien tous les signes).
+const REGARDES = new Set(['2:72:4', '12:11:6', '17:7:12', '52:37:7']);
 let bismillah = null; // texte du verset 1:1, pris dans la source (sert à reconnaître la basmala que Tanzil colle au début des sourates)
 let differences = 0;
 
@@ -56,7 +67,7 @@ for (const ch of chapters) {
   const n = ch.id;
   const versets = [];
   for (let page = 1; ; page++) {
-    const r = await json(`${API}/verses/by_chapter/${n}?words=true&word_fields=text_uthmani&fields=text_uthmani&per_page=50&page=${page}`);
+    const r = await json(`${API}/verses/by_chapter/${n}?words=true&word_fields=text_uthmani,text_qpc_hafs&fields=text_uthmani,text_qpc_hafs&per_page=50&page=${page}`);
     versets.push(...r.verses);
     if (!r.pagination.next_page) break;
   }
@@ -94,7 +105,14 @@ for (const ch of chapters) {
     motsApi.forEach((w, k) => {
       if (lettres(w.text_uthmani) !== lettres(morceaux[k])) arreter(`${cle} mot ${k + 1} : lettres différentes de quran.com`);
     });
-    const mots = morceaux.map((t, k) => ({ position: motsApi[k].position, texte: t }));
+    // Le texte affiché : les mots qpc_hafs (espace insécable → espace simple).
+    const mots = motsApi.map((w) => ({ position: w.position, texte: w.text_qpc_hafs.replace(/ /gu, ' ').trim() }));
+    mots.forEach((m, k) => {
+      if (communQpc(m.texte) !== communUthmani(morceaux[k]) && !REGARDES.has(`${cle}:${m.position}`)) arreter(`${cle} mot ${m.position} : signes différents entre les deux textes officiels`);
+    });
+    const affiche = mots.map((m) => m.texte).join(' ');
+    const sansEspace = (s) => s.replace(/\s/gu, '');
+    if (sansEspace(affiche) !== sansEspace(v.text_qpc_hafs).replace(/[٠-٩]+$/u, '')) arreter(`${cle} : les mots ne redonnent pas le verset`);
     if (cle === '1:1') bismillah = texte;
     let t = tanzil.get(cle);
     if (!t) arreter(`${cle} absent de Tanzil`);
@@ -107,7 +125,7 @@ for (const ch of chapters) {
       t = b.slice(4).join(' ');
     }
     if (t !== texte) { differences++; console.warn(`DIFFÉRENCE ${cle}`); }
-    return { cle, sourate: n, verset: i + 1, texte, mots };
+    return { cle, sourate: n, verset: i + 1, texte: affiche, mots };
   });
   const donnees = {
     numero: n,

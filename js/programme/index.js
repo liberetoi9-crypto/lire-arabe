@@ -112,7 +112,7 @@ function motColore(texte, indices, classe = 'surligne') {
   const garde = new Set(indices);
   const ms = morceaux(texte);
   const lie = (i) => i < ms.length - 1 && !SANS_LIAISON_GAUCHE.has(ms[i].lettre.codePointAt(0)) && ms[i + 1].lettre.codePointAt(0) !== 0x621;
-  return el('span', { className: 'arabe prog-mot', lang: 'ar', dir: 'rtl', 'aria-label': texte, 'data-texte': texte },
+  return el('span', { className: 'arabe coran prog-mot', lang: 'ar', dir: 'rtl', 'aria-label': texte, 'data-texte': texte },
     ...ms.map((m, i) => el('span', { className: garde.has(i) ? classe : '', textContent: (i > 0 && lie(i - 1) ? JOINT : '') + m.lettre + m.signes.join('') + (lie(i) ? JOINT : '') })));
 }
 
@@ -148,7 +148,7 @@ function revisionMots(zone, suivant) {
     const boutons = el('div', { className: 'prog-choix-ligne', hidden: true },
       boutonSecondaire('Je ne savais pas', () => { reviserMot(m.id, false); i++; carte(); }),
       grosBouton('Je savais', () => { reviserMot(m.id, true); i++; carte(); }));
-    const motArabe = el('p', { className: 'arabe flash-mot', lang: 'ar', dir: 'rtl', textContent: '…' });
+    const motArabe = el('p', { className: 'arabe coran flash-mot', lang: 'ar', dir: 'rtl', textContent: '…' });
     getSourate(m.sourate).then((s) => { motArabe.textContent = s.versets.find((v) => v.cle === m.cle)?.mots.find((x) => x.position === m.position)?.texte ?? ''; });
     zone.replaceChildren(el('p', { className: 'message-doux', textContent: `Mot ${i + 1} sur ${aReviser.length} : que veut-il dire ?` }),
       el('div', { className: 'carte centre' }, motArabe, sens),
@@ -190,7 +190,7 @@ function ecouter(cle) {
 async function demoRegarder(conteneur, suivant) {
   const lecon = leconDuCours(REGARDER);
   const v = (await getSourate(112)).versets[0] ?? (await getSourate(1)).versets[0]; // texte officiel, versets signalés exclus
-  const scene = el('p', { className: 'arabe verset demo-regarder', lang: 'ar', dir: 'rtl' });
+  const scene = el('p', { className: 'arabe coran verset demo-regarder', lang: 'ar', dir: 'rtl' });
   const etiquette = el('p', { className: 'demo-etiquette' });
   const blocs = v.mots.map((m) => ({ m, span: motColore(m.texte, []) }));
   blocs.forEach((b, i) => { scene.append(b.span); if (i < blocs.length - 1) scene.append(' '); });
@@ -309,7 +309,7 @@ function poserQuestions(zone, qs, lecon, fini) {
       });
       return b;
     });
-    const motZone = el('div', { className: 'carte centre' }, el('p', { className: 'arabe flash-mot', lang: 'ar', dir: 'rtl', textContent: q.mot.texte }));
+    const motZone = el('div', { className: 'carte centre' }, el('p', { className: 'arabe coran flash-mot', lang: 'ar', dir: 'rtl', textContent: q.mot.texte }));
     zone.replaceChildren(el('p', { className: 'message-doux', textContent: `Question ${i + 1} sur ${qs.length}` }),
       el('p', { className: 'prog-consigne', textContent: titre }), motZone,
       el('div', { className: q.type === 'regle' ? 'prog-grille' : 'prog-liste-choix' }, ...boutons), retour);

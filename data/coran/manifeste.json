@@ -1,7 +1,7 @@
 {
- "source": "API quran.com v4 (text_uthmani, Hafs)",
- "controle": "Tanzil.net, Uthmani 1.1 (CC BY 3.0, https://tanzil.net) — comparé verset par verset",
- "date": "2026-11-10T09:32:32.205Z",
+ "source": "API quran.com v4 (text_qpc_hafs, mushaf de Médine, Hafs)",
+ "controle": "Tanzil.net, Uthmani 1.1 (CC BY 3.0, https://tanzil.net) — text_uthmani comparé verset par verset, puis text_qpc_hafs comparé à text_uthmani mot par mot",
+ "date": "2026-12-04T10:27:00.591Z",
  "sourates": [
   {
    "numero": 1,
@@ -11,7 +11,7 @@
    "fichier": "sourates/001.json",
    "nbVersets": 7,
    "nbMots": 29,
-   "sha256": "764754ca99f300224e3bef9536cf19a2e9812e04ee2079354487e4167d6aaee4"
+   "sha256": "c966e0ae8347135a3ca2a0fadcc8d4c2a7f223380da3fd31ecc75e63a6bdfa79"
   },
   {
    "numero": 2,
@@ -21,7 +21,7 @@
    "fichier": "sourates/002.json",
    "nbVersets": 286,
    "nbMots": 6116,
-   "sha256": "577c1c732173c188b62855a666091281cfa7dd1f463349678aba84aa1e79d8b7"
+   "sha256": "220b07f79544ab3ec9c271f01a0a18d71b32a98dfdbc3e3d9f1a2c2ae35b5f05"
   },
   {
    "numero": 3,
@@ -31,7 +31,7 @@
    "fichier": "sourates/003.json",
    "nbVersets": 200,
    "nbMots": 3481,
-   "sha256": "fe0196dad3229b2d7bc5ad358db5780d18b55a0a9315330dec9de5ac6c950c0f"
+   "sha256": "9dbe445bfd1dd7908e8473787a665a12f4f3e172ea9aee3741846aed6d8d682a"
   },
   {
    "numero": 4,
@@ -41,7 +41,7 @@
    "fichier": "sourates/004.json",
    "nbVersets": 176,
    "nbMots": 3747,
-   "sha256": "86a9f91e29fe20086da855ba744e680d19aafd652d0ae3a7e488e2d991d83d43"
+   "sha256": "16e2a63d2698724992a844f42b34aacc52379207022484c5bf9d0692248069be"
   },
   {
    "numero": 5,
@@ -51,7 +51,7 @@
    "fichier": "sourates/005.json",
    "nbVersets": 120,
    "nbMots": 2804,
-   "sha256": "cc6e767fb6dccb46cf855812390742b67633df8c19b249a4de23ee50a34844cf"
+   "sha256": "5d6367b33c7b08facf803a3e8dcbd03576f12bbf883934ec9c9aa60831534c4a"
   },
   {
    "numero": 6,
@@ -61,7 +61,7 @@
    "fichier": "sourates/006.json",
    "nbVersets": 165,
    "nbMots": 3050,
-   "sha256": "74f7d697fb4c7e7fda41ea6eab1427920bba04091c39b38df393a78c28060a77"
+   "sha256": "8841ad91c89b35b8994a67c44d503d3db7a15423deadb68be4c03222aaa4420e"
   },
   {
    "numero": 7,
@@ -71,7 +71,7 @@
    "fichier": "sourates/007.json",
    "nbVersets": 206,
    "nbMots": 3320,
-   "sha256": "74853f5653fdf0f8122a9de85b9f1a6d6a0a54cf91b950366709ccd68efc39ff"
+   "sha256": "b58531382f44d08f38380eaa28858bca5fba9ac0fd0432344e5783b4c2775482"
   },
   {
    "numero": 8,
@@ -81,7 +81,7 @@
    "fichier": "sourates/008.json",
    "nbVersets": 75,
    "nbMots": 1233,
-   "sha256": "5e22841baee9cfd23d178b60d7346726627638197c083b2af11f373a6d6623b0"
+   "sha256": "6c40481871633960fb36e30ddece46b4ac02df7ced49296e40649eaf4ea841cb"
   },
   {
    "numero": 9,
@@ -91,7 +91,7 @@
    "fichier": "sourates/009.json",
    "nbVersets": 129,
    "nbMots": 2498,
-   "sha256": "a462719fa1c9f25f49b319e163b6c4eb002ac5613c10f8a56fb2ddc64e059a0d"
+   "sha256": "8af464c311aa62959e8dde06151591a7d96efa55350081ae8dfc8d42d48afc46"
   },
   {
    "numero": 10,
@@ -101,7 +101,7 @@
    "fichier": "sourates/010.json",
    "nbVersets": 109,
    "nbMots": 1833,
-   "sha256": "07c8f9bd64758cdd01e58ddd146a68dac37058d2698e06e0f51cf0c8285ad885"
+   "sha256": "bb883c2ecd5dea01202ff9ff822f2fc47e67850e4675fe0889fa588d2e58401f"
   },
   {
    "numero": 11,
@@ -111,7 +111,7 @@
    "fichier": "sourates/011.json",
    "nbVersets": 123,
    "nbMots": 1917,
-   "sha256": "f0329aa665ba460e30baf9425925f9557d11320b8819c224aab035d71f17ea8d"
+   "sha256": "478d7cc515b2bd68caf3b0302bfaec6e765f320fb24b4bf3e45c121c31e2ab3c"
   },
   {
    "numero": 12,
@@ -121,7 +121,7 @@
    "fichier": "sourates/012.json",
    "nbVersets": 111,
    "nbMots": 1777,
-   "sha256": "394be6de5bd184e44f63280d58f96cde50727f7d79d75b29760ae4eaf6085754"
+   "sha256": "d4ea428578651f3a212396886e1a03832f14c218c1d739225d2e263d7ed5933e"
   },
   {
    "numero": 13,
@@ -131,7 +131,7 @@
    "fichier": "sourates/013.json",
    "nbVersets": 43,
    "nbMots": 853,
-   "sha256": "fad2022340d33107aa6403d916de44165e7849559f8c29a9e509b8439889b63a"
+   "sha256": "9665e666c7e475f3c9a3f9d9fe1b12947b1fac5a0e9fd5eb502ab363e7fcdc2d"
   },
   {
    "numero": 14,
@@ -141,7 +141,7 @@
    "fichier": "sourates/014.json",
    "nbVersets": 52,
    "nbMots": 830,
-   "sha256": "8abbb10521bee715266a1df7ecb77c54c26831bc8aac1a4aa582cab17dd880fd"
+   "sha256": "186405db78bbc90ff94c06045b507d361f2f74accb425f7a898aa4ee1fd7339c"
   },
   {
    "numero": 15,
@@ -151,7 +151,7 @@
    "fichier": "sourates/015.json",
    "nbVersets": 99,
    "nbMots": 655,
-   "sha256": "ce344e13c3b67cb39852801ee6e8b2cbab63e6ce3d054376d11e9944f898e97c"
+   "sha256": "a3cc412d3325a2cc4e63982deef1c87a81c5e7d79919ee1f5cee1034c0ab3e74"
   },
   {
    "numero": 16,
@@ -161,7 +161,7 @@
    "fichier": "sourates/016.json",
    "nbVersets": 128,
    "nbMots": 1844,
-   "sha256": "1b801fabc56d2601190fa5b2745575700c4033a5ab46d45e19cf3a5184a7f97a"
+   "sha256": "0c7bf22f91d181aecf6f88a8d270243d1dac3ffeb3dfbb7d7f75f1067a130ed3"
   },
   {
    "numero": 17,
@@ -171,7 +171,7 @@
    "fichier": "sourates/017.json",
    "nbVersets": 111,
    "nbMots": 1556,
-   "sha256": "804d22a9fbd1cb32c94eebc278948c5f1605fec4cf4b2eb84dafba196d556bbc"
+   "sha256": "b3bacce406347972aa7be4a6c5636d81b8e51f7ad291e02ca1c2de702c014310"
   },
   {
    "numero": 18,
@@ -181,7 +181,7 @@
    "fichier": "sourates/018.json",
    "nbVersets": 110,
    "nbMots": 1579,
-   "sha256": "2ed3d1f2fe11b08c3aa7889f80f0cf072fb41b28aa631ce22bc8163af4c35d7f"
+   "sha256": "522aa3f8fbf4b75bcc26ba5bb3e5466957dce689fc667ac3e059b3a646c815ef"
   },
   {
    "numero": 19,
@@ -191,7 +191,7 @@
    "fichier": "sourates/019.json",
    "nbVersets": 98,
    "nbMots": 961,
-   "sha256": "67b9b1c9596d9ab823da58f7a108eb142f2307fb7f2d17e562188345365a63eb"
+   "sha256": "df92360d807ec9609daa74b212007bf7fc564dd8ec160409f03984895dfa7e98"
   },
   {
    "numero": 20,
@@ -201,7 +201,7 @@
    "fichier": "sourates/020.json",
    "nbVersets": 135,
    "nbMots": 1335,
-   "sha256": "f2f2bcbc4e1f718df56baa319e4f27a9c7fa674bf194f98c124f32f2665cbf55"
+   "sha256": "e8b14e8cca4a07cda65ba3969b5747c828b2fd247be1b7c00524e8fccedecba9"
   },
   {
    "numero": 21,
@@ -211,7 +211,7 @@
    "fichier": "sourates/021.json",
    "nbVersets": 112,
    "nbMots": 1169,
-   "sha256": "0e159cf6fb915475efa32cf093209c871ecf789d114b726264e65e75dc178faa"
+   "sha256": "346fdcbb14aeed3352252d77666e02527d5c3830ddc8f140e73ea0ac00e817bc"
   },
   {
    "numero": 22,
@@ -221,7 +221,7 @@
    "fichier": "sourates/022.json",
    "nbVersets": 78,
    "nbMots": 1274,
-   "sha256": "70e19fdd29c87b6986e5ed436d49077d7a93b873ee0e5758d899a7edd6f30cc7"
+   "sha256": "c2d9f1a39d4e6c105cde8695336f3e3e2fd3b2604d5df4485c53d47b49ccda35"
   },
   {
    "numero": 23,
@@ -231,7 +231,7 @@
    "fichier": "sourates/023.json",
    "nbVersets": 118,
    "nbMots": 1050,
-   "sha256": "bb47189b5583be16bb3f8344b6c6950282db3004e975172644a1261e89764b47"
+   "sha256": "1ddbb16f7eb6eaefb6f18bbdd441e76558aceb795bf10a3c39651395e74e3903"
   },
   {
    "numero": 24,
@@ -241,7 +241,7 @@
    "fichier": "sourates/024.json",
    "nbVersets": 64,
    "nbMots": 1316,
-   "sha256": "5711899ced178a2b214827a9515b78d5a48bd014745cc3d6bd7c5ac491e98c3c"
+   "sha256": "737602fae0a72edd8e9e99400bfb79cf368a72a37f38db9debd32c83ad6d5f93"
   },
   {
    "numero": 25,
@@ -251,7 +251,7 @@
    "fichier": "sourates/025.json",
    "nbVersets": 77,
    "nbMots": 893,
-   "sha256": "de6869bca84eb8cfa63c0205d98d522816ce22225faf86bc0339eceb986a37b5"
+   "sha256": "13c0fce9d025d3254bcc4c8bbf7106606cae1b5c39d52ab9531719c709a466b8"
   },
   {
    "numero": 26,
@@ -261,7 +261,7 @@
    "fichier": "sourates/026.json",
    "nbVersets": 227,
    "nbMots": 1318,
-   "sha256": "19e832e2d1c538d16a46b78992451920d2c4a30ff4115b09a50803f4f02365c7"
+   "sha256": "0b5d019fc3fff1d9c1b70dd2b3fbf42f9dfcfc2ecd29dc7aa19faf320a8cc53d"
   },
   {
    "numero": 27,
@@ -271,7 +271,7 @@
    "fichier": "sourates/027.json",
    "nbVersets": 93,
    "nbMots": 1151,
-   "sha256": "6f9b14b1de5dedcbb7c434ac699d5f20987dc520ff8cb78dea43b24d63bea06a"
+   "sha256": "168e1c4ddf7999e6d3033ba43a2b367502711bb0e176c7c64f85e14420cacb38"
   },
   {
    "numero": 28,
@@ -281,7 +281,7 @@
    "fichier": "sourates/028.json",
    "nbVersets": 88,
    "nbMots": 1430,
-   "sha256": "f7cb8cd726a171c65fd7dd745b227b7d07069c64ae775088dd0fa01ce4953d9e"
+   "sha256": "df5960fc403ea0570f01fbb02e075a9b5743990e8778d68283040127fba335e8"
   },
   {
    "numero": 29,
@@ -291,7 +291,7 @@
    "fichier": "sourates/029.json",
    "nbVersets": 69,
    "nbMots": 976,
-   "sha256": "6f4dd95ceb67f00d3f2a402a0f372c21576dad2c8a8ad11ea56a11b554d4ac7b"
+   "sha256": "59e6ae4c04ea6848d65c0ffc6ff666d772716e9c28ff4e73a34c056249a170a3"
   },
   {
    "numero": 30,
@@ -301,7 +301,7 @@
    "fichier": "sourates/030.json",
    "nbVersets": 60,
    "nbMots": 817,
-   "sha256": "a88f97eab96f64d50d3c6b7949813ef7325610d0b57300e081dd3ff3129382f7"
+   "sha256": "6265376abc0a76d256e00549dcaf17d4f79353df6d40aa72f0c74d6cd3cce3cd"
   },
   {
    "numero": 31,
@@ -311,7 +311,7 @@
    "fichier": "sourates/031.json",
    "nbVersets": 34,
    "nbMots": 546,
-   "sha256": "5a3a0fe280fd090e56a34d5d3af4b2687f3f8142a005a5dd9cb7758d64439090"
+   "sha256": "3ce38b40b189bff5254f5e652f225e4c1be3d817fb4ad92fd06427000fbd6f01"
   },
   {
    "numero": 32,
@@ -321,7 +321,7 @@
    "fichier": "sourates/032.json",
    "nbVersets": 30,
    "nbMots": 372,
-   "sha256": "78a108d9465bda4c28c4cfa8d553316be7e9ed6058eb8f51acb9fc3b7ef5a6c8"
+   "sha256": "b1cc8fa886039897d45e3b9e0d509e9fd41767f5eeb3da5c2dc4dec5e9e07cd4"
   },
   {
    "numero": 33,
@@ -331,7 +331,7 @@
    "fichier": "sourates/033.json",
    "nbVersets": 73,
    "nbMots": 1287,
-   "sha256": "4e52e166ac7bdc527fa4731086bf7069e3417bc80f61058b767421555c2a16be"
+   "sha256": "8978e5c62c978ac38e52eff982145f6c1df1b1dee769df7062567c2bd3f5a071"
   },
   {
    "numero": 34,
@@ -341,7 +341,7 @@
    "fichier": "sourates/034.json",
    "nbVersets": 54,
    "nbMots": 883,
-   "sha256": "22040d69cf5bb6825135054c3f15d1af19f9a8484834a9dae7d3f009e343aa15"
+   "sha256": "4e4ca6b2cd81a8e0ebf177ad09bf243deded2ac247273710d63a355cbb0c3bff"
   },
   {
    "numero": 35,
@@ -351,7 +351,7 @@
    "fichier": "sourates/035.json",
    "nbVersets": 45,
    "nbMots": 775,
-   "sha256": "898ed05fd6ca2ae6b0490e2198256bbb9fd12383ea14b6885e0fa0f48906dae3"
+   "sha256": "9bf08397b000fe09a7a42831bc19f8e580159af37565115ccf80b4aaa1e6fc25"
   },
   {
    "numero": 36,
@@ -361,7 +361,7 @@
    "fichier": "sourates/036.json",
    "nbVersets": 83,
    "nbMots": 725,
-   "sha256": "19023aaf893b9a3ab770c22af946946a583d737c71c73af60fb20ed4136fc349"
+   "sha256": "1d920b5fe57e054d50bbd9ae6c7f91d1ccd57b5a87ee0d4d72d4c9770d5fb83e"
   },
   {
    "numero": 37,
@@ -371,7 +371,7 @@
    "fichier": "sourates/037.json",
    "nbVersets": 182,
    "nbMots": 860,
-   "sha256": "9b275442ac3c6012ce42ff06d1f71b2dfb542e67515517142e79e70f64a7040b"
+   "sha256": "be7368ccc6765da3239224e13001eea1ef07e530ab2fa970370ce778a8b9ceac"
   },
   {
    "numero": 38,
@@ -381,7 +381,7 @@
    "fichier": "sourates/038.json",
    "nbVersets": 88,
    "nbMots": 733,
-   "sha256": "8d2a5a7d58d580a63bf43f15dd0f28c1dba139adba276e7ccfe94fb15a1aadbc"
+   "sha256": "2d7052ceebc085d27db1a19863002f661511c58bc17e780a7e8df273f8685cb0"
   },
   {
    "numero": 39,
@@ -391,7 +391,7 @@
    "fichier": "sourates/039.json",
    "nbVersets": 75,
    "nbMots": 1172,
-   "sha256": "6b4fe7eccd2ca96732965e7bd2121fd04597e767e1b327307d1a4ada28990374"
+   "sha256": "adb94c4f5c20f76d05b60ed3a1b72fca910e08c50cdca000f0ae350ce6269b00"
   },
   {
    "numero": 40,
@@ -401,7 +401,7 @@
    "fichier": "sourates/040.json",
    "nbVersets": 85,
    "nbMots": 1219,
-   "sha256": "04fb64733d00cb92ecbc3a68d05e09acadd06ae6e18c99d4f617ac9a13c21bc6"
+   "sha256": "d2762da27b1180b10de3ac6b205acba2355ec6ec55795fc437ea8a597b08c129"
   },
   {
    "numero": 41,
@@ -411,7 +411,7 @@
    "fichier": "sourates/041.json",
    "nbVersets": 54,
    "nbMots": 794,
-   "sha256": "8466d6d5ab1456fe1f8f98e18a8665b55fd3a34d733f282889737a01b830261e"
+   "sha256": "1f841c775bc0531a990cffa7b2010928da7ec25b66510fba5e39036c05b49693"
   },
   {
    "numero": 42,
@@ -421,7 +421,7 @@
    "fichier": "sourates/042.json",
    "nbVersets": 53,
    "nbMots": 860,
-   "sha256": "2ece983dc18f6c8935201277e6c380eba7d5b43507a9f3fdb15321713deabdee"
+   "sha256": "22b0c1f31d9b226a0830c1085f7baf4ca9afe92b399944924c44cab91266454d"
   },
   {
    "numero": 43,
@@ -431,7 +431,7 @@
    "fichier": "sourates/043.json",
    "nbVersets": 89,
    "nbMots": 830,
-   "sha256": "f84503f30347cd9249a853bceeb0ff130e2dc9d29a60d28774465081303e8796"
+   "sha256": "ec809e1d956ccf400b3eb102d457077e2476fbe1c9f8417f049cce5ecfee9334"
   },
   {
    "numero": 44,
@@ -441,7 +441,7 @@
    "fichier": "sourates/044.json",
    "nbVersets": 59,
    "nbMots": 346,
-   "sha256": "739d0a097aebe12936611e0ee7af7236477afe162771dc18b12e4453e25ae095"
+   "sha256": "9e01f3437f3723671170554c47a4deb9bc04a0352ecadb59661ffd4904cfa0b2"
   },
   {
    "numero": 45,
@@ -451,7 +451,7 @@
    "fichier": "sourates/045.json",
    "nbVersets": 37,
    "nbMots": 488,
-   "sha256": "40baafbb7a9631b1733c9662554c81a2f70bb7930e64c682c2b82c38734b5b82"
+   "sha256": "081b81a5c103a40c3318394a2f3f3d7657be40e7e39ed38a3a293fc1b6a4fdbf"
   },
   {
    "numero": 46,
@@ -461,7 +461,7 @@
    "fichier": "sourates/046.json",
    "nbVersets": 35,
    "nbMots": 643,
-   "sha256": "360e8cd163e8d110121640537d759574b42c5380b8efb87dd008b6f26cac5120"
+   "sha256": "c1621f1af17cece571a0aef82d332ee6ea647a6525c267c259c5812ee8425802"
   },
   {
    "numero": 47,
@@ -471,7 +471,7 @@
    "fichier": "sourates/047.json",
    "nbVersets": 38,
    "nbMots": 539,
-   "sha256": "84e5dd77f907ca7c178be5a7c903bf99f48260a3f8b27ae12ead651c3d8392b8"
+   "sha256": "7826640f0ade6fc9262acd9710fc227d2e7eb167d6b80a477b858a74c6687ef0"
   },
   {
    "numero": 48,
@@ -481,7 +481,7 @@
    "fichier": "sourates/048.json",
    "nbVersets": 29,
    "nbMots": 560,
-   "sha256": "28901a0e56bc7ecac18bac4ced6fff446b96679b2ec458847fe067391c053aa3"
+   "sha256": "4d0325e22a50a71a6a9c8a189bd1a186c9d7261cbf3bb5ea8110c56f693adf4c"
   },
   {
    "numero": 49,
@@ -491,7 +491,7 @@
    "fichier": "sourates/049.json",
    "nbVersets": 18,
    "nbMots": 347,
-   "sha256": "12929e4e4aa8d605711b7f5f4f0b6b38e44ffc963d928619ad64393ea9959aa9"
+   "sha256": "588afe89dd090590589ea67c61b4ba181934fb8fb05de72c8666c2b75784a54a"
   },
   {
    "numero": 50,
@@ -501,7 +501,7 @@
    "fichier": "sourates/050.json",
    "nbVersets": 45,
    "nbMots": 373,
-   "sha256": "b74a172660199c315c74d56c2a893abeeb4bc8af6f81166dbeb539aa1157b5dc"
+   "sha256": "4be870f8228116924840b36339c8947a3c15b401b76323356335492d08a7a01c"
   },
   {
    "numero": 51,
@@ -511,7 +511,7 @@
    "fichier": "sourates/051.json",
    "nbVersets": 60,
    "nbMots": 360,
-   "sha256": "069ba419c4c20578b56de9f04742d60eb63bfbcadeb4d1a2693be1c0c2f0130f"
+   "sha256": "216f5a9c858987508843635fb856bf9354a52b0458a9f865e4a07fb5b59aa761"
   },
   {
    "numero": 52,
@@ -521,7 +521,7 @@
    "fichier": "sourates/052.json",
    "nbVersets": 49,
    "nbMots": 312,
-   "sha256": "af6300d27d642b0657ecde94e045ccaf40cf6e5edd6ed0afb6bf509d6ef9073d"
+   "sha256": "78efcaceb186769ba6beb0e05f41d42df8b09e6ecef38968c81b88af37bfea8e"
   },
   {
    "numero": 53,
@@ -531,7 +531,7 @@
    "fichier": "sourates/053.json",
    "nbVersets": 62,
    "nbMots": 360,
-   "sha256": "073b11d33e051034e3a073b2a493428cb807bc6d6f06b31595b1d695b42624c5"
+   "sha256": "aa208d865cc875a15a17d88e20a0903285a0fe0052348179c10e4a9e67a3c91a"
   },
   {
    "numero": 54,
@@ -541,7 +541,7 @@
    "fichier": "sourates/054.json",
    "nbVersets": 55,
    "nbMots": 342,
-   "sha256": "25b4d0764dd8d0169148c93ded4b9cc0b74387103bfd6871946bb071684c6169"
+   "sha256": "f8d125705faad22f6c0902b60842f2659bedc5ccfc9ea1f01765d973d4139159"
   },
   {
    "numero": 55,
@@ -551,7 +551,7 @@
    "fichier": "sourates/055.json",
    "nbVersets": 78,
    "nbMots": 351,
-   "sha256": "9a3152db445c129b34c360af46357223f4032e64f13fb6aca0994413bc9711ca"
+   "sha256": "9d09ee00147f1cb230c340038805ef48b958ed70410249d544328883ed614bc9"
   },
   {
    "numero": 56,
@@ -561,7 +561,7 @@
    "fichier": "sourates/056.json",
    "nbVersets": 96,
    "nbMots": 379,
-   "sha256": "1bcfdfec0b727460ae2ad933e21982914923e99e7f42d0d14f3ea83739768bc9"
+   "sha256": "3493bf1637e53e775ccc92f083603734e85527e25ee63450f70e9fe3c3e216fb"
   },
   {
    "numero": 57,
@@ -571,7 +571,7 @@
    "fichier": "sourates/057.json",
    "nbVersets": 29,
    "nbMots": 574,
-   "sha256": "9294d1e57211cdd8ef9b2f993a5e8109c12f35f57421ebb5f974fba1092bd878"
+   "sha256": "d9b95e081baf537e09d91975ea771d412e53cc89f17d67c54395590b4e5fa000"
   },
   {
    "numero": 58,
@@ -581,7 +581,7 @@
    "fichier": "sourates/058.json",
    "nbVersets": 22,
    "nbMots": 472,
-   "sha256": "934796677c67cd858136c918d2e9b14d13a7f0eda9d66c5c43ba2d9d70ac79b2"
+   "sha256": "abb50f943bda1c8118267e8323b461ef087f0df654f26b716eb483cd2fdfb405"
   },
   {
    "numero": 59,
@@ -591,7 +591,7 @@
    "fichier": "sourates/059.json",
    "nbVersets": 24,
    "nbMots": 445,
-   "sha256": "8fbfcf147ab9d9f008da7830adbf6f279ce1bfa2b91271bafb2c22e2ad0ccc37"
+   "sha256": "0eb57627d98fea4f1f553a6976763172f4f0edeaa6d7356bb33cfed7b6154b2a"
   },
   {
    "numero": 60,
@@ -601,7 +601,7 @@
    "fichier": "sourates/060.json",
    "nbVersets": 13,
    "nbMots": 348,
-   "sha256": "356aea0b4bf4f764fd273d2fe7fe44818f7c4215b66535f1d97514c54e61b4d3"
+   "sha256": "44b10cebe6368efd5eb1c0d6f986af9cf85a223ce4e64d1f26928b569a40cdfa"
   },
   {
    "numero": 61,
@@ -611,7 +611,7 @@
    "fichier": "sourates/061.json",
    "nbVersets": 14,
    "nbMots": 221,
-   "sha256": "74fec96437e69bcf24d829e92d9b05eccbeff188d4441a973ec1288957c58ea9"
+   "sha256": "f9614578d1a2c7106cf5170822062c25448755c1281f697c7fd681a2081e18e6"
   },
   {
    "numero": 62,
@@ -621,7 +621,7 @@
    "fichier": "sourates/062.json",
    "nbVersets": 11,
    "nbMots": 175,
-   "sha256": "b76713ca5a2af00d91daebb881c8661f44237905c10f429d16f829d56073326a"
+   "sha256": "dbe761cdc0d1caf8b27e2f6951bb7b4ff63554510df9ea522535ee745f9e3f2c"
   },
   {
    "numero": 63,
@@ -631,7 +631,7 @@
    "fichier": "sourates/063.json",
    "nbVersets": 11,
    "nbMots": 180,
-   "sha256": "69e2a14b9c29588ce1c5e88f2b740515469ae26591af8e85877aa8a62a4200fa"
+   "sha256": "523a94b2c3a2e6805451fee8983a41e0b211574628d433f951fb5ee53ce8eb09"
   },
   {
    "numero": 64,
@@ -641,7 +641,7 @@
    "fichier": "sourates/064.json",
    "nbVersets": 18,
    "nbMots": 241,
-   "sha256": "00a458f169f243b441134033d07bafa1247db8ff3f9aeb4c7b2cb687b2e64d07"
+   "sha256": "a71ae4c582a66aef87665e9d1529b6191c47612e548a759140a42d9a5337a278"
   },
   {
    "numero": 65,
@@ -651,7 +651,7 @@
    "fichier": "sourates/065.json",
    "nbVersets": 12,
    "nbMots": 287,
-   "sha256": "107b7c652c442372aba9a7570531499e8bc95d9a441216d5d567318dfeb586e3"
+   "sha256": "4e89295bc33fa311f99bee1f014cb24945a37d360b9734a625aefb0f3c8cec81"
   },
   {
    "numero": 66,
@@ -661,7 +661,7 @@
    "fichier": "sourates/066.json",
    "nbVersets": 12,
    "nbMots": 249,
-   "sha256": "72d4cef1f5833f80bd1acd9f7018e598b979e60366c75cd9e341a53f40e28c08"
+   "sha256": "3fa197c50c59a773810be0e249defc4fd98d289f8e23c728a1ae38cdd510fbe9"
   },
   {
    "numero": 67,
@@ -671,7 +671,7 @@
    "fichier": "sourates/067.json",
    "nbVersets": 30,
    "nbMots": 333,
-   "sha256": "45b6e6da738ae066a9b93ef229b00ae34b04fafdb9dcc456b630de27f50a2a65"
+   "sha256": "e8a89c2a0f66ef47c0b577fdf8e077b5c7031395d7cda9d087e469c5246dd98f"
   },
   {
    "numero": 68,
@@ -681,7 +681,7 @@
    "fichier": "sourates/068.json",
    "nbVersets": 52,
    "nbMots": 300,
-   "sha256": "46bf79845b338e4c01b8736b473e319360dab45fa029c1af8135c16bc62972cd"
+   "sha256": "615ff9f9ec0eb03ebe846124e65b9e0f56e319081dbf595dfc97a0c9db064ebb"
   },
   {
    "numero": 69,
@@ -691,7 +691,7 @@
    "fichier": "sourates/069.json",
    "nbVersets": 52,
    "nbMots": 258,
-   "sha256": "39a6715e66f62328677a78c55aaf27f15593c6508796834089f50ec2f0482866"
+   "sha256": "5457127ef796c734485a71adf1c635f27f88565084b80257dd04fff78fd96df5"
   },
   {
    "numero": 70,
@@ -701,7 +701,7 @@
    "fichier": "sourates/070.json",
    "nbVersets": 44,
    "nbMots": 217,
-   "sha256": "16eb9823f7b994505d6191f076249626f31233da2de20789cb72a10a4c6face3"
+   "sha256": "8d246b617461c22422fc88d78af0cc07818eeaeda3be7a26cb412f2a563c111b"
   },
   {
    "numero": 71,
@@ -711,7 +711,7 @@
    "fichier": "sourates/071.json",
    "nbVersets": 28,
    "nbMots": 226,
-   "sha256": "3c4ea2bc6cf3283fd3d1264658ca27116f5dbc3d5d02962dc6f6169aff97825a"
+   "sha256": "23d5fc4e3085351afc9acd96c7a4c27d2275b099aaadb9af2105c9438b9646fb"
   },
   {
    "numero": 72,
@@ -721,7 +721,7 @@
    "fichier": "sourates/072.json",
    "nbVersets": 28,
    "nbMots": 285,
-   "sha256": "57300a54df65e679e058c65abf618ea158b88c81b6a42ed23fa1397fd101a478"
+   "sha256": "2315a48a2e84f63b87cb6fd03ac53ba8e6a516453ee6cc29b230dc79b1908409"
   },
   {
    "numero": 73,
@@ -731,7 +731,7 @@
    "fichier": "sourates/073.json",
    "nbVersets": 20,
    "nbMots": 199,
-   "sha256": "1f1565f5af81fceb56dae9b0d02f29258edf0cb774510439c92ae726ce725b3f"
+   "sha256": "faaca0cdc60ecd503b4848003704cf68f455c81377399e4dc9512b3c8ccb836a"
   },
   {
    "numero": 74,
@@ -741,7 +741,7 @@
    "fichier": "sourates/074.json",
    "nbVersets": 56,
    "nbMots": 255,
-   "sha256": "a9d41afd3c64bd39c3244819428dac49f5607c03fbaeaf12017ab278118cd28a"
+   "sha256": "312660d4aea5ab174d730526e8a3b33a8314fd0152970197ebd44caaa4db4dfe"
   },
   {
    "numero": 75,
@@ -751,7 +751,7 @@
    "fichier": "sourates/075.json",
    "nbVersets": 40,
    "nbMots": 164,
-   "sha256": "c1605610cd9e66ebda569417b5cac0bf941bd7be7e97ba7d0e7a0d27fccc7826"
+   "sha256": "a017f84f40d04c0ec0eb6886a1d702e8061762af987349f058418c374cf3cf6d"
   },
   {
    "numero": 76,
@@ -761,7 +761,7 @@
    "fichier": "sourates/076.json",
    "nbVersets": 31,
    "nbMots": 243,
-   "sha256": "55a5432f438f1a9d7d36aae31840268ea454702b3abec4ca6b638d57c3919bd1"
+   "sha256": "ab97778cb49e61908072cc8a52a58ec938e821e5c391d8b9c3d0fc8b8623f09f"
   },
   {
    "numero": 77,
@@ -771,7 +771,7 @@
    "fichier": "sourates/077.json",
    "nbVersets": 50,
    "nbMots": 181,
-   "sha256": "7cfaf506f07f408fbf674c6ccc3c818c04c7b528c26849269052b256430fedc0"
+   "sha256": "1e541f31ce6c6c97244afee05449bebd2434d1d229bb081677de2c5e763a8ae4"
   },
   {
    "numero": 78,
@@ -781,7 +781,7 @@
    "fichier": "sourates/078.json",
    "nbVersets": 40,
    "nbMots": 173,
-   "sha256": "38bedd0503c6d39583d8db9eb44fd05af090e73729fc64788bf5012ea731ca3d"
+   "sha256": "a3934cba1a6abaddac9d572928465dc287e8f285861cefe1dd608cae72a32a19"
   },
   {
    "numero": 79,
@@ -791,7 +791,7 @@
    "fichier": "sourates/079.json",
    "nbVersets": 46,
    "nbMots": 179,
-   "sha256": "dc1dfda00bbda17f3f422dc4d90878afd9b6c5defe1e1267b7e13532cc977ed6"
+   "sha256": "3107ccf6d9141553e9675c85dead16810a674720275d2289b12095f3a5a2c5e2"
   },
   {
    "numero": 80,
@@ -801,7 +801,7 @@
    "fichier": "sourates/080.json",
    "nbVersets": 42,
    "nbMots": 133,
-   "sha256": "51414a010c6f4ae584861d0c03d21309db8502b0912fec747a95e698c67b3406"
+   "sha256": "16855391567c72a2b45c0f3be38c0c8d6aec6f1075823484b8a4c2c62ca99ab1"
   },
   {
    "numero": 81,
@@ -811,7 +811,7 @@
    "fichier": "sourates/081.json",
    "nbVersets": 29,
    "nbMots": 104,
-   "sha256": "98a20921884398590664b032749f34c7094c9e230d0c74b28a67473bfc0604c7"
+   "sha256": "dc3e15ba3d751e1fea130fcf80ee033d651efe2c9e8dc90bf8119c236c3b6302"
   },
   {
    "numero": 82,
@@ -821,7 +821,7 @@
    "fichier": "sourates/082.json",
    "nbVersets": 19,
    "nbMots": 80,
-   "sha256": "fec93a6b992e8b0bf6117a0cb53fc73651a3bb3d97528c2300c0910e3265c016"
+   "sha256": "4c6661af6c32438f6dd7effc97a7952cc9141e15fc53946b2eb7e125267f1bba"
   },
   {
    "numero": 83,
@@ -831,7 +831,7 @@
    "fichier": "sourates/083.json",
    "nbVersets": 36,
    "nbMots": 169,
-   "sha256": "b159295a54d54839a8ae11d069f63006eb6c458481989286476aa6d17ee6d181"
+   "sha256": "dee6fa7c692be383609302fc32ac1091368521b1d8730f61be9338947f74026d"
   },
   {
    "numero": 84,
@@ -841,7 +841,7 @@
    "fichier": "sourates/084.json",
    "nbVersets": 25,
    "nbMots": 107,
-   "sha256": "7e647e66d5db006f92b4faa6cfe19ddad3ad6eb5047d0339a05a1217771816cf"
+   "sha256": "c9318cb3f68f8cba95a6e815089f6f087d840d8f61f0fd008968c8aa50ab12ab"
   },
   {
    "numero": 85,
@@ -851,7 +851,7 @@
    "fichier": "sourates/085.json",
    "nbVersets": 22,
    "nbMots": 109,
-   "sha256": "06ed1011e1d6b671e9d6d7389498e864bd590ebe20e86934e531fd7bd8484cfe"
+   "sha256": "345a16e31a92684a595cf735f259b28f46e4926867cad95eb57ed91a07be3c44"
   },
   {
    "numero": 86,
@@ -861,7 +861,7 @@
    "fichier": "sourates/086.json",
    "nbVersets": 17,
    "nbMots": 61,
-   "sha256": "04f3c5986f4cd1444dc9c6149213db788263e6330bd903c13c6acc47a9c7a822"
+   "sha256": "203a93a63f0be43a1079d13dc67920c6aadd7126f5a2bbdd0dea935896063623"
   },
   {
    "numero": 87,
@@ -871,7 +871,7 @@
    "fichier": "sourates/087.json",
    "nbVersets": 19,
    "nbMots": 72,
-   "sha256": "f61a78f274d88dfa744406005753919b32ce8a1204f85685a78eef76239fdd8b"
+   "sha256": "350f14ad60803a54ab8d4b017a364f939b075f8ff3a1dca190f96428cbf3751c"
   },
   {
    "numero": 88,
@@ -881,7 +881,7 @@
    "fichier": "sourates/088.json",
    "nbVersets": 26,
    "nbMots": 92,
-   "sha256": "9e5a8d621363bd4b925c3bb8b33a2a3a0d07c96cf41b7df409a53f9db82cbe40"
+   "sha256": "fb6fddb60e8d9e7b799df188ff1d5e69c87b347deaaeec9081e51fa90168d821"
   },
   {
    "numero": 89,
@@ -891,7 +891,7 @@
    "fichier": "sourates/089.json",
    "nbVersets": 30,
    "nbMots": 137,
-   "sha256": "149292db414dd9745389a11723b039b3cab5cbdf57052936f7417c26651fc8a8"
+   "sha256": "463fc7ddf2b14389735864b2b519b0b80a7bc84b2f554c20687b0682904c2ba9"
   },
   {
    "numero": 90,
@@ -901,7 +901,7 @@
    "fichier": "sourates/090.json",
    "nbVersets": 20,
    "nbMots": 82,
-   "sha256": "7d0388514a83fd662b42675c648238abd31404d85332be41f975f01f040adcb2"
+   "sha256": "a4c51276d33512b297bea08ad3977e448a173cf1de3f4a817aaea95aed590285"
   },
   {
    "numero": 91,
@@ -911,7 +911,7 @@
    "fichier": "sourates/091.json",
    "nbVersets": 15,
    "nbMots": 54,
-   "sha256": "c01d677108da4b4674d9e9e561bbec5c7e3e17f09be4f70702f026f130b2c83d"
+   "sha256": "03b8f7f093a989c421cded9460a74b29d00298e4807b2a2cdddb61f24ba142a7"
   },
   {
    "numero": 92,
@@ -921,7 +921,7 @@
    "fichier": "sourates/092.json",
    "nbVersets": 21,
    "nbMots": 71,
-   "sha256": "e1aaa3cd69279684657f842aeee33319c6e35f404b1206f4d0dc2e3843bf6663"
+   "sha256": "1e6f0d3707dd5d55d4be36e521f64a3e395279783299e475733dcf635b3d90d7"
   },
   {
    "numero": 93,
@@ -931,7 +931,7 @@
    "fichier": "sourates/093.json",
    "nbVersets": 11,
    "nbMots": 40,
-   "sha256": "1fb8600d2b2e4a091f85c441741937c6300dffcea79911b7ed06604e35078104"
+   "sha256": "85fbf4f07781c48db435470df770adb5eb657b7dbfeade660828197e8e10e67f"
   },
   {
    "numero": 94,
@@ -941,7 +941,7 @@
    "fichier": "sourates/094.json",
    "nbVersets": 8,
    "nbMots": 27,
-   "sha256": "c208dd12861fc17195f3efd6a458b76ef5c03d25e221fd53bf13ab1c8b1f5d01"
+   "sha256": "e40edecfef8005938c7886de9a0e2f078bb46f40a69c4e5d2d00795043c6a077"
   },
   {
    "numero": 95,
@@ -951,7 +951,7 @@
    "fichier": "sourates/095.json",
    "nbVersets": 8,
    "nbMots": 34,
-   "sha256": "896ce854499684566ce2ffc9efb419cf54f38bf5dca8415178c7745878eb4a1a"
+   "sha256": "52cbff5cd5eb68902ef10b10d54a7738a42aab64d2fac8159c2a7ef574ec91ba"
   },
   {
    "numero": 96,
@@ -961,7 +961,7 @@
    "fichier": "sourates/096.json",
    "nbVersets": 19,
    "nbMots": 72,
-   "sha256": "966c62295b232084c952b828154127cb4b440677840b1be892e290accd0a7e36"
+   "sha256": "4ada31448fc55420f824eb1fdb0af8d6e18a59a62cba9ebce52a2636282658e4"
   },
   {
    "numero": 97,
@@ -971,7 +971,7 @@
    "fichier": "sourates/097.json",
    "nbVersets": 5,
    "nbMots": 30,
-   "sha256": "691765005097a93d2848426d72c58bac0d34a3eb551655865842d5da65fcdc3a"
+   "sha256": "142be7e1b707023eefcf8d3f61d3ce1bd3fde34dc8c98ee1f066a5f18c9519e1"
   },
   {
    "numero": 98,
@@ -981,7 +981,7 @@
    "fichier": "sourates/098.json",
    "nbVersets": 8,
    "nbMots": 94,
-   "sha256": "4f5be9dca68e88616dcda918ffd08a3edaad0de170929374bb72772e0bddc4f3"
+   "sha256": "0f6e65b072af8a5ff01cf6222e3b6f0868c87cf02df53ec084463cb94e1830bb"
   },
   {
    "numero": 99,
@@ -991,7 +991,7 @@
    "fichier": "sourates/099.json",
    "nbVersets": 8,
    "nbMots": 36,
-   "sha256": "1cf9f8a58a0361adb032f8512815d306e913599cbe6b12b30c944defe1c6a7db"
+   "sha256": "91eb4f88a84abb0d92b94869f925315a592f4a69b2a147a4f5dad8dd18def44a"
   },
   {
    "numero": 100,
@@ -1001,7 +1001,7 @@
    "fichier": "sourates/100.json",
    "nbVersets": 11,
    "nbMots": 40,
-   "sha256": "a0ed9399bcf8e8a78da8db734a281068bb3c9bfefe0d879fe1b4e26c596b97c7"
+   "sha256": "2f60876b62d7df38ea29c5b2a31872e770daab10809d284fe2beff1d03e64c7e"
   },
   {
    "numero": 101,
@@ -1011,7 +1011,7 @@
    "fichier": "sourates/101.json",
    "nbVersets": 11,
    "nbMots": 36,
-   "sha256": "56a9c137425d98bd8a957e67f261187601ae60ea40cacc9ebb2dca144667fac9"
+   "sha256": "dce438852644027e26ec5ddd3226236d1d5c3491472aefe98b8a8e692c436cfc"
   },
   {
    "numero": 102,
@@ -1021,7 +1021,7 @@
    "fichier": "sourates/102.json",
    "nbVersets": 8,
    "nbMots": 28,
-   "sha256": "e3ca33b9c05ab56c45c15e74333551daeb5156c8f6230e464fd70e1993f918dc"
+   "sha256": "fef1503734ef2ce7a00a7ae1ac182d00105846a99bd1e25c4b4a70675d373b13"
   },
   {
    "numero": 103,
@@ -1031,7 +1031,7 @@
    "fichier": "sourates/103.json",
    "nbVersets": 3,
    "nbMots": 14,
-   "sha256": "2de369cb13251b7ec3f0d685a591ea43590aa72a23693dc9b42aa54a57debd18"
+   "sha256": "20b4eb917507597468ea66a53c37e04d5f2263ac1f392374340a4f3a28ddf0a5"
   },
   {
    "numero": 104,
@@ -1041,7 +1041,7 @@
    "fichier": "sourates/104.json",
    "nbVersets": 9,
    "nbMots": 33,
-   "sha256": "e29cc93fafe7cb03564e8c93eaf545cfb8447fc3f696aabb22a6abcfe759dc8c"
+   "sha256": "d936ec6304e337a68450aa0b8f2c2d5a2aa7caa82dd98cfb5f54c9af6a9a8277"
   },
   {
    "numero": 105,
@@ -1051,7 +1051,7 @@
    "fichier": "sourates/105.json",
    "nbVersets": 5,
    "nbMots": 23,
-   "sha256": "023b657b83647a3f2d350b60d8dd3968d5e16400713eb04ee4b6c7a2d9ef93f9"
+   "sha256": "55014edc5ff3e438510518ec0a96c1b6b879370e796704a39e05925d95e22a65"
   },
   {
    "numero": 106,
@@ -1061,7 +1061,7 @@
    "fichier": "sourates/106.json",
    "nbVersets": 4,
    "nbMots": 17,
-   "sha256": "986e086f48d56efc70028507367b08b38f37b24941d483b6660bb07a375eddd6"
+   "sha256": "4a1be688992cbfff447ea8099e1432affeaf246bbff323164a9b80bd917a5f31"
   },
   {
    "numero": 107,
@@ -1071,7 +1071,7 @@
    "fichier": "sourates/107.json",
    "nbVersets": 7,
    "nbMots": 25,
-   "sha256": "9cab18226745859ad9c4d940a31ae151c46b4ed4d8fa9d8b0a7dd3760058a5a0"
+   "sha256": "302567354e4ae487a6236365c2c2b5e3757d8e3cf39eb63f4e72a8e380891cfb"
   },
   {
    "numero": 108,
@@ -1081,7 +1081,7 @@
    "fichier": "sourates/108.json",
    "nbVersets": 3,
    "nbMots": 10,
-   "sha256": "749dddc26e86c2bae0261f544aa67c551c948e49c21e447b1cf7ba1f775249f1"
+   "sha256": "0cefb1c454d21d062f87137487075fcd030aa898f3d4757ef211cc27b7cd96ab"
   },
   {
    "numero": 109,
@@ -1091,7 +1091,7 @@
    "fichier": "sourates/109.json",
    "nbVersets": 6,
    "nbMots": 26,
-   "sha256": "3d37d7ea453a0057f815802d86bb7d25ac05ed17543d98ffe9ea3beecd7cf704"
+   "sha256": "c13743c7f5c562bd84da0fef79727f35c4d8bd5aaca4c4e43d7469c0470103bf"
   },
   {
    "numero": 110,
@@ -1101,7 +1101,7 @@
    "fichier": "sourates/110.json",
    "nbVersets": 3,
    "nbMots": 19,
-   "sha256": "3a9e4fd2def1805b2eacd38619b7fc0b696db55d3b0c2993c18c7009ca5d425e"
+   "sha256": "352ae7e92a0d75ca3c3c7095d8c6b7b08b982e95a551bad2747bfd972c3f1f43"
   },
   {
    "numero": 111,
@@ -1111,7 +1111,7 @@
    "fichier": "sourates/111.json",
    "nbVersets": 5,
    "nbMots": 23,
-   "sha256": "26180a972e9d5cd292b7b9e99991c3f26f68debb08cb97fefb41df221269d6a3"
+   "sha256": "a9421ae2960dc14de1dd4148540a875bce1bece83be19ab1370eaf7eb46bdf32"
   },
   {
    "numero": 112,
@@ -1121,7 +1121,7 @@
    "fichier": "sourates/112.json",
    "nbVersets": 4,
    "nbMots": 15,
-   "sha256": "7fb499ec999fe6ebae246d7d0decab83244d4f7b232ea274f19ef73e60d812e5"
+   "sha256": "c3744002551377f7956f762971bec2511cdb012404bfa5b7b5175cf4eaaef92f"
   },
   {
    "numero": 113,
@@ -1131,7 +1131,7 @@
    "fichier": "sourates/113.json",
    "nbVersets": 5,
    "nbMots": 23,
-   "sha256": "2bd713c6e15f4e51544c0442b2ad33e7537fdc81d500d1371c8315c8899d5429"
+   "sha256": "b98fe31d051c3ddc4b380f0ae8bc63207f8dcb7565950555fba62d5a590894a4"
   },
   {
    "numero": 114,
@@ -1141,7 +1141,7 @@
    "fichier": "sourates/114.json",
    "nbVersets": 6,
    "nbMots": 20,
-   "sha256": "363ad64ce937ea78c9d6802a522a004a2a5e968f3c65b7b6e97da76c780efc56"
+   "sha256": "c273e6ae945568a1d12cb76a76ee2dff900e2a9d2d7e43beb66d3066d8e3043a"
   }
  ],
  "differencesTanzil": 0

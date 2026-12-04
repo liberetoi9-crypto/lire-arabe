@@ -3,7 +3,7 @@
 @font-face {
   font-family: "UthmanicHafs";
   src: url("https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2") format("woff2");
-  font-display: swap;
+  font-display: block; /* jamais une autre police un instant : elle dessinerait mal les signes du mushaf */
 }
 .coran { font-family: "UthmanicHafs", "Geeza Pro", serif; }
 body.sans-frequents .mot.frequent { color: inherit; }

@@ -66,7 +66,7 @@ export async function chargerQuranCom(sourate) {
   if (cacheQuranCom.has(n)) return cacheQuranCom.get(n);
   const versets = [];
   for (let page = 1; ; page++) {
-    const r = await json(`${QURAN_COM}/verses/by_chapter/${n}?language=en&words=true&word_fields=text_uthmani`
+    const r = await json(`${QURAN_COM}/verses/by_chapter/${n}?language=en&words=true&word_fields=text_qpc_hafs`
       + `&translations=${TRADUCTIONS.hamidullah.quranComId}&per_page=50&page=${page}`);
     versets.push(...r.verses);
     if (!r.pagination.next_page) break;
@@ -80,7 +80,7 @@ export async function chargerQuranCom(sourate) {
     const sens = nous.mots.map((m) => {
       const w = motsApi.find((x) => x.position === m.position);
       // Contrôle : même mot (mêmes lettres) à la même position, sinon on n'affiche pas de sens.
-      if (!w || squeletteAlignement(w.text_uthmani) !== squeletteAlignement(m.texte)) return { position: m.position, sens: null };
+      if (!w || squeletteAlignement(w.text_qpc_hafs) !== squeletteAlignement(m.texte)) return { position: m.position, sens: null };
       return { position: m.position, sens: w.translation?.text ?? null, langue: 'en' };
     });
     const t = (v.translations ?? []).find((x) => x.resource_id === TRADUCTIONS.hamidullah.quranComId);

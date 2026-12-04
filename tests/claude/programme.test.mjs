@@ -150,3 +150,17 @@ test('zéro erreur : chaque règle de Mon cours a une source (SOURCES-TAJWID.md)
   const sans = ORDRE.filter((id) => id !== REGARDER && !SOURCES_REGLES[id]);
   assert.deepEqual(sans, []);
 });
+
+test('texte du mushaf de Médine : sukun et lettre muette ont chacun leur signe, celui que la police sait dessiner', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { getLeconParId, reperer } = await import('../../js/programme/logique.js');
+  const s = JSON.parse(await readFile(new URL('../../data/coran/sourates/018.json', import.meta.url), 'utf8'));
+  const tout = s.versets.map((v) => v.texte).join('');
+  assert.ok(!tout.includes(String.fromCodePoint(0x6df)), 'plus de signe dessiné en point noir');
+  const mot = (verset, position) => s.versets[verset - 1].mots.find((m) => m.position === position).texte;
+  const oui = (id, m) => reperer(getLeconParId(id), m).length > 0;
+  const kanou = mot(101, 8); // « kanou » : alif muet, aucun sukun
+  assert.ok(oui('muette', kanou) && !oui('sukun', kanou));
+  const kanat = mot(101, 2); // « kanat » : sukun, rien de muet
+  assert.ok(oui('sukun', kanat) && !oui('muette', kanat));
+});

@@ -116,7 +116,7 @@ async function jeuFlash(conteneur, niveau) {
     zoneChoix.replaceChildren();
     const bouton = grosBouton('Montre le mot', () => {
       zoneChoix.replaceChildren();
-      cadre.replaceChildren(el('p', { className: 'arabe flash-mot', lang: 'ar', dir: 'rtl', textContent: q.bon.texte }));
+      cadre.replaceChildren(el('p', { className: 'arabe coran flash-mot', lang: 'ar', dir: 'rtl', textContent: q.bon.texte }));
       minuteur = setTimeout(() => { cadre.replaceChildren(el('p', { className: 'flash-cache', textContent: 'Quel mot as-tu vu ?' })); proposer(q); }, dureeMs);
     }, { id: 'montrer-mot' });
     cadre.replaceChildren(el('p', { className: 'flash-cache', textContent: 'Prêt ? Regarde bien le cadre.' }));
@@ -124,7 +124,7 @@ async function jeuFlash(conteneur, niveau) {
   };
   const proposer = (q) => {
     zoneChoix.replaceChildren(...q.choix.map((m) => {
-      const b = el('button', { type: 'button', className: 'choix-mot arabe', lang: 'ar', dir: 'rtl', textContent: m.texte });
+      const b = el('button', { type: 'button', className: 'choix-mot arabe coran', lang: 'ar', dir: 'rtl', textContent: m.texte });
       b.addEventListener('click', () => repondre(q, m, b));
       return b;
     }));
@@ -137,7 +137,7 @@ async function jeuFlash(conteneur, niveau) {
     dureeMs = nouvelleDuree(dureeMs, juste, serie);
     // Le sens du mot, puis on passe au suivant quand il veut.
     const sens = el('p', { className: 'sens-flash', lang: 'fr', textContent: '…' });
-    cadre.replaceChildren(el('p', { className: 'arabe flash-mot', lang: 'ar', dir: 'rtl', textContent: q.bon.texte }), sens,
+    cadre.replaceChildren(el('p', { className: 'arabe coran flash-mot', lang: 'ar', dir: 'rtl', textContent: q.bon.texte }), sens,
       el('small', { className: 'credit', textContent: `${MENTION_SENS_FR} · ${q.bon.cle}` }));
     sensVerset(q.bon.cle).then((m) => { sens.textContent = m.get(q.bon.position) ? `« ${m.get(q.bon.position)} »` : `${SENS_EN_VERIFICATION}.`; });
     // Bouton dans le cadre, juste sous le sens : toujours visible, jamais caché par le menu.
@@ -158,7 +158,7 @@ async function jeuFlash(conteneur, niveau) {
 // ---- Affichage d'un verset mot par mot (texte exact de la source) ----
 // Sous chaque mot : son sens en français, ajouté dès qu'il est chargé (sinon « en vérification »).
 function ligneVerset(v, classe = '') {
-  const ligne = el('p', { className: `arabe verset avec-sens ${classe}`, lang: 'ar', dir: 'rtl', 'data-cle': v.cle });
+  const ligne = el('p', { className: `arabe coran verset avec-sens ${classe}`, lang: 'ar', dir: 'rtl', 'data-cle': v.cle });
   const sens = [];
   v.mots.forEach((m, i) => {
     const s = el('span', { className: 'sens-mot', lang: 'fr', dir: 'ltr' });

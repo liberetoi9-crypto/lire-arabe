@@ -14,15 +14,20 @@ test('C2 : comparaison indépendante des 6236 versets aux deux sources en direct
     assert.equal(r.ok, true, `HTTP ${r.status} : ${url}`);
     return r;
   };
-  const [q, t] = await Promise.all([
+  const [q, t, h] = await Promise.all([
     charger('https://api.quran.com/api/v4/quran/verses/uthmani').then(r => r.json()),
     charger('https://tanzil.net/pub/download/index.php?marks=true&sajdah=true&rub=false&tatweel=true&quranType=uthmani&outType=txt-2&agree=true').then(r => r.text()),
+    charger('https://api.quran.com/api/v4/quran/verses/qpc_hafs').then(r => r.json()),
   ]);
   const officiel = new Map(q.verses.map(v => [v.verse_key, v.text_uthmani]));
   const controle = new Map(t.split('\n').flatMap(l => {
     const m = /^(\d+)\|(\d+)\|(.*)$/.exec(l);
     return m ? [[`${m[1]}:${m[2]}`, m[3].trim()]] : [];
   }));
+  // Depuis le 04/12, l'appli affiche text_qpc_hafs (mushaf de Médine) : on le compare à la source, sans espaces ni numéro final.
+  const nu = s => s.replace(/\s/gu, '').replace(/[\u0660-\u0669]+$/u, '');
+  const medine = new Map(h.verses.map(v => [v.verse_key, nu(v.text_qpc_hafs)]));
+  assert.equal(medine.size, 6236);
   assert.equal(officiel.size, 6236);
   assert.equal(controle.size, 6236);
   for (let n = 1; n <= 114; n++) {
@@ -30,13 +35,13 @@ test('C2 : comparaison indépendante des 6236 versets aux deux sources en direct
     for (const v of d.versets) {
       // Le téléchargement retire les espaces de bord de quran.com (110 versets).
       // Comparaison seulement : aucun caractère source n'est réécrit ; espaces intérieurs inchangés.
-      assert.equal(v.texte.trim(), officiel.get(v.cle).trim(), `quran.com ${v.cle}`);
+      assert.equal(nu(v.texte), medine.get(v.cle), `quran.com ${v.cle}`);
       let texteTanzil = controle.get(v.cle);
       if (v.verset === 1 && n !== 1 && n !== 9) {
         // Tanzil ajoute quatre mots de basmala ; le texte enregistré vient de quran.com.
         texteTanzil = texteTanzil.split(' ').slice(4).join(' ');
       }
-      assert.equal(v.texte.trim(), texteTanzil.trim(), `Tanzil ${v.cle}`);
+      assert.equal(officiel.get(v.cle).trim(), texteTanzil.trim(), `Tanzil ${v.cle}`);
     }
   }
 });
