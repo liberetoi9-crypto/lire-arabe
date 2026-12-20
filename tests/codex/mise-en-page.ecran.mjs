@@ -11,7 +11,7 @@ test('Plus : les anciennes entrées (11 lignes depuis C17), le verrou, le badge 
   for (const titre of ['Mes textes', 'Ma progression', 'Apprendre par cœur', 'Sons', 'Réglages', 'Revoir l’explication']) {
     assert.ok(titres.some(t => t.replaceAll("'", '’').includes(titre)), titre);
   }
-  assert.equal(titres.length, 11); // C17 (30/11) : + Lire, Arabe de tous les jours, Rappels, Ce que je sais faire, Bilan
+  assert.equal(titres.length, 12); // 20/12 : + Notifications // C17 (30/11) : + Lire, Arabe de tous les jours, Rappels, Ce que je sais faire, Bilan
   assert.equal(await page.$('.ligne-plus.verrouillee'), null); // 20/12 : « Apprendre par cœur » est ouvert, plus aucune entrée verrouillée
   assert.equal(await page.textContent('.menu a[aria-current="page"]'), 'Plus');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);

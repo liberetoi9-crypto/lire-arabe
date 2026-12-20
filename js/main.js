@@ -12,6 +12,7 @@ import './mots/index.js';
 import './textes/index.js';
 import './exercices/index.js';
 import './memorisation/index.js';
+import './notifs/index.js';
 import './enregistrement/index.js';
 import './progression/index.js';
 import './affichage/index.js';
