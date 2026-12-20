@@ -22,3 +22,6 @@ await demanderAcces();
 // Première ouverture : les 3 écrans d'explication.
 if (!bienvenueVue() && !location.hash.startsWith('#/bienvenue')) location.hash = '#/bienvenue';
 demarrer('accueil');
+
+// Pas de zoom à deux doigts (comme une appli) : la taille du texte se règle dans Réglages.
+for (const g of ['gesturestart', 'gesturechange']) document.addEventListener(g, (e) => e.preventDefault(), { passive: false });

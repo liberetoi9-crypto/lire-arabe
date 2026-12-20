@@ -150,3 +150,15 @@ body.verrouille { padding-bottom: 0; }
 .ecran-code { display: grid; gap: 14px; max-width: 320px; margin: 22vh auto 0; padding: 0 20px; text-align: center; }
 .ecran-code h1 { margin: 0 0 8px; }
 .ecran-code input { min-height: 56px; font-size: 1.6rem; text-align: center; letter-spacing: .3em; border-radius: 14px; border: 1px solid rgba(0, 0, 0, .2); background: var(--carte); }
+
+/* ---- Comme une vraie appli d'iPhone (demande de Zakou, 21/12) ---- */
+/* Rien ne glisse à gauche ou à droite, pas de rebond de toute la page, pas de zoom au double appui. */
+html { -webkit-text-size-adjust: 100%; overscroll-behavior: none; touch-action: pan-x pan-y; }
+html, body { overflow-x: clip; max-width: 100%; }
+/* Les boutons sont des commandes : pas de sélection de texte ni de menu « Copier » au long appui. */
+button, a, .ligne-plus, .menu a, .mot, label { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+/* Réponse dès que le doigt touche (comme les boutons de l'iPhone). */
+.gros-bouton, .bouton-secondaire, .ligne-plus, .action, .prog-choix, .choix-mot, .menu a, .ligne-sourate { transition: transform 120ms ease-out, opacity 120ms ease-out; }
+.gros-bouton:active, .bouton-secondaire:active, .action:active, .prog-choix:active, .choix-mot:active { transform: scale(.97); }
+.ligne-plus:active, .ligne-sourate:active, .menu a:active { opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .gros-bouton, .bouton-secondaire, .ligne-plus, .action, .prog-choix, .choix-mot, .menu a, .ligne-sourate { transition: none; } }

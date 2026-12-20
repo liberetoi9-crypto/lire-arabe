@@ -63,6 +63,11 @@ async function afficher(conteneur) {
     return el('label', { className: 'ligne-reglage' }, el('span', { textContent: titre }), c);
   });
   zone.replaceChildren(message('Notifications activées. Choisis ce que tu veux recevoir :'), el('div', { className: 'carte' }, ...cases),
-    boutonSecondaire('Envoyer une notif d’essai', () => appeler('/essai', { sub: sub.toJSON() })),
+    boutonSecondaire('Envoyer une notif d’essai', async () => {
+      const avis = zone.querySelector('.avis-essai') ?? zone.appendChild(el('p', { className: 'message-doux avis-essai', 'aria-live': 'polite' }));
+      avis.textContent = 'Envoi…';
+      const r = await appeler('/essai', { sub: sub.toJSON() }).catch(() => null);
+      avis.textContent = r?.statut >= 200 && r.statut < 300 ? 'Envoyée : elle arrive dans quelques secondes.' : 'Pas envoyée. Vérifie Internet, puis réessaie.';
+    }),
     boutonSecondaire('Tout arrêter', async () => { await appeler('/desabonner', { sub: sub.toJSON() }).catch(() => {}); await sub.unsubscribe(); afficher(conteneur); }));
 }
