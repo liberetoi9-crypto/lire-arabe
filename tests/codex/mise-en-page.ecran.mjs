@@ -8,12 +8,11 @@ after(async () => app?.fermer());
 
 test('Plus : les anciennes entrées (11 lignes depuis C17), le verrou, le badge et le bon onglet', async () => {
   const titres = await page.$$eval('.ligne-plus', ls => ls.map(l => l.textContent));
-  for (const titre of ['Mes textes', 'Ma progression', 'Mémorisation', 'Sons', 'Réglages', 'Revoir l’explication']) {
+  for (const titre of ['Mes textes', 'Ma progression', 'Apprendre par cœur', 'Sons', 'Réglages', 'Revoir l’explication']) {
     assert.ok(titres.some(t => t.replaceAll("'", '’').includes(titre)), titre);
   }
   assert.equal(titres.length, 11); // C17 (30/11) : + Lire, Arabe de tous les jours, Rappels, Ce que je sais faire, Bilan
-  assert.equal(await page.getAttribute('.ligne-plus.verrouillee', 'href'), null);
-  assert.equal(await page.getAttribute('.ligne-plus.verrouillee', 'aria-disabled'), 'true');
+  assert.equal(await page.$('.ligne-plus.verrouillee'), null); // 20/12 : « Apprendre par cœur » est ouvert, plus aucune entrée verrouillée
   assert.equal(await page.textContent('.menu a[aria-current="page"]'), 'Plus');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.deepEqual(await page.$$eval('.ligne-plus', ls => ls.filter(l => l.getBoundingClientRect().height < 44).map(l => l.textContent)), []);
