@@ -22,7 +22,7 @@ Tout ce qui touche au texte arabe (Coran, adhkar), aux récitateurs ou à la rè
 16. **Claude in Chrome sur Edge** : pas utilisé, car je n'avais pas de vraie question à poser (les décisions ci-dessus sont petites et réversibles).
 
 ## Questions pour toi (j'attends ta réponse)
-**A. Adhkar : quelle source ?** (je n'ai RIEN choisi, c'est la règle zéro erreur)
+**A. Adhkar : RÉPONDU 20/12 → Hisn al-Muslim (hisnmuslim.com). Notifs voulues : TOUT (douaas matin/soir, sunnas, séance, prières), aux heures de la Sunna, serveur sur le compte Cloudflare de Zakou.** (ancienne question :) (je n'ai RIEN choisi, c'est la règle zéro erreur)
 - Piste trouvée : **hisnmuslim.com**, le site du livre *Hisn al-Muslim* (Sa'id al-Qahtani). Il donne pour chaque douaa l'arabe avec les voyelles, le nombre de fois et un son enregistré (vraie voix).
 - Problèmes : 1) **pas de traduction française** sur ce site ; 2) **aucune licence écrite** sur la page ; 3) je ne sais pas **qui est la voix** ; 4) les passages du Coran y sont écrits autrement que le Mushaf (pour ceux-là, on prendrait de toute façon le texte officiel + Husary) ; 5) pas de moments mot par mot, donc pas de mot qui s'allume.
 - Choix : **A1)** j'écris au site pour demander la licence et le nom du récitant (message montré avant envoi) ; **A2)** tu me donnes une autre source (un livre, une appli que tu connais) ; **A3)** on attend.
