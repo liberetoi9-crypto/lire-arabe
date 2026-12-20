@@ -5,7 +5,7 @@ import { el, grosBouton, boutonSecondaire, message, enregistrerEntreePlus } from
 import { lire, ecrire } from '../core/stockage.js';
 import { on } from '../core/bus.js';
 
-export const SERVEUR = 'https://lire-arabe-notifs.A_REMPLIR.workers.dev';
+export const SERVEUR = 'https://lire-arabe-notifs.lecopilote.workers.dev';
 const possible = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const surEcranAccueil = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const appeler = async (chemin, corps) => {
