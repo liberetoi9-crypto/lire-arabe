@@ -100,7 +100,7 @@ enregistrerEcran('coran', {
   onglet: 'coran',
   retour: (p) => {
     if (!p[0]) return null;
-    if (p[0] === 'verifier') return p[1] ? '#/coran/verifier' : '#/plus';
+    if (p[0] === 'verifier') return p[1] ? '#/coran/verifier' : '#/moi';
     return estNombre(p[0]) ? derniereListe : '#/coran';
   },
   reglages: () => ouvrirReglages(),

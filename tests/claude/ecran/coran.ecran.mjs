@@ -84,7 +84,7 @@ test('Safari : la police uthmani officielle est chargée', async () => {
 test('menu du bas : 4 onglets (icône + mot), tous visibles, sans défilement', async () => {
   await aller('#/accueil', '.accueil');
   const onglets = await page.$$eval('.menu a', (as) => as.map((a) => [a.textContent.trim(), Boolean(a.querySelector('svg'))]));
-  assert.deepEqual(onglets, [['Accueil', true], ['Coran', true], ['Mes mots', true], ['Plus', true]]);
+  assert.deepEqual(onglets, [['Accueil', true], ['Coran', true], ['Apprendre', true], ['Moi', true]]);
   assert.ok(await page.$eval('.menu', (m) => m.scrollWidth <= m.clientWidth));
 });
 

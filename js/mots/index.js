@@ -24,8 +24,8 @@ const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
 enregistrerEcran('mots', {
   titre: (p) => (p[0] === 'revision' ? 'Révision' : 'Mes mots'),
-  onglet: 'mots',
-  retour: (p) => (p[0] === 'revision' ? '#/mots' : null),
+  onglet: 'apprendre',
+  retour: (p) => (p[0] === 'revision' ? '#/mots' : '#/apprendre'),
   async afficher(conteneur, [mode]) {
     await chargerMotsFrequents();
     if (mode === 'revision') return afficherRevision(conteneur);

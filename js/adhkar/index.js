@@ -16,8 +16,8 @@ const charger = () => (donnees ??= fetch(new URL('../../data/adhkar/matin-soir.j
 export const douaasVerifiees = async () => (await charger()).douaas.filter((d) => d.statut === 'verifie' && !estSignale('douaa', d.id));
 export const momentDuJour = (h = new Date().getHours()) => (h < 14 ? 'matin' : 'soir');
 
-enregistrerEntreePlus({ id: 'adhkar', icone: 'coran', titre: 'Douaas du matin et du soir', sousTitre: 'Vérifiées une par une, avec leur source', adresse: '#/adhkar', ordre: 2 });
-enregistrerEcran('adhkar', { titre: 'Douaas', onglet: 'plus', retour: '#/plus', afficher });
+enregistrerEntreePlus({ id: 'adhkar', icone: 'douaa', titre: 'Douaas du matin et du soir', sousTitre: 'Vérifiées une par une, avec leur source', adresse: '#/adhkar', ordre: 2 });
+enregistrerEcran('adhkar', { titre: 'Douaas', onglet: 'moi', retour: '#/moi', afficher });
 
 let lecteur = null;
 let son = null;
@@ -80,6 +80,7 @@ async function carte(d) {
     el('details', { className: 'douaa-source' }, el('summary', { textContent: 'Voir la source' }),
       el('p', { textContent: `Référence : ${d.reference}` }),
       el('p', { textContent: `Degré : ${d.degre}${d.savant && d.savant !== '—' ? ` (${d.savant})` : ''}` }),
+      d.deuxieme_avis ? el('p', { textContent: `2e avis : ${d.deuxieme_avis}` }) : '',
       el('p', { className: 'credit', textContent: `${d.source_reference} · vérifié le ${d.date_verification.split('-').reverse().join('/')}` })),
     boutonSignaler('douaa', d.id));
   return zone;

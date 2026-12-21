@@ -14,7 +14,7 @@
    "reference": "Al-Hâkim (1/562) ; An-Nasâ'î ; At-Tabarânî",
    "degre": "sahih",
    "savant": "Al-Albânî, Sahîh At-Targhîb (1/273)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Remise par Zakou le 21/12 ; 2e avis seulement vu dans un résumé de recherche, pas encore sur une page lue.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
    "date_verification": "2026-12-21"
   },
@@ -44,9 +44,10 @@
    "reference": "Abû Dâwûd 5082 ; At-Tirmidhî 3575",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/182)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Deux avis concordants.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Zubair Ali Zai : hasan (Abû Dâwûd 5082, Tirmidhî 3575) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r4",
@@ -95,9 +96,10 @@
    "reference": "At-Tirmidhî 3391",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/142)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Deux avis concordants.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Zubair Ali Zai : hasan ; At-Tirmidhî : hasan (3391) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r7",
@@ -112,9 +114,10 @@
    "reference": "At-Tirmidhî 3391",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/142)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Deux avis concordants.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Zubair Ali Zai : hasan ; At-Tirmidhî : hasan (3391) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r8",
@@ -143,12 +146,13 @@
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/80.mp3",
    "statut": "en-attente",
-   "reference": "Abû Dâwûd 5071 ; Al-Adab Al-Mufrad 1201",
+   "reference": "Abû Dâwûd 5069 ; Al-Adab Al-Mufrad 1201",
    "degre": "discuté ou non établi",
    "savant": "—",
    "note": "Le livre cite seulement Ibn Bâz (chaîne jugée bonne, Tuhfat Al-Akhyâr p. 23), pas d'autre authentification : à voir avec toi.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî : da'if ; Zubair Ali Zai : hasan (Abû Dâwûd 5069) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r10",
@@ -160,12 +164,13 @@
    "moment": "soir",
    "audio": null,
    "statut": "en-attente",
-   "reference": "Abû Dâwûd 5071",
+   "reference": "Abû Dâwûd 5069",
    "degre": "discuté ou non établi",
    "savant": "—",
    "note": "Même hadith que la version du matin : en attente.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî : da'if ; Zubair Ali Zai : hasan (Abû Dâwûd 5069) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r11",
@@ -182,7 +187,8 @@
    "savant": "—",
    "note": "Le livre cite seulement Ibn Bâz (chaîne jugée bonne, Tuhfat Al-Akhyâr p. 24) : à voir avec toi.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî et Zubair Ali Zai : da'if (Abû Dâwûd 5073) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r12",
@@ -199,7 +205,8 @@
    "savant": "—",
    "note": "Même hadith que la version du matin : en attente.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî et Zubair Ali Zai : da'if (Abû Dâwûd 5073) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r13",
@@ -210,13 +217,14 @@
    "consigne": "Trois fois.",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/82.mp3",
-   "statut": "verifie",
+   "statut": "en-attente",
    "reference": "Abû Dâwûd 5092 ; Ahmad 20430 ; Al-Adab Al-Mufrad 701",
    "degre": "chaîne jugée bonne (hasan)",
    "savant": "Ibn Bâz, Tuhfat Al-Akhyâr (p. 26)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Divergence : Al-Albânî hasan al-isnad, Zubair Ali Zai da'if. En attente de ton choix.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Zubair Ali Zai : da'if (Ja'far ibn Maymûn), Abû Dâwûd 5090 — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r14",
@@ -233,7 +241,8 @@
    "savant": "—",
    "note": "Rapporté surtout comme parole d'un compagnon (Abû Ad-Dardâ'), pas du Prophète ﷺ ; authentifié par Al-Arna'ût seulement. Le « 7 fois » et sa récompense : en attente.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî : mawdû' (inventé) ; Zubair Ali Zai : hasan al-isnad (Abû Dâwûd 5081) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r15",
@@ -248,9 +257,10 @@
    "reference": "Abû Dâwûd 5074 ; Ibn Mâjah 3871",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh Ibn Mâjah (2/332)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Deux avis concordants.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Zubair Ali Zai : chaîne sahih (Abû Dâwûd 5074) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r16",
@@ -265,9 +275,10 @@
    "reference": "At-Tirmidhî 3392 ; Abû Dâwûd 5067",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/142)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Deux avis concordants.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Zubair Ali Zai : sahih (Abû Dâwûd 5067) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r17",
@@ -282,9 +293,10 @@
    "reference": "Abû Dâwûd 5088 ; At-Tirmidhî 3388 ; Ibn Mâjah 3869",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh Ibn Mâjah (2/332) ; Ibn Bâz (chaîne bonne)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Deux avis concordants.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Zubair Ali Zai et Al-Arna'ût : sahih (Abû Dâwûd 5088) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r18",
@@ -301,7 +313,8 @@
    "savant": "—",
    "note": "Le livre cite seulement Ibn Bâz (jugé bon, Tuhfat Al-Akhyâr p. 39) : à voir avec toi.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî : da'if ; Zubair Ali Zai : hasan (Abû Dâwûd 5072, Tirmidhî 3389) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r19",
@@ -312,13 +325,14 @@
    "consigne": "",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/88.mp3",
-   "statut": "verifie",
+   "statut": "en-attente",
    "reference": "Al-Hâkim (1/545)",
    "degre": "authentifié",
    "savant": "Al-Hâkim, approuvé par Adh-Dhahabî ; Al-Albânî, Sahîh At-Targhîb (1/273)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Divergence non tranchée : en attente.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Avis contradictoires trouvés (hasan / sahih / faible), aucune page fiable lue"
   },
   {
    "id": "r20",
@@ -335,7 +349,8 @@
    "savant": "—",
    "note": "Le livre cite seulement Al-Arna'ût (chaîne jugée bonne) : à voir avec toi.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî : da'if selon tohed (à revérifier) ; Zubair Ali Zai : da'if (Abû Dâwûd 5084) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r21",
@@ -352,7 +367,8 @@
    "savant": "—",
    "note": "Même hadith que la version du matin : en attente.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî : da'if selon tohed (à revérifier) ; Zubair Ali Zai : da'if (Abû Dâwûd 5084) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r22",
@@ -367,7 +383,7 @@
    "reference": "Ahmad 15360 ; Ibn As-Sunnî 34",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh Al-Jâmi‘ (4/209)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Remise par Zakou le 21/12 ; 2e avis seulement vu dans un résumé de recherche, pas encore sur une page lue.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
    "date_verification": "2026-12-21"
   },
@@ -384,7 +400,7 @@
    "reference": "Ahmad 15360",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh Al-Jâmi‘ (4/209)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Remise par Zakou le 21/12 ; 2e avis seulement vu dans un résumé de recherche, pas encore sur une page lue.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
    "date_verification": "2026-12-21"
   },
@@ -418,9 +434,10 @@
    "reference": "An-Nasâ'î, ‘Amal Al-Yawm (24) ; Abû Dâwûd 5077 (une fois)",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh At-Targhîb (1/272) et Sahîh Abî Dâwûd ; Ibn Bâz",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Deux avis concordants.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Zubair Ali Zai : sahih (Abû Dâwûd 5077) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r26",
@@ -471,7 +488,8 @@
    "savant": "—",
    "note": "Le livre cite seulement Al-Arna'ût (chaîne jugée bonne) : à voir avec toi.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî : sahih ; Zubair Ali Zai : da'if (Ibn Mâjah 925) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   },
   {
    "id": "r29",
@@ -503,7 +521,7 @@
    "reference": "Ahmad 7898 ; An-Nasâ'î, ‘Amal Al-Yawm 590",
    "degre": "authentifié",
    "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/187) ; Ibn Bâz, Tuhfat Al-Akhyâr (p. 45)",
-   "note": "Remise par Zakou le 21/12 (authentifiée dans le livre officiel) ; 2e avis de savant en cours de recherche.",
+   "note": "Remise par Zakou le 21/12 ; 2e avis seulement vu dans un résumé de recherche, pas encore sur une page lue.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
    "date_verification": "2026-12-21"
   },
@@ -522,7 +540,8 @@
    "savant": "—",
    "note": "Le livre dit : une des deux chaînes est bonne (Majma‘ Az-Zawâ'id). Pas de recueil authentique majeur : à voir avec toi.",
    "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
-   "date_verification": "2026-12-21"
+   "date_verification": "2026-12-21",
+   "deuxieme_avis": "Al-Albânî : hasan puis da'if (Silsila 5788) ; Ibn Bâz : authenticité inconnue (résumé islamqa 130213) — en.tohed.com (gradings Al-Albânî et Zubair Ali Zai), lu le 21/12"
   }
  ],
  "regle": "Statuts : verifie (Al-Bukhârî/Muslim, affiché) ; a-verifier (authentifié par un savant cité dans le livre officiel, attend l'accord de Zakou) ; en-attente (discuté, parole d'un compagnon, ou authentifié par un seul vérificateur) ; mis-de-cote. Seul « verifie » s'affiche."

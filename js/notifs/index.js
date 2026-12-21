@@ -20,8 +20,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 // Séance finie : pas de rappel « séance du jour » ce soir.
 on('seance:finie', async () => { const s = possible() && (await abonnement()); if (s) appeler('/seance-faite', { sub: s.toJSON() }).catch(() => {}); });
 
-enregistrerEntreePlus({ id: 'notifs', icone: 'coran', titre: 'Notifications', sousTitre: 'Prières, douaas, sunnas', adresse: '#/notifs', ordre: 9 });
-enregistrerEcran('notifs', { titre: 'Notifications', onglet: 'plus', retour: '#/plus', afficher });
+enregistrerEntreePlus({ id: 'notifs', icone: 'cloche', titre: 'Notifications', sousTitre: 'Prières, douaas, sunnas', adresse: '#/notifs', ordre: 9 });
+enregistrerEcran('notifs', { titre: 'Notifications', onglet: 'moi', retour: '#/moi', afficher });
 
 async function afficher(conteneur) {
   if (!possible() || !surEcranAccueil()) {

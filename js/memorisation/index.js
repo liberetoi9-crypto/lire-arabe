@@ -35,11 +35,11 @@ async function prochainVerset() {
   return { sourate: 1, verset: 1 };
 }
 
-enregistrerEntreePlus({ id: 'memorisation', icone: 'memorisation', titre: 'Apprendre par cœur', sousTitre: 'Bien lire, puis 10 + 10 + 5', adresse: '#/memorisation', ordre: 30 });
+enregistrerEntreePlus({ id: 'memorisation', icone: 'memorisation', titre: 'Apprendre par cœur', sousTitre: 'Bien lire, puis 10 + 10 + 5', adresse: '#/memorisation', ordre: 4, onglet: 'apprendre' });
 
 enregistrerEcran('memorisation', {
-  titre: 'Apprendre par cœur', onglet: 'plus',
-  retour: (p) => (p.length ? '#/memorisation' : '#/plus'),
+  titre: 'Apprendre par cœur', onglet: 'apprendre',
+  retour: (p) => (p.length ? '#/memorisation' : '#/apprendre'),
   afficher: (conteneur, params) => (params.length ? seance(conteneur, params.map(Number)) : choisir(conteneur)),
 });
 

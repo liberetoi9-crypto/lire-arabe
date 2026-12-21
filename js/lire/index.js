@@ -22,12 +22,12 @@ const duree = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? `${s} s
 let nettoyer = () => {};
 window.addEventListener('hashchange', () => { nettoyer(); nettoyer = () => {}; });
 
-enregistrerEntreePlus({ id: 'lire', icone: 'lire', titre: 'Lire', sousTitre: 'Mot flash, groupes, suis la récitation', adresse: '#/lire', ordre: 5 });
+enregistrerEntreePlus({ id: 'lire', icone: 'lire', titre: 'Lire', sousTitre: 'Mot flash, groupes, suis la récitation', adresse: '#/lire', ordre: 5, onglet: 'apprendre' });
 
 enregistrerEcran('lire', {
   titre: 'Lire',
-  onglet: 'plus', // cahier du 30/11 : 4 onglets maximum, « Lire » est rangé dans Plus
-  retour: (p) => (p.length === 0 ? '#/plus' : p.length === 1 ? '#/lire' : `#/lire/${p[0]}`),
+  onglet: 'apprendre', // cahier du 30/11 : 4 onglets maximum, « Lire » est rangé dans Plus
+  retour: (p) => (p.length === 0 ? '#/apprendre' : p.length === 1 ? '#/lire' : `#/lire/${p[0]}`),
   async afficher(conteneur, [exo, choix]) {
     if (!exo) return accueil(conteneur);
     if (exo === 'flash') return choix in NIVEAUX_FLASH ? jeuFlash(conteneur, choix) : choixNiveau(conteneur);

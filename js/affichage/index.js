@@ -5,7 +5,7 @@ import './plus.js';
 
 enregistrerEcran('reglages', {
   titre: 'Réglages',
-  onglet: 'plus', retour: '#/plus',
+  onglet: 'moi', retour: '#/moi',
   afficher(conteneur) {
     conteneur.append(
       message('Pour choisir le récitateur, la vitesse ou la traduction, ouvre une sourate puis touche la roue ⚙️.'),

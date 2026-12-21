@@ -43,17 +43,18 @@ let lecteur = null;
 let composant = null;
 window.addEventListener('hashchange', () => { lecteur?.arreter(); lecteur = null; composant?.detruire?.(); composant = null; });
 
-enregistrerEntreePlus({ id: 'je-sais', icone: 'progression', titre: 'Ce que je sais faire', adresse: '#/programme/je-sais', ordre: 15 });
-enregistrerEntreePlus({ id: 'bilan', icone: 'progression', titre: 'Bilan de la semaine', adresse: '#/programme/bilan', ordre: 16 });
+enregistrerEntreePlus({ id: 'je-sais', icone: 'progression', titre: 'Ce que je sais faire', adresse: '#/programme/je-sais', ordre: 15, onglet: 'apprendre' });
+enregistrerEntreePlus({ id: 'bilan', icone: 'progression', titre: 'Bilan de la semaine', adresse: '#/programme/bilan', ordre: 16, onglet: 'apprendre' });
 // Mis de côté le 21/12 (Zakou) : « 2 IA d accord » ne suffit plus. Revient avec des phrases d un vrai manuel.
 // enregistrerEntreePlus({ id: 'arabe', icone: 'textes', titre: 'Arabe de tous les jours', sousTitre: 'Phrases vérifiées par 2 IA', adresse: '#/programme/arabe', ordre: 7 });
-enregistrerEntreePlus({ id: 'sunna', icone: 'coran', titre: 'Rappels de la Sunna', sousTitre: 'Al-Kahf le vendredi, le soir…', adresse: '#/programme/sunna', ordre: 8 });
+enregistrerEntreePlus({ id: 'sunna', icone: 'douaa', titre: 'Rappels de la Sunna', sousTitre: 'Al-Kahf le vendredi, le soir…', adresse: '#/programme/sunna', ordre: 8 });
 
 const PAGES = { bilan: 'Bilan de la semaine', 'je-sais': 'Ce que je sais faire', lecon: 'Une règle', arabe: 'Arabe de tous les jours', sunna: 'Rappels de la Sunna' };
 enregistrerEcran('programme', {
   titre: (p) => PAGES[p[0]] ?? 'Ma séance du jour',
-  retour: (p) => (PAGES[p[0]] ? (p[0] === 'lecon' ? '#/programme/je-sais' : p[0] === 'arabe' && p[1] ? '#/programme/arabe' : '#/plus') : '#/accueil'),
+  retour: (p) => (PAGES[p[0]] ? (p[0] === 'lecon' ? '#/programme/je-sais' : p[0] === 'arabe' && p[1] ? '#/programme/arabe' : p[0] === 'sunna' ? '#/moi' : '#/apprendre') : '#/accueil'),
   sansMenu: (p) => !PAGES[p[0]],
+  onglet: (p) => (p[0] === 'sunna' ? 'moi' : 'apprendre'),
   async afficher(conteneur, [page, param]) {
     if (page === 'bilan') return afficherBilan(conteneur);
     if (page === 'je-sais') return afficherJeSais(conteneur);

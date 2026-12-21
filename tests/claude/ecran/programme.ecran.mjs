@@ -145,9 +145,10 @@ test('raté 2 fois → le coach explique autrement, avec des exemples plus facil
 });
 
 test('Plus : Lire, Arabe de tous les jours (vérifié par 2 IA), Rappels, Ce que je sais faire, Bilan', async () => {
-  await page.goto(adresse + '#/plus');
+  await page.goto(adresse + '#/apprendre');
   await page.waitForSelector('.ligne-plus');
-  const t = await page.textContent('#ecran');
+  await page.waitForTimeout(300);
+  const t = await page.textContent('#ecran') + await (async () => { await page.goto(adresse + '#/moi'); await page.waitForSelector('.ligne-plus'); return page.textContent('#ecran'); })();
   assert.ok(!/Arabe de tous les jours/.test(t), 'mis de côté le 21/12');
   for (const x of ['Lire', 'Rappels de la Sunna', 'Ce que je sais faire', 'Bilan de la semaine']) assert.match(t, new RegExp(x));
   await page.goto(adresse + '#/programme/je-sais');

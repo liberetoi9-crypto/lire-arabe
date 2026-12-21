@@ -6,10 +6,10 @@ import { el, lienBouton, boutonSecondaire, message, enregistrerEntreePlus } from
 
 let nettoyerVoix = () => {};
 
-enregistrerEntreePlus({ id: 'textes', icone: 'textes', titre: 'Mes textes', adresse: '#/textes', ordre: 10 });
+enregistrerEntreePlus({ id: 'textes', icone: 'textes', titre: 'Mes textes', adresse: '#/textes', ordre: 10, onglet: 'apprendre' });
 enregistrerEcran('textes', {
   titre: params => params[0] === 'ajouter' ? 'Ajouter un texte' : 'Mes textes',
-  onglet: 'plus', retour: params => params.length ? '#/textes' : '#/plus',
+  onglet: 'apprendre', retour: params => params.length ? '#/textes' : '#/apprendre',
   reglages: () => nettoyerVoix.ouvrirReglages?.(),
   reglagesSi: params => Boolean(params[0] && params[0] !== 'ajouter' && getTexte(params[0])),
   afficher: afficherTextes,

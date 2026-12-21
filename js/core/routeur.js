@@ -51,7 +51,7 @@ async function afficherEcranCourant() {
 
   document.body.classList.toggle('sans-menu', Boolean(valeur(ecran?.sansMenu, params)));
   document.querySelectorAll('.menu a').forEach((a) => {
-    const actif = a.dataset.onglet === ecran?.onglet;
+    const actif = a.dataset.onglet === valeur(ecran?.onglet, params);
     a.classList.toggle('actif', actif);
     if (actif) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
