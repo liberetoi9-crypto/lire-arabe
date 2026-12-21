@@ -16,8 +16,9 @@ async function depuisLaSource(m) {
 }
 
 // Règle du 30/11 : jamais d'anglais. Un mot gardé avant (sens anglais) affiche « en vérification ».
-const sensFr = (m) => (m.sens && m.langue !== 'en' ? m.sens : SENS_EN_VERIFICATION);
-const sourceFr = (m) => (m.sens && m.langue !== 'en' ? m.source : null);
+// 21/12 : tous les anciens sens venaient de l'anglais → cachés (le mot reste gardé).
+const sensFr = () => SENS_EN_VERIFICATION;
+const sourceFr = () => null;
 const lienVerset = (m) => `#/coran/${m.sourate}/${m.verset}/${m.position}`;
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 

@@ -45,31 +45,31 @@ const toucherMot = async (cle, position) => {
 test('mot du Coran hors Juz Amma (2:2) : « Sens en cours de vérification », jamais l’anglais', async () => {
   await toucherMot('2:2', 1);
   const t = await page.textContent('.feuille');
-  assert.match(t, /Sens en cours de vérification/);
+  assert.match(t, /Sens mot à mot désactivé/);
   assert.ok(!ANGLAIS.test(t), t);
 });
 
-test('mot du Juz Amma (112:1) : sens français + mention', async () => {
+test('mot du Juz Amma (112:1) : sens désactivé (21/12, venait de l’anglais)', async () => {
   await toucherMot('112:1', 3);
   const t = await page.textContent('.feuille');
-  assert.match(t, /traduit de l’anglais \(quran\.com\)/);
-  assert.ok(!ANGLAIS.test(t.replace(/traduit de l’anglais \(quran\.com\)/, '')), t);
+  assert.match(t, /Sens mot à mot désactivé/);
+  assert.ok(!/traduit de l’anglais/.test(t), t);
 });
 
 test('Lire, groupes (112) : sous les mots, que du français', async () => {
   await aller('#/lire/groupes/112', '#commencer-groupes');
   await page.click('[data-rythme="rapide"]');
   await page.click('#commencer-groupes');
-  await page.waitForFunction(() => [...document.querySelectorAll('.sens-mot')].every((s) => s.textContent), null, { timeout: 30_000 });
+  await page.waitForTimeout(1500);
   const sens = await page.$$eval('.sens-mot', (l) => l.map((s) => s.textContent).join(' | '));
   assert.ok(!ANGLAIS.test(sens), sens);
 });
 
-test('Mes mots : un ancien mot gardé en anglais affiche « en vérification »', async () => {
+test('Mes mots : un ancien mot gardé en anglais affiche « désactivé »', async () => {
   await page.evaluate(() => localStorage.setItem('la:mots.liste', JSON.stringify([{ id: '2:2#1', cle: '2:2', sourate: 2, verset: 2, position: 1, sens: 'This', langue: 'en', source: 'quran.com (mot à mot, anglais)', ajoute: '2026-11-01', boite: 1, prochaine: '2026-11-01' }])));
   await aller('#/mots', '.ligne-mot-texte');
   const t = await texteVisible();
-  assert.match(t, /Sens en cours de vérification/);
+  assert.match(t, /Sens mot à mot désactivé/);
   assert.ok(!/This|anglais/.test(t), t);
 });
 

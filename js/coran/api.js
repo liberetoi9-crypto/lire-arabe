@@ -107,7 +107,9 @@ export const getNoteHamidullah = (idNote) => chargerNoteQuranCom(idNote);
 let sensFr = null;
 export const chargerSensFr = () => (sensFr ??= fetch(new URL('../../data/coran/sens-fr.json', import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 export const MENTION_SENS_FR = 'Sens traduit de l’anglais (quran.com), vérifié avec Hamidullah';
-export const SENS_EN_VERIFICATION = 'Sens en cours de vérification';
+export const SENS_EN_VERIFICATION = 'Sens mot à mot désactivé : on cherche une vraie traduction française';
+// Zakou, 21/12 : le sens venait de l'anglais → désactivé tant qu'aucune vraie source française mot à mot n'est validée par lui.
+export const SENS_MOT_ACTIF = false;
 // Logique pure (testée) : sens quran.com [{ position, sens }] + liste française du verset → sens français ou null.
 export function fusionnerSens(sensQuranCom, listeFr) {
   const okFr = Array.isArray(listeFr) && listeFr.length === sensQuranCom.length;
@@ -119,7 +121,8 @@ export async function getSensMots(cle) {
   cleValide(cle);
   const v = await getVerset(cle);
   const [d, fr] = await Promise.all([chargerQuranCom(await getSourate(v.sourate)).then((m) => m.get(cle)), chargerSensFr()]);
-  return fusionnerSens(d.sens, fr?.versets?.[cle]);
+  const l = fusionnerSens(d.sens, fr?.versets?.[cle]);
+  return SENS_MOT_ACTIF ? l : l.map((x) => ({ position: x.position, sens: null, langue: null, source: null }));
 }
 // ---- Récitateurs et sons (C4) ----
 // () => [{ id, nom, riwaya, principal }] : seulement les récitateurs autorisés (liste fermée, Hafs).

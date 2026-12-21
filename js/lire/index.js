@@ -9,7 +9,7 @@
 import { enregistrerEcran, changerTitre } from '../core/routeur.js';
 import { el, icone, grosBouton, boutonSecondaire, message, enregistrerEntreePlus } from '../core/ui.js';
 import { lire, ecrire } from '../core/stockage.js';
-import { getSourateLisible as getSourate, getListeSourates, ordreJuzAmma, urlAudio, getSensMots, getTraduction, MENTION_SENS_FR, SENS_EN_VERIFICATION } from '../coran/api.js';
+import { getSourateLisible as getSourate, getListeSourates, ordreJuzAmma, urlAudio, getSensMots, getTraduction, MENTION_SENS_FR, SENS_EN_VERIFICATION, SENS_MOT_ACTIF } from '../coran/api.js';
 import { NIVEAUX_FLASH, motsPourNiveau, questionFlash, DUREE_FLASH, nouvelleDuree, groupes, RYTHMES, VITESSES_RECITATION, vitesseSuivante, motAuTemps } from './logique.js';
 
 const NB_QUESTIONS = 10;
@@ -68,7 +68,7 @@ async function listeSourates(conteneur, exo, titre) {
 }
 
 // Sens des mots d'un verset : Map position → sens (absent = rien affiché).
-const mentionSens = () => el('p', { className: 'mention-sens', textContent: MENTION_SENS_FR });
+const mentionSens = () => el('p', { className: 'mention-sens', textContent: SENS_MOT_ACTIF ? MENTION_SENS_FR : `${SENS_EN_VERIFICATION}.` });
 const sensCache = new Map();
 function sensVerset(cle) {
   if (!sensCache.has(cle)) sensCache.set(cle, getSensMots(cle).then((l) => new Map(l.filter((x) => x.sens).map((x) => [x.position, x.sens]))).catch(() => new Map()));
@@ -138,7 +138,7 @@ async function jeuFlash(conteneur, niveau) {
     // Le sens du mot, puis on passe au suivant quand il veut.
     const sens = el('p', { className: 'sens-flash', lang: 'fr', textContent: '…' });
     cadre.replaceChildren(el('p', { className: 'arabe coran flash-mot', lang: 'ar', dir: 'rtl', textContent: q.bon.texte }), sens,
-      el('small', { className: 'credit', textContent: `${MENTION_SENS_FR} · ${q.bon.cle}` }));
+      el('small', { className: 'credit', textContent: SENS_MOT_ACTIF ? `${MENTION_SENS_FR} · ${q.bon.cle}` : q.bon.cle }));
     sensVerset(q.bon.cle).then((m) => { sens.textContent = m.get(q.bon.position) ? `« ${m.get(q.bon.position)} »` : `${SENS_EN_VERIFICATION}.`; });
     // Bouton dans le cadre, juste sous le sens : toujours visible, jamais caché par le menu.
     cadre.append(grosBouton(numero < NB_QUESTIONS ? 'Mot suivant' : 'Voir mon score', () => (numero < NB_QUESTIONS ? question() : fin()), { id: 'mot-suivant' }));
@@ -166,7 +166,7 @@ function ligneVerset(v, classe = '') {
     ligne.append(el('span', { className: 'mot-bloc' }, el('span', { className: 'mot', textContent: m.texte, 'data-position': m.position }), s));
     if (i < v.mots.length - 1) ligne.append(' ');
   });
-  sensVerset(v.cle).then((carte) => sens.forEach(([pos, s]) => { s.textContent = carte.get(pos) ?? 'en vérification'; s.classList.toggle('en-verification', !carte.has(pos)); }));
+  if (SENS_MOT_ACTIF) sensVerset(v.cle).then((carte) => sens.forEach(([pos, s]) => { s.textContent = carte.get(pos) ?? 'en vérification'; s.classList.toggle('en-verification', !carte.has(pos)); }));
   return ligne;
 }
 

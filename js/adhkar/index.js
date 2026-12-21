@@ -10,9 +10,11 @@ const charger = () => (donnees ??= fetch(new URL('../../data/adhkar/matin-soir.j
   if (!r.ok) throw new Error('Douaas introuvables');
   return r.json();
 }));
+// Seules les douaas « verifie » s'affichent (Zakou 21/12 : degré sahih/hasan, référence et savant vérifiés une par une).
+export const douaasVerifiees = async () => (await charger()).douaas.filter((d) => d.statut === 'verifie');
 export const momentDuJour = (h = new Date().getHours()) => (h < 14 ? 'matin' : 'soir');
 
-enregistrerEntreePlus({ id: 'adhkar', icone: 'coran', titre: 'Douaas du matin et du soir', sousTitre: 'La citadelle du musulman', adresse: '#/adhkar', ordre: 2 });
+enregistrerEntreePlus({ id: 'adhkar', icone: 'coran', titre: 'Douaas du matin et du soir', sousTitre: 'En vérification, une par une', adresse: '#/adhkar', ordre: 2 });
 enregistrerEcran('adhkar', { titre: 'Douaas', onglet: 'plus', retour: '#/plus', afficher });
 
 let lecteur = null;
@@ -22,11 +24,16 @@ addEventListener('hashchange', toutArreter);
 
 async function afficher(conteneur, params = []) {
   const moment = params[0] === 'soir' || params[0] === 'matin' ? params[0] : momentDuJour();
-  const { source, douaas } = await charger();
-  const liste = douaas.filter((d) => d.moment === 'les-deux' || d.moment === moment);
+  const { source } = await charger();
+  const liste = (await douaasVerifiees()).filter((d) => d.moment === 'les-deux' || d.moment === moment);
   const autre = moment === 'matin' ? 'soir' : 'matin';
   const cartes = [];
   for (const d of liste) cartes.push(await carte(d));
+  if (!liste.length) {
+    conteneur.replaceChildren(el('h2', { textContent: `Douaas du ${moment}` }),
+      message('En vérification : chaque douaa revient seulement quand son hadith est vérifié (sahih ou hasan), avec sa référence.'));
+    return;
+  }
   conteneur.replaceChildren(
     el('h2', { textContent: `Douaas du ${moment}` }),
     message(moment === 'matin' ? 'De l’aube (Fajr) jusqu’au lever du soleil.' : 'Après la prière de l’après-midi (Asr), jusqu’au coucher du soleil.'),

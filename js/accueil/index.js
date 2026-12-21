@@ -3,7 +3,7 @@
 import { enregistrerEcran } from '../core/routeur.js';
 import { lire, ecrire } from '../core/stockage.js';
 import { el, icone, grosBouton, lienBouton, enregistrerEntreePlus } from '../core/ui.js';
-import { momentDuJour } from '../adhkar/index.js';
+import { momentDuJour, douaasVerifiees } from '../adhkar/index.js';
 import { getJour, messageCoach, commencerJourSuivant } from '../programme/api.js';
 
 enregistrerEcran('accueil', {
@@ -23,7 +23,7 @@ enregistrerEcran('accueil', {
       centre.append(grosBouton(`${commence ? 'Continuer' : 'Commencer'} ma séance du jour`, () => { location.hash = '#/programme'; },
         { icone: 'ecouter', id: 'commencer', sousTexte: `Jour ${jour.n}${jour.plan.type === 'reprise' ? ' · reprise douce' : ''}` }));
     }
-    centre.append(lienBouton(`Douaas du ${momentDuJour()}`, `#/adhkar/${momentDuJour()}`));
+    if ((await douaasVerifiees().catch(() => [])).length) centre.append(lienBouton(`Douaas du ${momentDuJour()}`, `#/adhkar/${momentDuJour()}`));
     const serie = await getSerie();
     if (serie) centre.append(el('p', { className: 'serie', textContent: `🔥 ${serie} jour${serie > 1 ? 's' : ''} d'affilée` }));
     conteneur.append(centre);

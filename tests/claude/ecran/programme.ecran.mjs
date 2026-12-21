@@ -92,26 +92,18 @@ test('on fait ensemble (Suis la récitation), puis tu fais seul (chrono)', async
   await page.click('#suivant-cours');
 });
 
-test('on vérifie : questions de compréhension, sens français visible après la réponse, réussi → fin', async () => {
+test('on vérifie (jour 1) : sens des mots désactivé → pas de question, l’élève valide lui-même → fin', async () => {
   await attendreHash('#/programme/verifier');
-  await page.waitForSelector('.prog-choix', { timeout: 30_000 });
-  assert.match(await page.textContent('.prog-consigne'), /Que veut dire ce mot/);
-  // Une mauvaise réponse montre quand même le bon sens.
-  await page.click('.prog-choix[data-bon="false"]');
-  assert.match(await page.textContent('.coach-retour'), /Non\. Ce mot veut dire « /);
-  await page.click('#question-suivante');
-  await repondreJuste();
-  await page.waitForSelector('.prog-score');
+  await page.waitForSelector('#valider-moi-meme', { timeout: 30_000 });
+  assert.equal(await page.$('.prog-choix'), null, 'aucune question de sens (sens désactivé le 21/12)');
   assert.deepEqual(await tropPetits(), [], 'vérifier : 44 px');
+  await page.click('#valider-moi-meme');
   const e = await etat();
   assert.equal(e.resultats.length, 1);
-  assert.ok(e.resultats[0].score >= e.resultats[0].total - 1);
   assert.ok(e.reussies.includes('regarder'));
-  await page.click('#suivant-cours');
   await attendreHash('#/programme/fin');
   await page.waitForSelector('.fin-seance');
   assert.match(await page.textContent('.fin-seance'), /Jour 1 fini/);
-  assert.ok((await page.evaluate(() => JSON.parse(localStorage.getItem('la:mots.liste') ?? '[]'))).length >= 1, 'mots vus ajoutés à Mes mots');
 });
 
 test('accueil après la séance : « Séance finie » ; le lendemain = jour 2 (la fatha) avec révision des mots', async () => {
@@ -128,10 +120,7 @@ test('accueil après la séance : « Séance finie » ; le lendemain = jour 2 (l
   assert.match(await page.textContent('#commencer'), /Jour 2/);
   assert.match(await page.textContent('.coach'), /la fatha/);
   await page.click('#commencer');
-  await attendreHash('#/programme/revision');
-  await page.waitForSelector('#voir-sens');
-  await page.click('#voir-sens');
-  assert.ok(!/[a-z]{3,} (the|of|and) /i.test(await page.textContent('.carte .sens')));
+  await page.waitForFunction(() => /^#\/programme\//.test(location.hash));
 });
 
 test('raté 2 fois → le coach explique autrement, avec des exemples plus faciles', async () => {
@@ -159,35 +148,20 @@ test('Plus : Lire, Arabe de tous les jours (vérifié par 2 IA), Rappels, Ce que
   await page.goto(adresse + '#/plus');
   await page.waitForSelector('.ligne-plus');
   const t = await page.textContent('#ecran');
-  for (const x of ['Lire', 'Arabe de tous les jours', 'Rappels de la Sunna', 'Ce que je sais faire', 'Bilan de la semaine']) assert.match(t, new RegExp(x));
+  assert.ok(!/Arabe de tous les jours/.test(t), 'mis de côté le 21/12');
+  for (const x of ['Lire', 'Rappels de la Sunna', 'Ce que je sais faire', 'Bilan de la semaine']) assert.match(t, new RegExp(x));
   await page.goto(adresse + '#/programme/je-sais');
   await page.waitForSelector('.prog-etape');
   assert.match(await page.textContent('#ecran'), /1 sur 22/);
-  await page.goto(adresse + '#/programme/arabe');
-  await page.waitForSelector('[data-lecon]');
-  const d = JSON.parse(await readFile(new URL('data/arabe/lecons.json', racine), 'utf8'));
-  assert.equal(await page.$$eval('[data-lecon]', (l) => l.length), d.lecons.length);
-  assert.match(await page.textContent('#ecran'), /Mode conversation/);
   await page.goto(adresse + '#/programme/bilan');
   await page.waitForSelector('.coach');
   assert.match(await page.textContent('#ecran'), /Objectif de la semaine/);
 });
 
-test('arabe de tous les jours : leçon (phrase telle quelle, badge, Signaler cache la phrase) + conversation', async () => {
-  const d = JSON.parse(await readFile(new URL('data/arabe/lecons.json', racine), 'utf8'));
-  await page.goto(adresse + '#/programme/arabe/1');
-  await page.waitForSelector('.prog-phrase .arabe');
-  assert.deepEqual(await page.$$eval('.prog-phrase .arabe', (l) => l.map((x) => x.textContent)), d.lecons[0].phrases.map((p) => p.ar));
-  assert.equal(await page.$$eval('.prog-phrase .badge-verifie', (l) => l.length), d.lecons[0].phrases.length);
-  assert.deepEqual(await tropPetits(), [], 'leçon arabe : 44 px');
-  await page.click('.prog-phrase[data-phrase="arabe:1:1"] button:has-text("Signaler une erreur")');
-  await page.reload();
-  await page.waitForSelector('.prog-phrase');
-  assert.equal(await page.$$eval('.prog-phrase .arabe', (l) => l.length), d.lecons[0].phrases.length - 1, 'phrase signalée cachée');
-  await page.evaluate(() => localStorage.removeItem('la:signalements'));
-  await page.goto(adresse + '#/programme/arabe/conversation');
-  await page.waitForSelector('.prog-choix');
-  assert.equal(await page.$$eval('.prog-choix', (l) => l.length), 3);
-  await page.click('.prog-choix[data-bon="true"]');
-  assert.match(await page.textContent('.coach-retour'), /Juste ! « .+\? » → « .+ »/);
+test('arabe de tous les jours : mis de côté (21/12, « 2 IA d’accord » ne suffit plus)', async () => {
+  for (const h of ['#/programme/arabe', '#/programme/arabe/1', '#/programme/arabe/conversation']) {
+    await page.goto(adresse + h);
+    await page.waitForSelector('.message-doux, .message', { timeout: 10_000 }).catch(() => {});
+    assert.equal(await page.$$eval('.prog-phrase, .prog-choix, [data-lecon]', (l) => l.length), 0, h);
+  }
 });

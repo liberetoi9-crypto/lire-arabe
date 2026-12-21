@@ -94,8 +94,7 @@ test('accueil : message du coach + un seul gros bouton « Commencer ma séance d
   assert.equal(await page.$$eval('#ecran .gros-bouton', (b) => b.length), 1);
   assert.match(await page.textContent('#ecran .gros-bouton'), /Commencer ma séance du jour/);
   assert.match(await page.textContent('.coach'), /Bienvenue/);
-  assert.equal(await page.$$eval('#ecran button, #ecran a', (b) => b.length), 2, 'la séance + le lien des douaas (21/12), rien d\'autre');
-  assert.match(await page.textContent('#ecran a.bouton-secondaire'), /Douaas du (matin|soir)/);
+  assert.equal(await page.$$eval('#ecran button, #ecran a', (b) => b.length), 1, 'rien d\'autre (le lien des douaas revient quand elles sont vérifiées)');
 });
 
 test('première ouverture : 3 écrans d\'explication, « Passer » mène à l\'accueil', async () => {
@@ -165,7 +164,7 @@ test('signaler 1:1 retire aussi la basmala des autres sourates', async () => {
   await vider();
 });
 
-test('toucher un mot : sens (français, traduit de quran.com) puis « Ajouter à mes mots » ; Mes mots ramène au verset', async () => {
+test('toucher un mot : sens désactivé (21/12) puis « Ajouter à mes mots » ; Mes mots ramène au verset', async () => {
   await vider();
   await aller('#/coran/112', '.verset[data-cle="112:1"]');
   await page.click('.verset[data-cle="112:1"] .mot[data-position="3"]');
@@ -176,7 +175,7 @@ test('toucher un mot : sens (français, traduit de quran.com) puis « Ajouter à
   assert.deepEqual([mots.length, mots[0].sourate, mots[0].verset, mots[0].position], [1, 112, 1, 3]);
   await fermerFeuille();
   await aller('#/mots', '.ligne-mot');
-  assert.match(await page.textContent('.ligne-mot'), /quran\.com/, 'la source du sens est affichée');
+  assert.match(await page.textContent('.ligne-mot'), /désactivé/, 'sens mot à mot désactivé (21/12), le mot reste gardé');
   await page.click('.ligne-mot');
   await page.waitForSelector('.mot-cible');
   assert.equal(await page.getAttribute('.mot-cible', 'data-position'), '3');

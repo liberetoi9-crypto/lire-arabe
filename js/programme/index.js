@@ -45,7 +45,8 @@ window.addEventListener('hashchange', () => { lecteur?.arreter(); lecteur = null
 
 enregistrerEntreePlus({ id: 'je-sais', icone: 'progression', titre: 'Ce que je sais faire', adresse: '#/programme/je-sais', ordre: 15 });
 enregistrerEntreePlus({ id: 'bilan', icone: 'progression', titre: 'Bilan de la semaine', adresse: '#/programme/bilan', ordre: 16 });
-enregistrerEntreePlus({ id: 'arabe', icone: 'textes', titre: 'Arabe de tous les jours', sousTitre: 'Phrases vérifiées par 2 IA', adresse: '#/programme/arabe', ordre: 7 });
+// Mis de côté le 21/12 (Zakou) : « 2 IA d accord » ne suffit plus. Revient avec des phrases d un vrai manuel.
+// enregistrerEntreePlus({ id: 'arabe', icone: 'textes', titre: 'Arabe de tous les jours', sousTitre: 'Phrases vérifiées par 2 IA', adresse: '#/programme/arabe', ordre: 7 });
 enregistrerEntreePlus({ id: 'sunna', icone: 'coran', titre: 'Rappels de la Sunna', sousTitre: 'Al-Kahf le vendredi, le soir…', adresse: '#/programme/sunna', ordre: 8 });
 
 const PAGES = { bilan: 'Bilan de la semaine', 'je-sais': 'Ce que je sais faire', lecon: 'Une règle', arabe: 'Arabe de tous les jours', sunna: 'Rappels de la Sunna' };
@@ -57,7 +58,7 @@ enregistrerEcran('programme', {
     if (page === 'bilan') return afficherBilan(conteneur);
     if (page === 'je-sais') return afficherJeSais(conteneur);
     if (page === 'lecon') return afficherRegle(conteneur, leconDuCours(param) ?? leconDuCours('fatha'));
-    if (page === 'arabe') return param === 'conversation' ? afficherConversation(conteneur) : param ? afficherLeconArabe(conteneur, Number(param)) : afficherArabe(conteneur);
+    if (page === 'arabe') return afficherArabe(conteneur); // mis de côté le 21/12 : leçons et conversation aussi
     if (page === 'sunna') return afficherSunna(conteneur);
     return afficherEtape(conteneur, page);
   },
@@ -261,6 +262,11 @@ async function etapeVerifier(conteneur, lecon, seance, suivant) {
   conteneur.append(zone);
   const lancer = () => {
     const qs = questionsVerifier(lecon, { motsCoran: mots, motsAvecSens, reperer, difficile: seance.plan.difficile }).slice(0, 5);
+    if (!qs.length) { // 21/12 : sans sens des mots (désactivé), le jour « bien regarder » n'a pas de question → c'est l'élève qui valide.
+      zone.replaceChildren(message('Pas de questions aujourd’hui : le sens des mots est en vérification.'),
+        grosBouton('J’ai bien regardé les mots', () => { noterVerification(lecon.id, 1, 1); suivant(); }, { icone: 'ok', id: 'valider-moi-meme' }));
+      return;
+    }
     poserQuestions(zone, qs, lecon, (score, total) => {
       const ok = noterVerification(lecon.id, score, total);
       const vus = qs.filter((q) => q.type === 'sens').map((q) => q.mot);
@@ -386,7 +392,7 @@ let lecons = null;
 const chargerLecons = () => (lecons ??= fetch(new URL('../../data/arabe/lecons.json', import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 // Une phrase : seulement si vérifiée par 2 IA et pas signalée (règle zéro erreur).
 const idPhrase = (l, k) => `arabe:${l + 1}:${k + 1}`;
-const phraseVisible = (d, l, k) => Boolean(d.verifie && d.lecons[l].phrases[k].ar && !estSignale('phrase', idPhrase(l, k)));
+const phraseVisible = (d, l, k) => Boolean(false && d.verifie && d.lecons[l].phrases[k].ar && !estSignale('phrase', idPhrase(l, k)));
 // Écoute : voix arabe de l'iPhone (décision du 30/11, comme « Mes textes » ; jamais pour le Coran ni les adhkar).
 function dire(texte, { lent = false, apres } = {}) {
   if (!('speechSynthesis' in window)) return false;
@@ -402,7 +408,9 @@ window.addEventListener('hashchange', () => { if ('speechSynthesis' in window) s
 const melanger = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 
 async function afficherArabe(conteneur) {
-  const d = await chargerLecons();
+  conteneur.append(message('Mis de côté : ces phrases étaient validées par 2 IA, ce n’est plus suffisant. Elles reviendront depuis un vrai manuel.'));
+  return;
+  const d = await chargerLecons(); // eslint-disable-line no-unreachable
   if (!d?.lecons?.length) { conteneur.append(message('Les leçons d’arabe ne sont pas encore là.')); return; }
   conteneur.append(message('Des phrases de tous les jours en arabe (fusha). Chaque phrase a été écrite par 2 IA, chacune de son côté : on garde seulement celles qui sont identiques.'),
     lienBouton('Mode conversation', '#/programme/arabe/conversation', { gros: true, sousTexte: 'Une question en arabe : choisis la bonne réponse' }),

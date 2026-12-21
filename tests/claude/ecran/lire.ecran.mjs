@@ -66,8 +66,8 @@ test('mot flash : le mot vient de la source, disparaît, puis 3 choix ; la bonne
   await page.waitForSelector('.choix-mot.juste');
   assert.equal(await page.$$eval('.choix-mot.faux', (b) => b.length), 0);
   // Après la réponse : le sens en français + la mention, puis « Mot suivant ».
-  await page.waitForFunction(() => /^« .+ »$/.test(document.querySelector('.sens-flash')?.textContent ?? ''), null, { timeout: 30_000 });
-  assert.match(await page.textContent('.flash-cadre .credit'), /traduit de l’anglais \(quran.com\), vérifié avec Hamidullah/);
+  // 21/12 : sens mot à mot désactivé (il venait de l'anglais) → message clair, jamais un sens.
+  await page.waitForFunction(() => /désactivé/.test(document.querySelector('.sens-flash')?.textContent ?? ''), null, { timeout: 30_000 });
   assert.ok(await visibleAuDoigt('#mot-suivant'));
   assert.deepEqual(await tropPetits(), []);
   assert.ok(await pasDeDefilementLateral());
@@ -84,9 +84,9 @@ test('lecture par groupes : texte identique à la source, les groupes s’allume
   const affiche = await page.$$eval('.texte-groupes .mot', (m) => m.map((x) => x.textContent).join(' '));
   assert.equal(affiche, s.versets[0].texte);
   // Sous chaque mot : son sens en français (fichier data/coran/sens-fr.json), dans l'ordre.
-  const fr = JSON.parse(await readFile(new URL('data/coran/sens-fr.json', racine), 'utf8')).versets[s.versets[0].cle];
-  await page.waitForFunction(() => [...document.querySelectorAll('.texte-groupes .sens-mot')].every((x) => x.textContent), null, { timeout: 30_000 });
-  assert.deepEqual(await page.$$eval('.texte-groupes .sens-mot', (m) => m.map((x) => x.textContent)), fr);
+  // 21/12 : sens mot à mot désactivé → rien sous les mots.
+  await page.waitForTimeout(1500);
+  assert.deepEqual([...new Set(await page.$$eval('.texte-groupes .sens-mot', (m) => m.map((x) => x.textContent)))], ['']);
   await page.waitForSelector('#verset-suivant', { timeout: 10_000 });
   await page.waitForSelector('.texte-groupes .traduction-lire', { timeout: 30_000 });
   assert.match(await page.textContent('.traduction-lire'), /Hamidullah/);

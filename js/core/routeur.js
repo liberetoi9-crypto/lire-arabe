@@ -33,7 +33,11 @@ async function afficherEcranCourant() {
   const adresse = adresseAffichee = location.hash;
   const { nom, params } = lireAdresse();
   const ecran = ecrans.get(nom) ?? ecrans.get(ecranParDefaut);
-  const conteneur = document.getElementById('ecran');
+  // Chaque écran dessine dans sa propre boîte (display: contents) : un écran lent qui finit APRÈS un changement
+  // d'onglet écrit dans une boîte déjà retirée, jamais dans l'écran suivant.
+  const ecranDom = document.getElementById('ecran');
+  const conteneur = Object.assign(document.createElement('div'), { className: 'vue' });
+  conteneur.style.display = 'contents';
   document.getElementById('titre-ecran').textContent = valeur(ecran?.titre, params) ?? "Sakina";
 
   // Flèche retour et roue ⚙️ : seulement si l'écran en a besoin.
@@ -51,7 +55,7 @@ async function afficherEcranCourant() {
     a.classList.toggle('actif', actif);
     if (actif) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  conteneur.replaceChildren();
+  ecranDom.replaceChildren(conteneur);
   window.scrollTo(0, 0);
   if (!ecran) return;
   try {
