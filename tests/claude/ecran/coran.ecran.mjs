@@ -94,7 +94,8 @@ test('accueil : message du coach + un seul gros bouton « Commencer ma séance d
   assert.equal(await page.$$eval('#ecran .gros-bouton', (b) => b.length), 1);
   assert.match(await page.textContent('#ecran .gros-bouton'), /Commencer ma séance du jour/);
   assert.match(await page.textContent('.coach'), /Bienvenue/);
-  assert.equal(await page.$$eval('#ecran button, #ecran a', (b) => b.length), 1, 'rien d\'autre à toucher');
+  assert.equal(await page.$$eval('#ecran button, #ecran a', (b) => b.length), 2, 'la séance + le lien des douaas (21/12), rien d\'autre');
+  assert.match(await page.textContent('#ecran a.bouton-secondaire'), /Douaas du (matin|soir)/);
 });
 
 test('première ouverture : 3 écrans d\'explication, « Passer » mène à l\'accueil', async () => {

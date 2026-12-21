@@ -72,3 +72,14 @@
 .memo-bas { display: grid; gap: 10px; }
 .memo-compteur { text-align: center; font-size: 2rem; font-weight: 700; margin: 0; color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .memo-texte .texte-sourate { transition: none; } }
+
+/* ---- Douaas du matin et du soir ---- */
+.douaa { display: grid; gap: 10px; }
+.douaa h3 { margin: 0; }
+.douaa-arabe { font-size: calc(var(--taille-arabe) * .8); margin: 0; }
+.douaa-phon { font-style: italic; color: var(--doux); margin: 0; }
+.douaa-fr { margin: 0; }
+.douaa-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.douaa-compteur { min-width: 72px; min-height: 56px; border-radius: 28px; border: 2px solid currentColor; background: none; color: inherit; font: inherit; font-size: 1.2rem; font-weight: 700; margin-left: auto; }
+.douaa.faite { opacity: .55; }
+.douaa.faite .douaa-compteur { border-color: transparent; }
