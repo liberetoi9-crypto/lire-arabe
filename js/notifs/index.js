@@ -44,7 +44,7 @@ async function afficher(conteneur) {
       grosBouton('Activer les notifications', async (e) => {
         e.currentTarget.disabled = true;
         try {
-          if ((await Notification.requestPermission()) !== 'granted') throw new Error('Notifications refusées. Réglages de l’iPhone → Notifications → Lire l’arabe.');
+          if ((await Notification.requestPermission()) !== 'granted') throw new Error('Notifications refusées. Réglages de l’iPhone → Notifications → Sakina.');
           const { cle } = await appeler('/cle');
           const s = await (await navigator.serviceWorker.ready).pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cleOctets(cle) });
           await appeler('/abonner', { sub: s.toJSON(), choix });

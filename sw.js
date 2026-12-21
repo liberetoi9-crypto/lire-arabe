@@ -1,6 +1,6 @@
 // Service worker : SEULEMENT les notifs (aucun cache : l'appli se charge toujours depuis le site).
 self.addEventListener('push', (e) => {
-  const n = e.data ? e.data.json() : { titre: 'Lire l’arabe', corps: '' };
+  const n = e.data ? e.data.json() : { titre: 'Sakina', corps: '' };
   e.waitUntil(self.registration.showNotification(n.titre, { body: n.corps, icon: 'icones/icone-192.png', badge: 'icones/icone-192.png', data: { url: n.url || './' } }));
 });
 self.addEventListener('notificationclick', (e) => {

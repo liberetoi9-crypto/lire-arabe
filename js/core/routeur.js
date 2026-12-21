@@ -34,7 +34,7 @@ async function afficherEcranCourant() {
   const { nom, params } = lireAdresse();
   const ecran = ecrans.get(nom) ?? ecrans.get(ecranParDefaut);
   const conteneur = document.getElementById('ecran');
-  document.getElementById('titre-ecran').textContent = valeur(ecran?.titre, params) ?? "Lire l'arabe";
+  document.getElementById('titre-ecran').textContent = valeur(ecran?.titre, params) ?? "Sakina";
 
   // Flèche retour et roue ⚙️ : seulement si l'écran en a besoin.
   const retour = document.getElementById('bouton-retour');

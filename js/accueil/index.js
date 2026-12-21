@@ -7,7 +7,7 @@ import { momentDuJour } from '../adhkar/index.js';
 import { getJour, messageCoach, commencerJourSuivant } from '../programme/api.js';
 
 enregistrerEcran('accueil', {
-  titre: "Lire l'arabe",
+  titre: "Sakina",
   onglet: 'accueil',
   async afficher(conteneur) {
     const centre = el('div', { className: 'accueil' });

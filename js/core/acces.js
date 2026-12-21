@@ -26,7 +26,7 @@ export function demanderAcces() {
     const ecran = document.createElement('form');
     ecran.className = 'ecran-code';
     ecran.innerHTML = `
-      <h1>Lire l'arabe</h1>
+      <h1>Sakina</h1>
       <label for="code-acces">Code d'accès</label>
       <input id="code-acces" inputmode="numeric" autocomplete="off" maxlength="12" required>
       <button type="submit">Ouvrir</button>
