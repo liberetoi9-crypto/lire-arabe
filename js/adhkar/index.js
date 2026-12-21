@@ -4,6 +4,7 @@
 import { enregistrerEcran } from '../core/routeur.js';
 import { el, icone, boutonSecondaire, message, lienBouton, enregistrerEntreePlus } from '../core/ui.js';
 import { getVerset, getTraduction, creerLecteur } from '../coran/api.js';
+import { estSignale, boutonSignaler } from '../core/signalement.js';
 
 let donnees = null;
 const charger = () => (donnees ??= fetch(new URL('../../data/adhkar/matin-soir.json', import.meta.url)).then((r) => {
@@ -11,10 +12,11 @@ const charger = () => (donnees ??= fetch(new URL('../../data/adhkar/matin-soir.j
   return r.json();
 }));
 // Seules les douaas « verifie » s'affichent (Zakou 21/12 : degré sahih/hasan, référence et savant vérifiés une par une).
-export const douaasVerifiees = async () => (await charger()).douaas.filter((d) => d.statut === 'verifie');
+// Une douaa signalée disparaît tout de suite, partout (écran, accueil).
+export const douaasVerifiees = async () => (await charger()).douaas.filter((d) => d.statut === 'verifie' && !estSignale('douaa', d.id));
 export const momentDuJour = (h = new Date().getHours()) => (h < 14 ? 'matin' : 'soir');
 
-enregistrerEntreePlus({ id: 'adhkar', icone: 'coran', titre: 'Douaas du matin et du soir', sousTitre: 'En vérification, une par une', adresse: '#/adhkar', ordre: 2 });
+enregistrerEntreePlus({ id: 'adhkar', icone: 'coran', titre: 'Douaas du matin et du soir', sousTitre: 'Vérifiées une par une, avec leur source', adresse: '#/adhkar', ordre: 2 });
 enregistrerEcran('adhkar', { titre: 'Douaas', onglet: 'plus', retour: '#/plus', afficher });
 
 let lecteur = null;
@@ -74,6 +76,11 @@ async function carte(d) {
   compteur.onclick = () => { if (reste > 0) { reste -= 1; maj(); } };
   maj();
   actions.append(compteur);
-  zone.append(actions);
+  zone.append(actions,
+    el('details', { className: 'douaa-source' }, el('summary', { textContent: 'Voir la source' }),
+      el('p', { textContent: `Référence : ${d.reference}` }),
+      el('p', { textContent: `Degré : ${d.degre}${d.savant && d.savant !== '—' ? ` (${d.savant})` : ''}` }),
+      el('p', { className: 'credit', textContent: `${d.source_reference} · vérifié le ${d.date_verification.split('-').reverse().join('/')}` })),
+    boutonSignaler('douaa', d.id));
   return zone;
 }

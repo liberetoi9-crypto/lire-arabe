@@ -15,5 +15,16 @@ test('douaas : aucune douaa non vérifiée ne s\'affiche', async () => {
     await page.evaluate(() => { location.hash = '#/accueil'; });
     await page.waitForSelector('#commencer, #jour-suivant');
     assert.equal(await page.$$eval('#ecran a.bouton-secondaire', (l) => l.filter((a) => /Douaas/.test(a.textContent)).length), verifiees ? 1 : 0);
+    // Une douaa vérifiée : sa source est visible ; « Signaler » la fait disparaître partout.
+    if (verifiees) {
+      await page.evaluate(() => { location.hash = '#/adhkar/matin'; });
+      await page.waitForSelector('.douaa[data-id="r4"]');
+      assert.match(await page.textContent('.douaa[data-id="r4"] .douaa-source'), /Muslim 2723/);
+      await page.click('.douaa[data-id="r4"] button.secondaire');
+      await page.evaluate(() => { location.hash = '#/accueil'; });
+      await page.evaluate(() => { location.hash = '#/adhkar/matin'; });
+      await page.waitForSelector('.douaa');
+      assert.equal(await page.$('.douaa[data-id="r4"]'), null, 'douaa signalée mise de côté');
+    }
   } finally { await fermer(); }
 });

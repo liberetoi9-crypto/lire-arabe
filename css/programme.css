@@ -83,3 +83,5 @@
 .douaa-compteur { min-width: 72px; min-height: 56px; border-radius: 28px; border: 2px solid currentColor; background: none; color: inherit; font: inherit; font-size: 1.2rem; font-weight: 700; margin-left: auto; }
 .douaa.faite { opacity: .55; }
 .douaa.faite .douaa-compteur { border-color: transparent; }
+.douaa-source summary { min-height: 44px; display: flex; align-items: center; color: var(--doux); cursor: pointer; }
+.douaa-source p { margin: 4px 0; font-size: .9rem; }

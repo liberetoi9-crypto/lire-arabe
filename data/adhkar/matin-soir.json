@@ -10,7 +10,13 @@
    "fois": 1,
    "moment": "les-deux",
    "fr": null,
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "Al-Hâkim (1/562) ; An-Nasâ'î ; At-Tabarânî",
+   "degre": "sahih",
+   "savant": "Al-Albânî, Sahîh At-Targhîb (1/273)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "qoul",
@@ -34,7 +40,13 @@
    "titre": "Al-Ikhlas, al-Falaq, an-Nas",
    "fois": 3,
    "moment": "les-deux",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "Abû Dâwûd 5082 ; At-Tirmidhî 3575",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/182)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r4",
@@ -45,7 +57,13 @@
    "consigne": "",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/77.mp3",
-   "statut": "a-verifier"
+   "statut": "verifie",
+   "reference": "Muslim 2723",
+   "degre": "sahih (Al-Bukhârî et/ou Muslim)",
+   "savant": "—",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r5",
@@ -56,7 +74,13 @@
    "consigne": "",
    "moment": "soir",
    "audio": null,
-   "statut": "a-verifier"
+   "statut": "verifie",
+   "reference": "Muslim 2723",
+   "degre": "sahih (Al-Bukhârî et/ou Muslim)",
+   "savant": "—",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r6",
@@ -67,7 +91,13 @@
    "consigne": "",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/78.mp3",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "At-Tirmidhî 3391",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/142)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r7",
@@ -78,7 +108,13 @@
    "consigne": "",
    "moment": "soir",
    "audio": null,
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "At-Tirmidhî 3391",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/142)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r8",
@@ -89,7 +125,13 @@
    "consigne": "",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/79.mp3",
-   "statut": "a-verifier"
+   "statut": "verifie",
+   "reference": "Al-Bukhârî 6306",
+   "degre": "sahih (Al-Bukhârî et/ou Muslim)",
+   "savant": "—",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r9",
@@ -100,7 +142,13 @@
    "consigne": "Quatre fois.",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/80.mp3",
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "Abû Dâwûd 5071 ; Al-Adab Al-Mufrad 1201",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Le livre cite seulement Ibn Bâz (chaîne jugée bonne, Tuhfat Al-Akhyâr p. 23), pas d'autre authentification : à voir avec toi.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r10",
@@ -111,7 +159,13 @@
    "consigne": "Quatre fois.",
    "moment": "soir",
    "audio": null,
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "Abû Dâwûd 5071",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Même hadith que la version du matin : en attente.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r11",
@@ -122,7 +176,13 @@
    "consigne": "",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/81.mp3",
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "Abû Dâwûd 5075 ; Ibn Hibbân",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Le livre cite seulement Ibn Bâz (chaîne jugée bonne, Tuhfat Al-Akhyâr p. 24) : à voir avec toi.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r12",
@@ -133,7 +193,13 @@
    "consigne": "",
    "moment": "soir",
    "audio": null,
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "Abû Dâwûd 5075",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Même hadith que la version du matin : en attente.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r13",
@@ -144,7 +210,13 @@
    "consigne": "Trois fois.",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/82.mp3",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "Abû Dâwûd 5092 ; Ahmad 20430 ; Al-Adab Al-Mufrad 701",
+   "degre": "chaîne jugée bonne (hasan)",
+   "savant": "Ibn Bâz, Tuhfat Al-Akhyâr (p. 26)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r14",
@@ -155,7 +227,13 @@
    "consigne": "Sept fois.",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/83.mp3",
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "Abû Dâwûd 5081 (mawqûf : parole d’un compagnon) ; Ibn As-Sunnî 71 (marfû‘)",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Rapporté surtout comme parole d'un compagnon (Abû Ad-Dardâ'), pas du Prophète ﷺ ; authentifié par Al-Arna'ût seulement. Le « 7 fois » et sa récompense : en attente.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r15",
@@ -166,7 +244,13 @@
    "consigne": "",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/84.mp3",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "Abû Dâwûd 5074 ; Ibn Mâjah 3871",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh Ibn Mâjah (2/332)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r16",
@@ -177,7 +261,13 @@
    "consigne": "",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/85.mp3",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "At-Tirmidhî 3392 ; Abû Dâwûd 5067",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/142)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r17",
@@ -188,7 +278,13 @@
    "consigne": "Trois fois.",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/86.mp3",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "Abû Dâwûd 5088 ; At-Tirmidhî 3388 ; Ibn Mâjah 3869",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh Ibn Mâjah (2/332) ; Ibn Bâz (chaîne bonne)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r18",
@@ -199,7 +295,13 @@
    "consigne": "Trois fois.",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/87.mp3",
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "Ahmad 18967 ; Abû Dâwûd ; At-Tirmidhî 3389",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Le livre cite seulement Ibn Bâz (jugé bon, Tuhfat Al-Akhyâr p. 39) : à voir avec toi.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r19",
@@ -210,7 +312,13 @@
    "consigne": "",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/88.mp3",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "Al-Hâkim (1/545)",
+   "degre": "authentifié",
+   "savant": "Al-Hâkim, approuvé par Adh-Dhahabî ; Al-Albânî, Sahîh At-Targhîb (1/273)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r20",
@@ -221,7 +329,13 @@
    "consigne": "",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/89.mp3",
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "Abû Dâwûd 5084",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Le livre cite seulement Al-Arna'ût (chaîne jugée bonne) : à voir avec toi.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r21",
@@ -232,7 +346,13 @@
    "consigne": "",
    "moment": "soir",
    "audio": null,
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "Abû Dâwûd 5084",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Même hadith que la version du matin : en attente.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r22",
@@ -243,7 +363,13 @@
    "consigne": "",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/90.mp3",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "Ahmad 15360 ; Ibn As-Sunnî 34",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh Al-Jâmi‘ (4/209)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r23",
@@ -254,7 +380,13 @@
    "consigne": "",
    "moment": "soir",
    "audio": null,
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "Ahmad 15360",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh Al-Jâmi‘ (4/209)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r24",
@@ -265,7 +397,13 @@
    "consigne": "Cent fois.",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/91.mp3",
-   "statut": "a-verifier"
+   "statut": "verifie",
+   "reference": "Muslim 2692",
+   "degre": "sahih (Al-Bukhârî et/ou Muslim)",
+   "savant": "—",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r25",
@@ -276,7 +414,13 @@
    "consigne": "Dix fois, ou une fois en cas de paresse.",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/92.mp3",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "An-Nasâ'î, ‘Amal Al-Yawm (24) ; Abû Dâwûd 5077 (une fois)",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh At-Targhîb (1/272) et Sahîh Abî Dâwûd ; Ibn Bâz",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r26",
@@ -287,7 +431,13 @@
    "consigne": "Cent fois le matin.",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/93.mp3",
-   "statut": "a-verifier"
+   "statut": "verifie",
+   "reference": "Al-Bukhârî 3293 ; Muslim 2691",
+   "degre": "sahih (Al-Bukhârî et/ou Muslim)",
+   "savant": "—",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r27",
@@ -298,7 +448,13 @@
    "consigne": "Trois fois au matin.",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/94.mp3",
-   "statut": "a-verifier"
+   "statut": "verifie",
+   "reference": "Muslim 2726",
+   "degre": "sahih (Al-Bukhârî et/ou Muslim)",
+   "savant": "—",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r28",
@@ -309,7 +465,13 @@
    "consigne": "Lorsqu'il est au matin.",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/95.mp3",
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "Ibn Mâjah 925 ; Ibn As-Sunnî 54",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Le livre cite seulement Al-Arna'ût (chaîne jugée bonne) : à voir avec toi.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r29",
@@ -320,7 +482,13 @@
    "consigne": "Cent fois durant le jour.",
    "moment": "matin",
    "audio": "https://www.hisnmuslim.com/audio/ar/96.mp3",
-   "statut": "a-verifier"
+   "statut": "verifie",
+   "reference": "Al-Bukhârî 6307 ; Muslim 2702",
+   "degre": "sahih (Al-Bukhârî et/ou Muslim)",
+   "savant": "—",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r30",
@@ -331,7 +499,13 @@
    "consigne": "Trois fois le soir.",
    "moment": "soir",
    "audio": "https://www.hisnmuslim.com/audio/ar/97.mp3",
-   "statut": "a-verifier"
+   "statut": "a-verifier",
+   "reference": "Ahmad 7898 ; An-Nasâ'î, ‘Amal Al-Yawm 590",
+   "degre": "authentifié",
+   "savant": "Al-Albânî, Sahîh At-Tirmidhî (3/187) ; Ibn Bâz, Tuhfat Al-Akhyâr (p. 45)",
+   "note": "",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   },
   {
    "id": "r31",
@@ -342,8 +516,14 @@
    "consigne": "Dix fois.",
    "moment": "les-deux",
    "audio": "https://www.hisnmuslim.com/audio/ar/98.mp3",
-   "statut": "a-verifier"
+   "statut": "en-attente",
+   "reference": "At-Tabarânî",
+   "degre": "discuté ou non établi",
+   "savant": "—",
+   "note": "Le livre dit : une des deux chaînes est bonne (Majma‘ Az-Zawâ'id). Pas de recueil authentique majeur : à voir avec toi.",
+   "source_reference": "Risala, La citadelle du musulman (PDF officiel), ch. 27, note de bas de page",
+   "date_verification": "2026-12-21"
   }
  ],
- "regle": "Seules les douaas au statut « verifie » s'affichent (degré sahih ou hasan vérifié, référence et savant notés)."
+ "regle": "Statuts : verifie (Al-Bukhârî/Muslim, affiché) ; a-verifier (authentifié par un savant cité dans le livre officiel, attend l'accord de Zakou) ; en-attente (discuté, parole d'un compagnon, ou authentifié par un seul vérificateur) ; mis-de-cote. Seul « verifie » s'affiche."
 }
