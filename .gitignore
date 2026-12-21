@@ -3,3 +3,7 @@ node_modules/
 *.log
 
 graphify-out/
+
+# Fichiers perso (message ChatGPT, captures) : jamais dans le dépôt public
+docs/MESSAGE-GPT-SAKINA.md
+docs/captures/
